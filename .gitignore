@@ -35,13 +35,6 @@ generated/
 *.pgm
 *.pfm
 
-# Generated report intermediates
-docs/.preview/
-docs/*.html
-docs/diagrams/*.aux
-docs/diagrams/*.log
-docs/diagrams/*.xdv
-
 # Python
 __pycache__/
 *.py[cod]
@@ -62,9 +55,8 @@ Thumbs.db
 /sim/*.txt
 *.vcd
 *.vvp
-.obsidian/workspace*.json
-.obsidian/cache/
-.obsidian/plugins/
+.obsidian/
+/transcript
 .env
 .env.*
 !.env.example

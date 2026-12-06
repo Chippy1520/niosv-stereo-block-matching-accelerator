@@ -6,6 +6,22 @@ on:
 permissions:
   contents: read
 jobs:
+  full-frames:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Verilator and the image oracle
+        run: sudo apt-get update && sudo apt-get install -y verilator python3-numpy
+      - name: Check every result and count clocks for both full frames and memory profiles
+        run: /usr/bin/python3 scripts/run_frame_counts.py --sim verilator
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: full-frame-counts
+          path: |
+            build/frame-counts/*/verilator.json
+            build/frame-counts/*/verilator.log
   simulate:
     runs-on: ubuntu-24.04
     timeout-minutes: 45 # Full-height storage plus full-width raw-window compute checks.
@@ -16,12 +32,14 @@ jobs:
           python-version: '3.12'
       - name: Install Icarus Verilog
         run: sudo apt-get update && sudo apt-get install -y iverilog
-      - name: Check embedded RTL documentation
+      - name: Check source snapshots, benches, documentation links and diagrams
         run: python scripts/check_walkthrough.py
       - name: Compile and simulate standalone modules and integrated engine
         run: python scripts/run_tests.py
       - name: Check testbench fault sensitivity
         run: python scripts/check_test_sensitivity.py
+      - name: Replay independent raw-image oracle
+        run: python tests/independent_control/run_independent.py --self-check --iverilog /usr/bin/iverilog --vvp /usr/bin/vvp --out-dir build/independent
       - name: Exercise teaching bench and compiled fault detection
         run: python scripts/run_testbench_lab.py --check-faults --examples
       - name: Upload simulation results
@@ -42,4 +60,5 @@ jobs:
             build/control/**/control_*.csv
             build/control-sensitivity/**/result.txt
             build/control-sensitivity/evidence.json
+            build/independent/summary.json
           if-no-files-found: warn

@@ -9,7 +9,7 @@ module tb_shared_ram;
                               soc.mm_interconnect_0_sad_csr_address == 5) begin
         if (soc.mm_interconnect_0_sad_csr_writedata !== 32'h600d0000)
             $fatal(1,"CPU comparison failed: %h",soc.mm_interconnect_0_sad_csr_writedata);
-        $display("PASS shared_ram: CPU calculated and checked every output word");
+        $display("PASS shared_ram: CPU returned success through scratch");
         $finish;
     end
     initial begin repeat (3000000) @(posedge clk); $fatal(1,"CPU timeout"); end

@@ -29,7 +29,7 @@ module stereo_sad_accel #(
     logic done, config_error;
     wire busy = state != IDLE;
     logic [31:0] left_base, right_base, output_base, scratch;
-    logic [31:0] left_addr, right_addr, row_output_addr, pixel_output_addr;
+    logic [31:0] left_addr, right_addr, pixel_output_addr;
     logic [31:0] result_hold;
     logic [WORD_W-1:0] word_index;
     logic [X_W-1:0] x;
@@ -118,7 +118,8 @@ module stereo_sad_accel #(
                 FRAME_CLEAR: begin
                     left_addr <= left_base;
                     right_addr <= right_base;
-                    row_output_addr <= output_base;
+                    // The first K-1 rows are loaded but never scanned.
+                    pixel_output_addr <= output_base + 4*(K-1)*IMG_W;
                     word_index <= '0;
                     load_bank <= '0;
                     oldest_bank <= '0;
@@ -140,7 +141,7 @@ module stereo_sad_accel #(
                     if (word_index == WORDS-1) begin
                         word_index <= '0;
                         x <= '0;
-                        pixel_output_addr <= row_output_addr;
+
                         if (y >= K-1) state <= SCAN;
                         else state <= NEXT_ROW;
                     end else begin
@@ -160,10 +161,11 @@ module stereo_sad_accel #(
                     state <= WRITE_RESULT;
                 end
                 WRITE_RESULT: if (!avm_waitrequest) begin
+                    // Consuming the last pixel also advances to x=0 of the next row.
+                    pixel_output_addr <= pixel_output_addr + 4;
                     if (x == IMG_W-1) state <= ROW_CLEAR;
                     else begin
                         x <= x + 1'b1;
-                        pixel_output_addr <= pixel_output_addr + 4;
                         state <= SCAN;
                     end
                 end
@@ -174,7 +176,7 @@ module stereo_sad_accel #(
                     state <= IDLE;
                 end else begin
                     y <= y + 1'b1;
-                    row_output_addr <= row_output_addr + 4*IMG_W;
+
                     load_bank <= next_bank(load_bank);
                     if (y >= K-1) oldest_bank <= next_bank(oldest_bank);
                     state <= LEFT_REQ;

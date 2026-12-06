@@ -41,11 +41,15 @@ module packed_circular_row_buffer #(
     genvar b, j;
     generate
         for (b = 0; b < ROW_BANKS; b = b + 1) begin : g_bank
-            // Circular distance from oldest identifies the K live row banks.
-            wire [BANK_W:0] bank_distance = (BANK_W'(b) >= read_oldest_i)
-                ? (BANK_W+1)'(b) - {1'b0, read_oldest_i}
-                : (BANK_W+1)'(b+ROW_BANKS) - {1'b0, read_oldest_i};
-            wire bank_active = bank_distance < (BANK_W+1)'(K);
+            // Bank b is spare when oldest is one of the next SPARE_ROWS banks.
+            // Both ends are constants for this physical bank.
+            localparam integer FIRST_SPARE_OLDEST = (b + 1) % ROW_BANKS;
+            localparam integer LAST_SPARE_OLDEST = (b + SPARE_ROWS) % ROW_BANKS;
+            wire bank_active;
+            if (FIRST_SPARE_OLDEST <= LAST_SPARE_OLDEST)
+                assign bank_active = read_oldest_i < FIRST_SPARE_OLDEST || read_oldest_i > LAST_SPARE_OLDEST;
+            else
+                assign bank_active = read_oldest_i < FIRST_SPARE_OLDEST && read_oldest_i > LAST_SPARE_OLDEST;
             row_word_bank #(.WORD_W(WORD_W), .DEPTH(WORDS), .ADDR_W(WORD_AW)) bank (
                 .clk(clk), .write_i(load_word && write_bank_i == BANK_W'(b)),
                 .write_address_i(write_word_i), .write_data_i(write_data_i),

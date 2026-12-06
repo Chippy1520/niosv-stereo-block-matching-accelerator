@@ -3,9 +3,8 @@
 ## Scope and authoritative artifacts
 - SystemVerilog stereo SAD accelerator on DE2-115. Implement one verified stage at a time.
 - Keep the design fundamental: aggregate cohesive logic; no unnecessary FIFOs, forwarding wrappers or module sprawl. Use agent-council before architectural choices, identify whether review is lightweight or independent, and prefer a small measured experiment over speculative abstraction. Do not claim a "perfect" partition without evidence.
-- Root is both the source project and Obsidian vault. Preserve meaningful links and existing planning reports.
-- `rtl/*.sv` files are the source of truth; every new functional HDL module must be delivered in the same milestone with (1) one Obsidian code walkthrough whose first SystemVerilog block embeds the exact full RTL and explains the design line beside its code, and (2) a standalone self-checking `tests/rtl/tb_<module>.sv` registered in `scripts/run_tests.py`. Add the mapping to `scripts/check_walkthrough.py`; its CI coverage check rejects unregistered RTL. The fixed-width synthesis smoke top is the documented exception, not a new functional datapath.
-- Keep the vault's system → accelerator → frontend/engine → module hierarchy and its hub-note links intact; folders alone do not create Obsidian Graph edges.
+- Use plain Markdown with relative links. Keep the original planning reports, the system → accelerator → frontend/engine → module reading path, and editable Excalidraw scenes with GitHub previews. No editor workspace belongs in the repo.
+- `rtl/*.sv` is authoritative. Every functional module has a linked `docs/modules/<module>.md` walkthrough with line notes and one exact collapsible source snapshot, plus a standalone self-checking `tests/rtl/tb_<module>.sv` registered in `scripts/run_tests.py`. `scripts/check_walkthrough.py` verifies coverage; the serial synthesis-only wrapper is the exception.
 - Verify each module standalone before its integration bench. Keep independent reference models; the engine scoreboard recomputes full raw-pixel windows.
 - Quartus Lite 22.1 in this environment requires separately declared genvars; inline `for (genvar ...)` failed parsing.
 - Preserve the input/flush timing contract: normal row end drains ceil(log2(K))+1 edges, then clears on a separate edge.
@@ -16,7 +15,7 @@ The user requested ongoing GitHub updates and authorized revamping the existing 
 
 For completed changes made as part of assisted project work:
 1. Inspect `git status` first. Do not overwrite or publish unrelated user work.
-2. Update affected Obsidian notes, README status and `docs/progress.md` accurately. Keep source snapshots and line explanations synchronized when RTL changes.
+2. Update affected guides, README status and `docs/progress.md` accurately. Keep source snapshots and line explanations synchronized when RTL changes.
 3. Run `python scripts/check_walkthrough.py`, `python scripts/run_tests.py`, and `python scripts/check_test_sensitivity.py`. For synthesizable RTL/project changes, also run available Quartus Analysis & Synthesis and state what was or was not verified.
 4. Review the exact staged diff and file list. Never stage credentials, `.env`, private notes, local tool binaries, datasets, build output, or workspace state.
 5. Commit a coherent verified milestone and push to the existing origin using ordinary Git. Never force-push or rewrite history. If remote changes conflict, stop and resolve safely rather than overwriting them.

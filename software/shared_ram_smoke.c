@@ -29,8 +29,13 @@ int main(void)
         left[y][x] = x >= 2 ? right[y][x-2] : 0;
         out[y][x] = 0;
     }
-    enum sad_result rc = sad_run(SAD_BASE, (uintptr_t)left, (uintptr_t)right,
-                                 (uintptr_t)out, 1000000);
+    enum sad_result rc = sad_start(SAD_BASE, (uintptr_t)left, (uintptr_t)right,
+                                   (uintptr_t)out);
+    if (rc != SAD_OK) return rc;
+    do {
+        /* Other work here must not touch the three shared buffers. */
+        rc = sad_wait(SAD_BASE, 64);
+    } while (rc == SAD_TIMEOUT);
     if (rc != SAD_OK) return rc;
     for (int y = 0; y < H; ++y) for (int x = 0; x < W; ++x)
         if (out[y][x] != expected(x, y)) return 5;
