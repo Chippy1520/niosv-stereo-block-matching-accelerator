@@ -66,10 +66,13 @@ module sad_search_backend #(
     wire [LANES-1:0] lane_valid;
     wire [LANES*SAD_W-1:0] lane_sad;
     wire [LANES*D_W-1:0] lane_disparity;
-    logic common_valid [0:DELAY];
-    logic [X_W-1:0] tag_x [0:DELAY];
-    logic [Y_W-1:0] tag_y [0:DELAY];
-    logic tag_last [0:DELAY];
+    typedef struct packed {
+        logic eligible;
+        logic [X_W-1:0] x;
+        logic [Y_W-1:0] y;
+        logic last;
+    } beat_tag_t;
+    beat_tag_t tags [0:DELAY];
     integer i;
 
     // Engines receive early columns; masking before warmup would lose history.
@@ -87,42 +90,35 @@ module sad_search_backend #(
         end
     endgenerate
 
+    // Keep thresholds at full width: an impossible interior must stay empty.
+    wire eligible = valid_i && x_i >= K+LANES-2 && y_i >= K-1 &&
+                    x_i < IMG_W && y_i < IMG_H;
     // Index zero captures this edge; every later index shifts even on bubbles.
     always_ff @(posedge clk) begin
         if (!rst_n || clear_i) begin
-            for (i = 0; i <= DELAY; i = i + 1) begin
-                common_valid[i] <= 1'b0;
-                tag_x[i] <= '0;
-                tag_y[i] <= '0;
-                tag_last[i] <= 1'b0;
-            end
+            for (i = 0; i <= DELAY; i = i + 1)
+                tags[i] <= '0;
         end else begin
-            // Do not narrow the thresholds: an impossible interior must stay empty.
-            common_valid[0] <= valid_i && x_i >= K+LANES-2 && y_i >= K-1 &&
-                               x_i < IMG_W && y_i < IMG_H;
-            tag_x[0] <= x_i;
-            tag_y[0] <= y_i;
-            tag_last[0] <= row_last_i;
-            for (i = 1; i <= DELAY; i = i + 1) begin
-                common_valid[i] <= common_valid[i-1];
-                tag_x[i] <= tag_x[i-1];
-                tag_y[i] <= tag_y[i-1];
-                tag_last[i] <= tag_last[i-1];
-            end
+            tags[0] <= {eligible, x_i, y_i, row_last_i};
+            for (i = 1; i <= DELAY; i = i + 1)
+                tags[i] <= tags[i-1];
         end
     end
 
     // All-or-none qualification forbids an accidental partial-search winner.
-    wire full_search = common_valid[ENGINE_DELAY] && (&lane_valid);
+    beat_tag_t engine_tag, winner_tag;
+    assign engine_tag = tags[ENGINE_DELAY];
+    assign winner_tag = tags[DELAY];
+    wire full_search = engine_tag.eligible && (&lane_valid);
     comparator_tree #(.LANES(LANES), .SAD_W(SAD_W), .D_W(D_W)) minimum (
         .clk(clk), .rst_n(rst_n), .clear_i(clear_i),
         .lane_valid_i({LANES{full_search}}), .sad_i(lane_sad),
         .disparity_i(lane_disparity), .valid_o(valid_o),
         .sad_o(sad_o), .disparity_o(disparity_o)
     );
-    assign x_o = valid_o ? tag_x[DELAY] : '0;
-    assign y_o = valid_o ? tag_y[DELAY] : '0;
-    assign row_last_o = valid_o && tag_last[DELAY];
+    assign x_o = valid_o ? winner_tag.x : '0;
+    assign y_o = valid_o ? winner_tag.y : '0;
+    assign row_last_o = valid_o && winner_tag.last;
 
     // Protocol assertions are verification only, not extra datapath control.
     // synthesis translate_off
@@ -151,7 +147,7 @@ module sad_search_backend #(
                 next_x = next_x + 1;
                 active_y = y_i;
             end
-            if (common_valid[ENGINE_DELAY] && !(&lane_valid))
+            if (engine_tag.eligible && !(&lane_valid))
                 $fatal(1, "SEARCH_PROTOCOL common interior requires every engine result");
         end
     end
@@ -206,94 +202,90 @@ Every nonblank source line has its own row. Indentation inside code spans is ret
 | 39 | `    wire [LANES-1:0] lane_valid;` | Collects each engine's complete-window stamp before common qualification. |
 | 40 | `    wire [LANES*SAD_W-1:0] lane_sad;` | Collects all full-window costs in lane-indexed packed slices. |
 | 41 | `    wire [LANES*D_W-1:0] lane_disparity;` | Carries constant disparity labels in the same packed order as the costs. |
-| 42 | `    logic common_valid [0:DELAY];` | Allocates D+1 eligibility registers; index zero captures the input edge rather than being a wire. |
-| 43 | `    logic [X_W-1:0] tag_x [0:DELAY];` | Allocates the matching D+1 registered x positions. |
-| 44 | `    logic [Y_W-1:0] tag_y [0:DELAY];` | Allocates the matching D+1 registered y positions. |
-| 45 | `    logic tag_last [0:DELAY];` | Gives the row-end tag the same physical edge progression as x and y. |
-| 46 | `    integer i;` | Declares the procedural loop index used to reset and shift the metadata arrays. |
-| 48 | `    // Engines receive early columns; masking before warmup would lose history.` | Explains why common-interior gating happens after engines, not at their column inputs. |
-| 49 | `    genvar d;` | Declares the separate elaboration index for constructing fixed-disparity hardware instances. |
-| 50 | `    generate` | Begins elaboration-time replication, not a sequential runtime search. |
-| 51 | `        for (d = 0; d < LANES; d = d + 1) begin : g_lane` | Creates named lane scopes for all disparities from zero through LANES-1. |
-| 52 | `            sad_engine #(.K(K), .PIXEL_W(PIXEL_W), .SAD_W(SAD_W)) engine (` | Instantiates an existing complete-window engine with common dimensions and result width. |
-| 53 | `                .clk(clk), .rst_n(rst_n), .clear_i(clear_i),` | Makes every lane share the same clock and synchronous flush boundary. |
-| 54 | `                .valid_i(valid_i && right_valid_i[d]),` | Accepts a column only when the global beat and this lane's right column are real; leading absent columns do not enter history. |
-| 55 | `                .left_column_i(left_column_i),` | Fans the same left column out to every fixed-disparity engine. |
-| 56 | `                .right_column_i(right_columns_i[d*COL_BITS +: COL_BITS]),` | Selects exactly lane d's K-pixel right column using an indexed part-select. |
-| 57 | `                .valid_o(lane_valid[d]), .sad_o(lane_sad[d*SAD_W +: SAD_W])` | Places the engine's window-valid stamp and cost into corresponding lane slices. |
-| 58 | `            );` | Completes the engine instance without adding a wrapper arithmetic register. |
-| 59 | `            assign lane_disparity[d*D_W +: D_W] = D_W'(d);` | Drives this lane's constant disparity with an explicit D_W-bit cast. |
-| 60 | `        end` | Closes one generated lane scope; all such lanes exist concurrently. |
-| 61 | `    endgenerate` | Ends lane replication before the shared metadata pipeline. |
-| 63 | `    // Index zero captures this edge; every later index shifts even on bubbles.` | Documents the register-count convention and wall-clock, rather than accepted-beat, delay. |
-| 64 | `    always_ff @(posedge clk) begin` | Registers eligibility and tags on every rising edge. |
-| 65 | `        if (!rst_n \|\| clear_i) begin` | Gives synchronous reset or clear priority over incoming valid data. |
-| 66 | `            for (i = 0; i <= DELAY; i = i + 1) begin` | Visits every metadata register, including both endpoint indices. |
-| 67 | `                common_valid[i] <= 1'b0;` | Invalidates all delayed interior stamps so aborted work cannot qualify a later reduction. |
-| 68 | `                tag_x[i] <= '0;` | Removes stale x tags throughout the pipeline on reset/clear. |
-| 69 | `                tag_y[i] <= '0;` | Removes stale y tags at the same flush edge. |
-| 70 | `                tag_last[i] <= 1'b0;` | Clears pending row-end tags so an aborted row cannot advertise a final result. |
-| 71 | `            end` | Finishes clearing all D+1 metadata positions. |
-| 72 | `        end else begin` | Selects normal input capture and edge-by-edge shifting when no flush is active. |
-| 73 | `            // Do not narrow the thresholds: an impossible interior must stay empty.` | Warns against truncating border constants into coordinate widths and accidentally admitting impossible windows. |
-| 74 | `            common_valid[0] <= valid_i && x_i >= K+LANES-2 && y_i >= K-1 &&` | Captures eligibility only after the most delayed lane has K columns and all K vertical rows exist. |
-| 75 | `                               x_i < IMG_W && y_i < IMG_H;` | Completes qualification with exclusive image bounds; dimensions too small for the interior produce no eligible beat. |
-| 76 | `            tag_x[0] <= x_i;` | Captures this edge's x even on a bubble; validity, not conditional tag movement, decides whether it matters. |
-| 77 | `            tag_y[0] <= y_i;` | Captures this edge's y into the first registered tag position. |
-| 78 | `            tag_last[0] <= row_last_i;` | Captures the row-end flag with the same input edge as the coordinates. |
-| 79 | `            for (i = 1; i <= DELAY; i = i + 1) begin` | Advances each later register by one clock edge, regardless of input validity. |
-| 80 | `                common_valid[i] <= common_valid[i-1];` | Moves the old preceding eligibility stamp forward; nonblocking assignments prevent same-edge cascading. |
-| 81 | `                tag_x[i] <= tag_x[i-1];` | Delays x by the identical register-to-register progression. |
-| 82 | `                tag_y[i] <= tag_y[i-1];` | Keeps y aligned with x and eligibility through bubbles. |
-| 83 | `                tag_last[i] <= tag_last[i-1];` | Keeps the row-end tag aligned with the eventual winning result. |
-| 84 | `            end` | Ends the unconditional shift loop for positions one through D. |
-| 85 | `        end` | Closes normal operation; reset/clear and shift cannot both execute on an edge. |
-| 86 | `    end` | Ends the shared metadata sequential block. |
-| 88 | `    // All-or-none qualification forbids an accidental partial-search winner.` | States that a winner is legal only for the entire configured disparity range. |
-| 89 | `    wire full_search = common_valid[ENGINE_DELAY] && (&lane_valid);` | Combines the engine-aligned interior stamp with reduction-AND of all lane valids; one absent result suppresses the whole search beat. |
-| 90 | `    comparator_tree #(.LANES(LANES), .SAD_W(SAD_W), .D_W(D_W)) minimum (` | Reuses the registered minimum reducer with matching cost and disparity packing widths. |
-| 91 | `        .clk(clk), .rst_n(rst_n), .clear_i(clear_i),` | Flushes the comparator on the same reset/clear edge as engines and tags. |
-| 92 | `        .lane_valid_i({LANES{full_search}}), .sad_i(lane_sad),` | Replicates one common qualification bit to every candidate: all real lanes compete together or none do. |
-| 93 | `        .disparity_i(lane_disparity), .valid_o(valid_o),` | Supplies fixed lane labels and directly exposes the reducer's result validity. |
-| 94 | `        .sad_o(sad_o), .disparity_o(disparity_o)` | Routes the chosen cost and disparity directly to backend outputs. |
-| 95 | `    );` | Ends the comparator instance; its own registers provide R reduction stages. |
-| 96 | `    assign x_o = valid_o ? tag_x[DELAY] : '0;` | Selects the t+D coordinate only for a valid winner, otherwise explicitly outputs zero. |
-| 97 | `    assign y_o = valid_o ? tag_y[DELAY] : '0;` | Applies the same valid-qualified behavior to the output bottom-row coordinate. |
-| 98 | `    assign row_last_o = valid_o && tag_last[DELAY];` | Allows row_last only on a visible valid result; an empty interior does not generate completion. |
-| 100 | `    // Protocol assertions are verification only, not extra datapath control.` | Separates diagnostic checks from synthesizable scheduling or recovery mechanisms. |
-| 101 | `    // synthesis translate_off` | Begins a synthesis-excluded simulation-check region. |
-| 102 | `    integer lane;` | Declares the simulation loop index used to check every lane's availability bit. |
-| 103 | `    integer next_x, active_y;` | Tracks the expected next accepted column and the current row's y for protocol diagnostics. |
-| 104 | `    initial begin` | Performs simulation initialization and parameter checking once at startup. |
-| 105 | `        next_x = 0;` | Expects the first accepted column after startup to be x=0. |
-| 106 | `        active_y = 0;` | Initializes the row tracker; the first accepted x=0 may establish a different legal y. |
-| 107 | `        if (K < 1 \|\| PIXEL_W < 1 \|\| LANES < 1 \|\| IMG_W < 1 \|\| IMG_H < 1 \|\|` | Rejects nonpositive window, pixel, lane or image dimensions. |
-| 108 | `            SAD_W < PIXEL_W+$clog2(K*K) \|\| D_W < ((LANES<=1)?1:$clog2(LANES)) \|\|` | Also rejects insufficient full-window cost width or insufficient disparity identifier width. |
-| 109 | `            X_W < ((IMG_W<=1)?1:$clog2(IMG_W)) \|\| Y_W < ((IMG_H<=1)?1:$clog2(IMG_H)))` | Completes the parameter check by requiring enough bits for both image coordinates. |
-| 110 | `            $fatal(1, "SEARCH_PROTOCOL invalid parameters or undersized widths");` | Stops simulation on an invalid parameter contract rather than silently accepting truncation. |
-| 111 | `    end` | Ends the one-time setup; accepted-traffic checks run separately on clock edges. |
-| 112 | `    always @(posedge clk) begin` | Observes protocol state on the same rising edges that accept input beats. |
-| 113 | `        if (!rst_n \|\| clear_i) begin` | Restarts diagnostic row tracking when the actual backend state is reset or cleared. |
-| 114 | `            next_x = 0;` | Requires a new spatial row to restart from its first column after flush. |
-| 115 | `            active_y = 0;` | Discards the old row's diagnostic y state. |
-| 116 | `        end else begin` | Checks traffic only when reset/clear is inactive. |
-| 117 | `            if (valid_i) begin` | Ignores input coordinates and lane availability on global bubbles. |
-| 118 | `                if (x_i != next_x \|\| x_i >= IMG_W \|\| y_i >= IMG_H \|\|` | Detects skipped/repeated accepted x values and coordinates outside the configured image. |
-| 119 | `                    (next_x != 0 && y_i != active_y) \|\| row_last_i !== (x_i == IMG_W-1))` | Requires fixed y after the row's first beat and exact end-of-row marking; case inequality also catches an unknown last flag. |
-| 120 | `                    $fatal(1, "SEARCH_PROTOCOL rows require consecutive x, fixed y and matching last");` | Terminates simulation when the global row-order/tag contract is violated. |
-| 121 | `                for (lane = 0; lane < LANES; lane = lane + 1)` | Checks each configured disparity separately on every accepted column. |
-| 122 | `                    if (right_valid_i[lane] !== (x_i >= lane))` | Allows exactly the disparity-prefix pattern, rejecting absent available columns, premature columns and unknown valid bits. |
-| 123 | `                        $fatal(1, "SEARCH_PROTOCOL missing lane column at x=%0d lane=%0d", x_i, lane);` | Reports the offending coordinate/lane and stops instead of pretending a broken lane history can recover automatically. |
-| 124 | `                next_x = next_x + 1;` | Advances expected spatial position only on a valid beat; it does not wrap at row_last. |
-| 125 | `                active_y = y_i;` | Records the accepted row identifier for the next fixed-y comparison. |
-| 126 | `            end` | Ends accepted-input checks without preventing independent checks of already pipelined work. |
-| 127 | `            if (common_valid[ENGINE_DELAY] && !(&lane_valid))` | Detects a qualified interior beat whose engines are not all ready, even while current input is a bubble. |
-| 128 | `                $fatal(1, "SEARCH_PROTOCOL common interior requires every engine result");` | Stops on missing interior engine results; all-or-none gating is not a substitute for satisfying the protocol. |
-| 129 | `        end` | Closes active diagnostic checking for this edge. |
-| 130 | `    end` | Ends the edge-based verification process, which adds no hardware control. |
-| 131 | `    // synthesis translate_on` | Restores normal synthesis interpretation after the diagnostic-only region. |
-| 132 | `endmodule` | Ends the backend definition; storage/frontend and transport remain outside this boundary. |
-| 133 | `` `default_nettype wire `` | Restores the normal implicit-net default for subsequently compiled source. |
+| 42 | `    typedef struct packed {` | Define one beat tag so its fields cannot drift apart in the shift loop. |
+| 43 | `        logic eligible;` | Marks a valid beat inside the common search interior. |
+| 44 | `        logic [X_W-1:0] x;` | Stores the trailing left-window column. |
+| 45 | `        logic [Y_W-1:0] y;` | Stores its bottom row. |
+| 46 | `        logic last;` | Carries the final-column marker alongside the coordinates. |
+| 47 | `    } beat_tag_t;` | The input concatenation below uses this field order. |
+| 48 | `    beat_tag_t tags [0:DELAY];` | Index zero captures the beat; index D aligns with the winner. |
+| 49 | `    integer i;` | Declares the procedural loop index used to reset and shift the metadata stages. |
+| 51 | `    // Engines receive early columns; masking before warmup would lose history.` | Explains why common-interior gating happens after engines, not at their column inputs. |
+| 52 | `    genvar d;` | Declares the separate elaboration index for constructing fixed-disparity hardware instances. |
+| 53 | `    generate` | Begins elaboration-time replication, not a sequential runtime search. |
+| 54 | `        for (d = 0; d < LANES; d = d + 1) begin : g_lane` | Creates named lane scopes for all disparities from zero through LANES-1. |
+| 55 | `            sad_engine #(.K(K), .PIXEL_W(PIXEL_W), .SAD_W(SAD_W)) engine (` | Instantiates an existing complete-window engine with common dimensions and result width. |
+| 56 | `                .clk(clk), .rst_n(rst_n), .clear_i(clear_i),` | Makes every lane share the same clock and synchronous flush boundary. |
+| 57 | `                .valid_i(valid_i && right_valid_i[d]),` | Accepts a column only when the global beat and this lane's right column are real; leading absent columns do not enter history. |
+| 58 | `                .left_column_i(left_column_i),` | Fans the same left column out to every fixed-disparity engine. |
+| 59 | `                .right_column_i(right_columns_i[d*COL_BITS +: COL_BITS]),` | Selects exactly lane d's K-pixel right column using an indexed part-select. |
+| 60 | `                .valid_o(lane_valid[d]), .sad_o(lane_sad[d*SAD_W +: SAD_W])` | Places the engine's window-valid stamp and cost into corresponding lane slices. |
+| 61 | `            );` | Completes the engine instance without adding a wrapper arithmetic register. |
+| 62 | `            assign lane_disparity[d*D_W +: D_W] = D_W'(d);` | Drives this lane's constant disparity with an explicit D_W-bit cast. |
+| 63 | `        end` | Closes one generated lane scope; all such lanes exist concurrently. |
+| 64 | `    endgenerate` | Ends lane replication before the shared metadata pipeline. |
+| 66 | `    // Keep thresholds at full width: an impossible interior must stay empty.` | Do not truncate a border constant to fit a narrow coordinate bus. |
+| 67 | `    wire eligible = valid_i && x_i >= K+LANES-2 && y_i >= K-1 &&` | Only real columns past the horizontal and vertical warmup can qualify. |
+| 68 | `                    x_i < IMG_W && y_i < IMG_H;` | Both coordinates must also be inside the image. |
+| 69 | `    // Index zero captures this edge; every later index shifts even on bubbles.` | Documents the register-count convention and wall-clock, rather than accepted-beat, delay. |
+| 70 | `    always_ff @(posedge clk) begin` | Registers eligibility and tags on every rising edge. |
+| 71 | `        if (!rst_n \|\| clear_i) begin` | Gives synchronous reset or clear priority over incoming valid data. |
+| 72 | `            for (i = 0; i <= DELAY; i = i + 1)` | Visit every stage, including the engine and winner taps. |
+| 73 | `                tags[i] <= '0;` | Clear eligibility, both coordinates and the last flag together. |
+| 74 | `        end else begin` | Selects normal input capture and edge-by-edge shifting when no flush is active. |
+| 75 | `            tags[0] <= {eligible, x_i, y_i, row_last_i};` | Capture this edge’s full tag, including on bubbles; eligibility decides whether it can qualify. |
+| 76 | `            for (i = 1; i <= DELAY; i = i + 1)` | Advance every later stage on every non-flush edge. |
+| 77 | `                tags[i] <= tags[i-1];` | Nonblocking assignment copies the entire preceding beat, not the just-captured input. |
+| 78 | `        end` | Closes normal operation; reset/clear and shift cannot both execute on an edge. |
+| 79 | `    end` | Ends the shared metadata sequential block. |
+| 81 | `    // All-or-none qualification forbids an accidental partial-search winner.` | States that a winner is legal only for the entire configured disparity range. |
+| 82 | `    beat_tag_t engine_tag, winner_tag;` | Name the two combinational taps; neither adds a register. |
+| 83 | `    assign engine_tag = tags[ENGINE_DELAY];` | Read the metadata aligned with lane-engine outputs. |
+| 84 | `    assign winner_tag = tags[DELAY];` | Read the later stage aligned with the comparator winner. |
+| 85 | `    wire full_search = engine_tag.eligible && (&lane_valid);` | Qualify the entire search only if the coordinate is eligible and every engine has a window. |
+| 86 | `    comparator_tree #(.LANES(LANES), .SAD_W(SAD_W), .D_W(D_W)) minimum (` | Reuses the registered minimum reducer with matching cost and disparity packing widths. |
+| 87 | `        .clk(clk), .rst_n(rst_n), .clear_i(clear_i),` | Flushes the comparator on the same reset/clear edge as engines and tags. |
+| 88 | `        .lane_valid_i({LANES{full_search}}), .sad_i(lane_sad),` | Replicates one common qualification bit to every candidate: all real lanes compete together or none do. |
+| 89 | `        .disparity_i(lane_disparity), .valid_o(valid_o),` | Supplies fixed lane labels and directly exposes the reducer's result validity. |
+| 90 | `        .sad_o(sad_o), .disparity_o(disparity_o)` | Routes the chosen cost and disparity directly to backend outputs. |
+| 91 | `    );` | Ends the comparator instance; its own registers provide R reduction stages. |
+| 92 | `    assign x_o = valid_o ? winner_tag.x : '0;` | Selects the t+D coordinate only for a valid winner, otherwise explicitly outputs zero. |
+| 93 | `    assign y_o = valid_o ? winner_tag.y : '0;` | Applies the same valid-qualified behavior to the output bottom-row coordinate. |
+| 94 | `    assign row_last_o = valid_o && winner_tag.last;` | Allows row_last only on a visible valid result; an empty interior does not generate completion. |
+| 96 | `    // Protocol assertions are verification only, not extra datapath control.` | Separates diagnostic checks from synthesizable scheduling or recovery mechanisms. |
+| 97 | `    // synthesis translate_off` | Begins a synthesis-excluded simulation-check region. |
+| 98 | `    integer lane;` | Declares the simulation loop index used to check every lane's availability bit. |
+| 99 | `    integer next_x, active_y;` | Tracks the expected next accepted column and the current row's y for protocol diagnostics. |
+| 100 | `    initial begin` | Performs simulation initialization and parameter checking once at startup. |
+| 101 | `        next_x = 0;` | Expects the first accepted column after startup to be x=0. |
+| 102 | `        active_y = 0;` | Initializes the row tracker; the first accepted x=0 may establish a different legal y. |
+| 103 | `        if (K < 1 \|\| PIXEL_W < 1 \|\| LANES < 1 \|\| IMG_W < 1 \|\| IMG_H < 1 \|\|` | Rejects nonpositive window, pixel, lane or image dimensions. |
+| 104 | `            SAD_W < PIXEL_W+$clog2(K*K) \|\| D_W < ((LANES<=1)?1:$clog2(LANES)) \|\|` | Also rejects insufficient full-window cost width or insufficient disparity identifier width. |
+| 105 | `            X_W < ((IMG_W<=1)?1:$clog2(IMG_W)) \|\| Y_W < ((IMG_H<=1)?1:$clog2(IMG_H)))` | Completes the parameter check by requiring enough bits for both image coordinates. |
+| 106 | `            $fatal(1, "SEARCH_PROTOCOL invalid parameters or undersized widths");` | Stops simulation on an invalid parameter contract rather than silently accepting truncation. |
+| 107 | `    end` | Ends the one-time setup; accepted-traffic checks run separately on clock edges. |
+| 108 | `    always @(posedge clk) begin` | Observes protocol state on the same rising edges that accept input beats. |
+| 109 | `        if (!rst_n \|\| clear_i) begin` | Restarts diagnostic row tracking when the actual backend state is reset or cleared. |
+| 110 | `            next_x = 0;` | Requires a new spatial row to restart from its first column after flush. |
+| 111 | `            active_y = 0;` | Discards the old row's diagnostic y state. |
+| 112 | `        end else begin` | Checks traffic only when reset/clear is inactive. |
+| 113 | `            if (valid_i) begin` | Ignores input coordinates and lane availability on global bubbles. |
+| 114 | `                if (x_i != next_x \|\| x_i >= IMG_W \|\| y_i >= IMG_H \|\|` | Detects skipped/repeated accepted x values and coordinates outside the configured image. |
+| 115 | `                    (next_x != 0 && y_i != active_y) \|\| row_last_i !== (x_i == IMG_W-1))` | Requires fixed y after the row's first beat and exact end-of-row marking; case inequality also catches an unknown last flag. |
+| 116 | `                    $fatal(1, "SEARCH_PROTOCOL rows require consecutive x, fixed y and matching last");` | Terminates simulation when the global row-order/tag contract is violated. |
+| 117 | `                for (lane = 0; lane < LANES; lane = lane + 1)` | Checks each configured disparity separately on every accepted column. |
+| 118 | `                    if (right_valid_i[lane] !== (x_i >= lane))` | Allows exactly the disparity-prefix pattern, rejecting absent available columns, premature columns and unknown valid bits. |
+| 119 | `                        $fatal(1, "SEARCH_PROTOCOL missing lane column at x=%0d lane=%0d", x_i, lane);` | Reports the offending coordinate/lane and stops instead of pretending a broken lane history can recover automatically. |
+| 120 | `                next_x = next_x + 1;` | Advances expected spatial position only on a valid beat; it does not wrap at row_last. |
+| 121 | `                active_y = y_i;` | Records the accepted row identifier for the next fixed-y comparison. |
+| 122 | `            end` | Ends accepted-input checks without preventing independent checks of already pipelined work. |
+| 123 | `            if (engine_tag.eligible && !(&lane_valid))` | Diagnose a missing engine window at the same metadata tap that qualifies the comparator. |
+| 124 | `                $fatal(1, "SEARCH_PROTOCOL common interior requires every engine result");` | Stops on missing interior engine results; all-or-none gating is not a substitute for satisfying the protocol. |
+| 125 | `        end` | Closes active diagnostic checking for this edge. |
+| 126 | `    end` | Ends the edge-based verification process, which adds no hardware control. |
+| 127 | `    // synthesis translate_on` | Restores normal synthesis interpretation after the diagnostic-only region. |
+| 128 | `endmodule` | Ends the backend definition; storage/frontend and transport remain outside this boundary. |
+| 129 | `` `default_nettype wire `` | Restores the normal implicit-net default for subsequently compiled source. |
 
 ## Spatial history: prefix warmup is not permission to drop a column
 
@@ -310,7 +302,7 @@ The simulation assertions enforce this protocol but are synthesis-excluded. They
 
 ## Why qualification is all-or-none
 
-`common_valid[ENGINE_DELAY]` identifies the coordinate now at the engine outputs. `&lane_valid` demands a complete-window stamp from **every** engine. Their conjunction, `full_search`, is replicated across all comparator candidate-valid bits.
+`engine_tag.eligible` identifies the coordinate now at the engine outputs. `&lane_valid` demands a complete-window stamp from **every** engine. Their conjunction, `full_search`, is replicated across all comparator candidate-valid bits.
 
 The comparator is capable of reducing a subset of valid candidates, but that is intentionally not the meaning of this backend. An interior answer must search the entire configured range; feeding independent lane-valid bits directly into it could return a plausible minimum over only the lanes that happened to be ready. The combined gate suppresses that accidental partial-search answer. The accompanying assertion reports the underlying protocol failure. Neither mechanism rebuilds a lane's damaged history; contiguous accepted input columns remain mandatory.
 

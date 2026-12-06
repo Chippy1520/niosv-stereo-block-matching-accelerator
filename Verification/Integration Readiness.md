@@ -2,7 +2,11 @@
 
 [[Verification]] · [[Verification Map]] · [[Project Plan]] · [[Datapath Study Guide]]
 
-## Verdict
+## Current verdict
+
+The [[Frame Controller]] runs the real packed datapath against a stalled Avalon memory interface. A Nios V/m shared-on-chip-RAM example and CPU driver are included. The [current verification record](../docs/verification/frame-controller.md) distinguishes raw-image checks, Quartus integration and remaining DE2-115/SDRAM work.
+
+## Earlier compute-only verdict (historical below)
 
 **The packed-load compute datapath is implemented and tested; the complete board system is not.** [[Control Emulation]] adds a simulation-only caller to test loading, readiness, bank reuse, drain/clear and result consumption together. It does not add controller RTL or replace interactive datapath review. Publication of the current snapshot is now user-authorized; hardware control remains a separate future milestone.
 

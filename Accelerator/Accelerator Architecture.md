@@ -1,6 +1,6 @@
 # Accelerator architecture
 
-[[System Architecture]] → [[Accelerator Blocks.canvas|accelerator schematic]]. [[Stereo SAD Datapath]] composes the complete compute path; transport and controllers remain **planned**, not implemented RTL.
+[[System Architecture]] → [[Frame Controller]] → [[Stereo SAD Datapath]] → [[Accelerator Blocks.canvas|compute schematic]]. The controller owns bank rotation, shared column issue and Avalon transfers. Each complete PE uses valid/clear to coordinate its calculator and history; it needs no separate local state machine.
 
 - [[Stereo Frontend]] — two vertical row buffers, left broadcast and direct right disparity taps.
 - [[Stereo SAD Datapath]] → [[Stereo Frontend]] + [[SAD Search Backend]] — packed loads through tagged minimum-cost/disparity output; no controller/FIFO/backpressure.

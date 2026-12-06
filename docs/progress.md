@@ -1,5 +1,11 @@
 # Progress log
 
+## Autonomous frame controller and memory integration
+
+All 157 local RTL cases passed. A Nios V/m program in Questa checked all 285 words of the shared-RAM example, including untouched borders. Quartus fitted the standalone 32-lane accelerator at a 50 MHz clock constraint; this does not establish board SDRAM timing or frame rate.
+
+`stereo_sad_accel` loads both images, owns the row banks, scans the fixed disparity range and writes each interior result. One in-flight winner replaces a FIFO; one packed metadata pipeline replaces separate coordinate/valid delays. See the [controller walkthrough](../Accelerator/Frame%20Controller.md), [verification record](verification/frame-controller.md) and [Nios V/m integration](../hardware/README.md). Earlier compute-only checkpoints below remain historical.
+
 ## 2026-11-20 — current project snapshot authorized for teammate sharing
 
 - The user explicitly requested publication of current progress and project state to the existing public GitHub repository. This supersedes the earlier publication pauses below, not the unfinished interactive review or hardware-control/system gates.

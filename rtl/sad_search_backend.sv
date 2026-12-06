@@ -39,10 +39,13 @@ module sad_search_backend #(
     wire [LANES-1:0] lane_valid;
     wire [LANES*SAD_W-1:0] lane_sad;
     wire [LANES*D_W-1:0] lane_disparity;
-    logic common_valid [0:DELAY];
-    logic [X_W-1:0] tag_x [0:DELAY];
-    logic [Y_W-1:0] tag_y [0:DELAY];
-    logic tag_last [0:DELAY];
+    typedef struct packed {
+        logic eligible;
+        logic [X_W-1:0] x;
+        logic [Y_W-1:0] y;
+        logic last;
+    } beat_tag_t;
+    beat_tag_t tags [0:DELAY];
     integer i;
 
     // Engines receive early columns; masking before warmup would lose history.
@@ -60,42 +63,35 @@ module sad_search_backend #(
         end
     endgenerate
 
+    // Keep thresholds at full width: an impossible interior must stay empty.
+    wire eligible = valid_i && x_i >= K+LANES-2 && y_i >= K-1 &&
+                    x_i < IMG_W && y_i < IMG_H;
     // Index zero captures this edge; every later index shifts even on bubbles.
     always_ff @(posedge clk) begin
         if (!rst_n || clear_i) begin
-            for (i = 0; i <= DELAY; i = i + 1) begin
-                common_valid[i] <= 1'b0;
-                tag_x[i] <= '0;
-                tag_y[i] <= '0;
-                tag_last[i] <= 1'b0;
-            end
+            for (i = 0; i <= DELAY; i = i + 1)
+                tags[i] <= '0;
         end else begin
-            // Do not narrow the thresholds: an impossible interior must stay empty.
-            common_valid[0] <= valid_i && x_i >= K+LANES-2 && y_i >= K-1 &&
-                               x_i < IMG_W && y_i < IMG_H;
-            tag_x[0] <= x_i;
-            tag_y[0] <= y_i;
-            tag_last[0] <= row_last_i;
-            for (i = 1; i <= DELAY; i = i + 1) begin
-                common_valid[i] <= common_valid[i-1];
-                tag_x[i] <= tag_x[i-1];
-                tag_y[i] <= tag_y[i-1];
-                tag_last[i] <= tag_last[i-1];
-            end
+            tags[0] <= {eligible, x_i, y_i, row_last_i};
+            for (i = 1; i <= DELAY; i = i + 1)
+                tags[i] <= tags[i-1];
         end
     end
 
     // All-or-none qualification forbids an accidental partial-search winner.
-    wire full_search = common_valid[ENGINE_DELAY] && (&lane_valid);
+    beat_tag_t engine_tag, winner_tag;
+    assign engine_tag = tags[ENGINE_DELAY];
+    assign winner_tag = tags[DELAY];
+    wire full_search = engine_tag.eligible && (&lane_valid);
     comparator_tree #(.LANES(LANES), .SAD_W(SAD_W), .D_W(D_W)) minimum (
         .clk(clk), .rst_n(rst_n), .clear_i(clear_i),
         .lane_valid_i({LANES{full_search}}), .sad_i(lane_sad),
         .disparity_i(lane_disparity), .valid_o(valid_o),
         .sad_o(sad_o), .disparity_o(disparity_o)
     );
-    assign x_o = valid_o ? tag_x[DELAY] : '0;
-    assign y_o = valid_o ? tag_y[DELAY] : '0;
-    assign row_last_o = valid_o && tag_last[DELAY];
+    assign x_o = valid_o ? winner_tag.x : '0;
+    assign y_o = valid_o ? winner_tag.y : '0;
+    assign row_last_o = valid_o && winner_tag.last;
 
     // Protocol assertions are verification only, not extra datapath control.
     // synthesis translate_off
@@ -124,7 +120,7 @@ module sad_search_backend #(
                 next_x = next_x + 1;
                 active_y = y_i;
             end
-            if (common_valid[ENGINE_DELAY] && !(&lane_valid))
+            if (engine_tag.eligible && !(&lane_valid))
                 $fatal(1, "SEARCH_PROTOCOL common interior requires every engine result");
         end
     end

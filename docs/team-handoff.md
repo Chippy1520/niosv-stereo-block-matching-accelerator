@@ -1,6 +1,8 @@
 # Team handoff — stereo SAD FPGA project
 
-This is a shareable snapshot of work in progress, **not a completed board system**. Start with the [README](../README.md), then use the routes below. This document distinguishes implemented hardware, simulation-only scheduling and future control/system work.
+Start at the [frame controller walkthrough](../Accelerator/Frame%20Controller.md). It drives the original packed datapath from a software start through the final accepted write. Use the [accelerator evidence](verification/frame-controller.md) for current results, [hardware guide](../hardware/README.md) for the Nios V/m shared-RAM example, and [software guide](../software/README.md) for packing, borders and ownership. External SDRAM and a board run are still open.
+
+## Earlier compute-only handoff (historical)
 
 See the [publication-time verification record](verification/github-snapshot.md) for fresh check outcomes, synthesis resources and explicit limits.
 

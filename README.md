@@ -4,19 +4,25 @@
 
 SystemVerilog stereo SAD accelerator under incremental development for the **Terasic DE2-115 (Cyclone IV E, EP4CE115F29C7)**, with **Nios V** as the system-integration target. This repository doubles as an **Obsidian study/design vault**.
 
-## Team handoff — current project state
+## Start with one frame
+
+[`stereo_sad_accel.sv`](rtl/stereo_sad_accel.sv) now runs a complete fixed-search frame from a software start command. It loads paired rows, scans columns, waits for each eligible column's winner, and writes that winner before advancing. This is intentionally not a one-result-per-clock memory design: keeping just one winner in flight removes the need for a result FIFO, stall propagation and a pipeline-drain counter.
+
+- **Learn the controller:** [state-by-state walkthrough and exact RTL](Accelerator/Frame%20Controller.md). For the arithmetic, start with the [datapath study guide](Accelerator/Datapath%20Study%20Guide.md).
+- **Run its independent test:** `python scripts/run_tests.py --suite accel`. The expected results are computed from input pixels, not from internal RTL signals.
+- **Integrate it:** [Platform Designer system](hardware/README.md) · [software contract](software/README.md) · [verification results and hardware limits](docs/verification/frame-controller.md). External SDRAM and operation on a physical board have not been demonstrated.
+
+## Earlier compute-only snapshot
 
 **Working compute path:** packed left/right row loading → circular stores with spare-row prefetch → aligned disparity columns → parallel SAD engines → minimum comparator → tagged 32-bit result. The serial row-buffer path is retained separately for reference.
 
-**Next control direction, not implemented:** a central FSM coordinates distributed block controllers, with **one controller per complete PE** covering its column calculator and history buffer. Quartus `.smf` state diagrams and `.bdf` structural views are being considered; no such design files have been created, and their source-of-truth workflow is not frozen.
-
-**Not a board-ready accelerator:** autonomous control, memory transport, Nios V/SDRAM integration, fitting/timing closure and measured end-to-end throughput remain open. Publishing this snapshot does not close those gates or the interactive datapath review.
+The notes below describe the earlier compute-only milestone. For today's controller, CPU test and standalone fit, use the links above.
 
 - **[Teammate handoff: reading route, reproduction commands and next decisions](docs/team-handoff.md)**
 - [Publication-time verification: fresh checks and explicit limits](docs/verification/github-snapshot.md)
 - [Current implementation/readiness](Verification/Integration%20Readiness.md) · [Active plan](System/Project%20Plan.md) · [Progress history](docs/progress.md)
 
-## What works now
+## Compute-only snapshot: implementation and evidence at publication
 
 - **Circular row buffer:** one image stream, K clocked row RAM banks, and one vertical column out. Its internal `row_ram_bank` is independently tested; the full-width default now maps to M9K. No disparity shift inside.
 - **Packed-load stereo frontend:** independent four-pixel/32-bit row loads, explicit shared column reads, two stores with **K active rows plus `SPARE_ROWS` prefetch rows (default/minimum one)**, existing left delay/right cache and matching `(x,y,row_last)` tags. Prefetch writes may share the active read's word address because spare banks do not read. No-copy bank rotation/readiness remains caller-controlled; no FIFO or controller is implemented. The serial buffer above remains a separate lesson/reference, not extra storage in this path.
@@ -123,7 +129,7 @@ GitHub Actions reruns the canonical walkthrough, regression, fault-sensitivity a
 
 Choose **Open folder as vault** and select the repository root. Start at **Home**, then follow **System Architecture** → **Accelerator Architecture** → **Stereo Frontend** / **SAD Engine Architecture** → module notes and **Verification Map**. Folders alone do not create Graph edges. **System/Project Plan.md** owns current review and future work; implemented modules retain their exact-source walkthroughs. The old serial-stage audit is preserved in **Verification/Archive/** and linked from current readiness. Recent personal bookmarks, search/Graph settings, appearance changes and the local navigation CSS are not part of this snapshot; no community plugins or personal workspace files are required to read it. The project canvases remain included.
 
-## Architecture direction
+## Original board architecture target (not the shared-RAM smoke system)
 
 ```text
 host frames (optional Ethernet) ──┐

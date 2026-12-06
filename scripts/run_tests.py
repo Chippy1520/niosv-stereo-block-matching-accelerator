@@ -31,7 +31,9 @@ COMPARATOR_MATRIX = [(1, 1), (2, 8), (3, 8), (5, 8), (11, 15),
 SEARCH_MATRIX = [(1, 8, 1, 1), (1, 8, 9, 3), (2, 8, 7, 1), (3, 8, 13, 5),
                  (5, 8, 3, 7), (11, 8, 640, 32), (11, 8, 641, 7),
                  (16, 8, 24, 3), (3, 1, 13, 4), (11, 10, 17, 5)]
-IMAGE_SUITES = ('frontend', 'search', 'datapath', 'control')
+IMAGE_SUITES = ('frontend', 'search', 'datapath', 'control', 'accel')
+# K, width, height, lanes: smallest, bank wrap, empty x/y and 32-disparity frames.
+ACCEL_MATRIX = [(1, 1, 1, 1), (3, 19, 15, 5), (5, 5, 9, 3), (5, 17, 2, 3), (11, 47, 12, 32)]
 PACKED_SUITES = ('packed-row', 'frontend', 'datapath', 'control')
 # Controller-emulated frames: narrow/empty interiors, odd packed words,
 # multiple spares, production-width storage and the default 32-lane geometry.
@@ -63,6 +65,7 @@ SUITES = {
     'search': ('tb_sad_search_backend', BACKEND_SOURCES),
     'datapath': ('tb_stereo_sad_datapath', DATAPATH_SOURCES),
     'control': ('tb_stereo_control', DATAPATH_SOURCES),
+    'accel': ('tb_stereo_sad_accel', [*DATAPATH_SOURCES, 'stereo_sad_accel.sv']),
     'comparator': ('tb_comparator_tree', ['comparator_tree.sv']),
     'shift': ('tb_right_column_shift', ['right_column_shift.sv']),
     'delay': ('tb_left_column_delay', ['left_column_delay.sv']),
@@ -76,7 +79,7 @@ def main():
     parser.add_argument('--case', metavar='K:P[:W[:T]]', help='One case; frontend K:P:W:T; word-bank DEPTH:WORD_BITS; row-bank DEPTH:PIXEL_BITS; comparator LANES:SAD_BITS. W is row width or shift/pairing taps.')
     parser.add_argument('--random-cycles', type=int, default=2000)
     parser.add_argument('--seed', type=int, help='Nonzero 32-bit xorshift seed')
-    parser.add_argument('--height', type=int, help='Override image height for search/datapath/control benches')
+    parser.add_argument('--height', type=int, help='Override height for search/datapath/control/accel benches')
     parser.add_argument('--spare-rows', type=int, help='Override S for packed-row/frontend/datapath/control; minimum one')
     parser.add_argument('--report', type=Path, default=Path('sim/results.txt'),
                         help='Report path relative to the repository, or absolute; isolates concurrent suites')
@@ -106,8 +109,10 @@ def main():
             cases = [(k, p)]
         except ValueError:
             parser.error('Use K:P[:W[:T]], image suites only for T; K<=64 (bank DEPTH<=2048), P<=16 (word-bank<=128), image W<=2048, T<=64; all positive')
-    if args.height is not None and (args.suite not in ('search', 'datapath', 'control') or not 1 <= args.height <= 2048):
-        parser.error('--height requires search/datapath/control and a value in 1..2048')
+    if args.height is not None and (args.suite not in ('search', 'datapath', 'control', 'accel') or not 1 <= args.height <= 2048):
+        parser.error('--height requires search/datapath/control/accel and a value in 1..2048')
+    if args.suite == 'accel' and args.case and p != 8:
+        parser.error('the accelerator uses 8-bit grayscale inputs')
     if args.spare_rows is not None and (args.suite not in PACKED_SUITES or not 1 <= args.spare_rows <= 64):
         parser.error('--spare-rows requires packed-row/frontend/datapath/control and a value in 1..64')
     if args.random_cycles < 0 or args.random_cycles > 1000000:
@@ -140,10 +145,31 @@ def main():
         if result.returncode:
             raise SystemExit(result.returncode)
 
+    def simulate(suite, label, overrides):
+        top, sources = SUITES[suite]
+        case = ROOT / 'build' / suite / label
+        case.mkdir(parents=True, exist_ok=True)
+        run([compiler, '-g2012', '-Wall', '-I', str(ROOT / 'tests/rtl'), '-s', top, *overrides, '-o', 'sim.vvp',
+             *(str(ROOT / 'rtl' / name) for name in sources), str(ROOT / 'tests/rtl' / f'{top}.sv')], case)
+        command = [runtime, 'sim.vvp', f'+RANDOM_CYCLES={args.random_cycles}']
+        if args.seed is not None:
+            command.append(f'+SEED={args.seed}')
+        if args.vcd:
+            command.append('+VCD')
+        run(command, case)
+
     names = list(SUITES) if args.suite == 'all' else ([args.suite] if args.suite in SUITES else [])
     passed = 0
     for suite in names:
-        top, sources = SUITES[suite]
+        top, _ = SUITES[suite]
+        if suite == 'accel':
+            geometries = [(cases[0][0], width, cases[0][0]+4, taps)] if args.case else ACCEL_MATRIX
+            for k, w, h, lanes in geometries:
+                h = args.height or h
+                params = dict(K=k, IMG_W=w, IMG_H=h, LANES=lanes)
+                simulate(suite, f'k{k}_w{w}_h{h}_lanes{lanes}', [f'-P{top}.{n}={v}' for n, v in params.items()])
+                passed += 1
+            continue
         suite_cases = ROW_MATRIX if suite == 'row' and not args.case else (
             PACKED_ROW_MATRIX if suite == 'packed-row' and not args.case else
             [(n, bits, width) for n, bits in WORD_BANK_MATRIX]
@@ -173,8 +199,6 @@ def main():
                 label += f'_s{spare}'
             if args.height is not None:
                 label += f'_h{args.height}'
-            case = ROOT / 'build' / suite / label
-            case.mkdir(parents=True, exist_ok=True)
             parameters = [f'-P{top}.N={k}', f'-P{top}.P={p}'] if suite in ('comparator', 'row-bank', 'word-bank') else [
                 f'-P{top}.K={k}', f'-P{top}.P={p}']
             if suite in ('row', 'packed-row', *IMAGE_SUITES):
@@ -187,15 +211,7 @@ def main():
                 parameters.append(f'-P{top}.H={args.height}')
             if suite in PACKED_SUITES:
                 parameters.append(f'-P{top}.S={spare}')
-            run([compiler, '-g2012', '-Wall', '-I', str(ROOT / 'tests/rtl'), '-s', top, *parameters, '-o', 'sim.vvp',
-                 *(str(ROOT / 'rtl' / name) for name in sources),
-                 str(ROOT / 'tests/rtl' / f'{top}.sv')], case)
-            command = [runtime, 'sim.vvp', f'+RANDOM_CYCLES={args.random_cycles}']
-            if args.seed is not None:
-                command.append(f'+SEED={args.seed}')
-            if args.vcd:
-                command.append('+VCD')
-            run(command, case)
+            simulate(suite, label, parameters)
             passed += 1
     if args.suite in ('all', 'legacy'):
         # The legacy Python model intentionally has its own fixed six-case matrix.

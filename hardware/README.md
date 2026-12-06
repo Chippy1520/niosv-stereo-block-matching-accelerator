@@ -1,54 +1,41 @@
-# Hardware workspace
+# Connect the accelerator
 
-The hardware is organized using the hierarchy in [`docs/design_hierarchy.md`](../docs/design_hierarchy.md). Do not place every function in one top-level RTL file, and do not create wrappers with no independently testable contract.
+[`stereo_sad_accel_hw.tcl`](platform/stereo_sad_accel_hw.tcl) packages the [controller](../rtl/stereo_sad_accel.sv) and its datapath. The CPU writes the three **accelerator-visible byte addresses** to the CSR slave and starts the frame. The accelerator is a second bus master: it reads the two images and writes results directly to shared memory. No DMA software loop or interrupt is required.
 
-![Proposed RTL module tree](../docs/diagrams/rtl_module_tree.png)
+## Reproduce the small Nios V/m system
 
-## Proposed source hierarchy
+[`shared_ram.tcl`](platform/shared_ram.tcl) is a complete Platform Designer example: CPU and accelerator share 64 KiB of on-chip RAM starting at zero; the CPU sees the accelerator CSRs at `0x10000`. It uses 19×15 pixels, a 3×3 window, five disparities and a 50 MHz clock. It is not the VGA configuration and contains **no SDRAM controller**.
 
-```text
-hardware/
-├── platform/       Platform Designer system, component packaging, clocks/resets
-├── rtl/
-│   ├── control/    CSR, scheduler, address generation, counters
-│   ├── transport/  Avalon read/write masters and stream FIFOs
-│   ├── compute/    reuse buffers, SAD lanes, reducer, best-state merge
-│   └── top/        stereo accelerator top-level integration only
-└── constraints/    board pin, clock, and timing constraints
+Run in an empty build directory with Quartus 22.1std tools on PATH and `REPO` set to the absolute checkout path:
+
+```sh
+qsys-script "--search-path=$REPO/hardware/platform,\$" --script="$REPO/hardware/platform/shared_ram.tcl"
+qsys-generate shared_ram.qsys --synthesis=VERILOG "--search-path=$REPO/hardware/platform,\$"
+quartus_sh -t "$REPO/hardware/platform/check_map.tcl" shared_ram
+mkdir -p bsp
+niosv-bsp -c -s=shared_ram.sopcinfo -t=hal -i=cpu bsp/settings.bsp
 ```
 
-Create these directories when their first real source file is added; empty placeholders are unnecessary.
+On Windows use a scratch path without spaces for BSP generation if the 22.1 launcher misquotes the path. For a component-only project instead, generate [`check_component.tcl`](platform/check_component.tcl) and map `smoke` rather than `shared_ram`.
 
-## Proposed module boundaries
+### Run the CPU comparison in Questa
 
-| Module | Responsibility | Required standalone proof |
-|---|---|---|
-| `stereo_csr` | CPU-visible configuration, command, status, and errors | ID/scratch/start/busy/done register test |
-| `frame_scheduler` | Frame/pass/disparity-group sequencing | Tiny-frame FSM test with stalls |
-| `address_generator` | Convert logical rows/regions into aligned bursts | Stride, alignment, first/last address test |
-| `memory_frontend` | Isolate Avalon transactions from internal streams | Shared-SDRAM pass-through transform |
-| `avalon_read_master` | Accepted read commands and ordered response stream | Random `waitrequest`/latency scoreboard |
-| `avalon_write_master` | Output stream to accepted writes | Random write stalls and final-burst test |
-| `stream_fifo` | `valid/ready` elasticity | Full/empty and simultaneous push/pop test |
-| `stereo_reuse_buffer` | Raster pixels to aligned window/disparity taps | Ramp and impulse border tests |
-| `disparity_lane_array` | Generate `P_LANES` SAD candidate pipelines | Equivalent results for `P=1,2,4` |
-| `candidate_reducer` | Select group minimum with frozen tie rule | Ties and candidate permutations |
-| `best_state_merge` | Merge group winner with prior SDRAM state | Better/worse/equal cost tests |
-| `perf_counters` | Explain total, active, and stalled cycles | Simultaneous event and reset/snapshot test |
-| `stereo_accelerator_top` | Connect verified child contracts | End-to-end tiny frame in simulation/FPGA |
+The [C program](../software/shared_ram_smoke.c) fills two images, calls the [driver](../software/stereo_sad.h), then compares every output word with a CPU-calculated answer. The [simulation reset entry](../tests/system/reset.S) reports the return code through scratch. Zero means the comparison passed.
 
-These names are proposed boundaries. Combine blocks if there is no useful independent interface or test.
+With a RISC-V ELF GCC in `CC`, Intel `elf2hex` and Questa on PATH, and `QUARTUS_ROOTDIR` pointing to the `quartus` installation directory, run in the same disposable build directory:
 
-## Integration gates
+```sh
+"$CC" -march=rv32ia -mabi=ilp32 -mno-relax -msmall-data-limit=0 -Os -ffreestanding -nostdlib \
+  -Ibsp -Ibsp/HAL/inc -Tbsp/linker.x "$REPO/tests/system/reset.S" \
+  "$REPO/software/shared_ram_smoke.c" -lgcc -o smoke.elf
+python "$REPO/tests/system/questa.py" shared_ram/synthesis smoke.elf
+```
 
-1. **G0 — Contract:** freeze pixel, window, disparity, border, tie, state, and stream formats.
-2. **G1 — Platform:** verify the intended external SDRAM region from Nios V.
-3. **G2 — Control:** integrate and verify the CSR slave.
-4. **G3 — Transport:** perform a custom-IP SDRAM read-transform-write pass under stalls.
-5. **G4 — Pixel cost:** integrate one right tap and absolute-difference lane.
-6. **G5 — Window SAD:** produce correct valid-region SAD costs for a tiny frame.
-7. **G6 — Full search:** complete a bit-exact `P_LANES=1` disparity map.
-8. **G7 — Scaling:** compile multiple lane counts and collect resource/timing/throughput results.
-9. **G8 — Continuous:** process ping-pong/ring buffers and expose stable counters/demo output.
+The runner uses the generated interconnect and Intel's installed **Mentor** CPU models. This avoids requesting unrelated simulator models that may be absent from a Lite installation. It does not modify the installed IP. See [verification results](../docs/verification/frame-controller.md).
 
-Preserve a known-good checkpoint after every gate. Retain source HDL, Platform Designer source/scripts, constraints, and reproducible build scripts; generated Quartus outputs remain ignored.
+## Move from on-chip RAM to the DE2-115
+
+1. Start from a working **board** project with verified SDRAM pins, I/O standards, clock phase, reset sequencing and timing constraints. The tracked component QSFs are not a substitute. Verify the intended image region with CPU reads and writes first.
+2. Connect the CPU data manager to `sad.csr` (32-byte window; full-word accesses). Connect both `sad.memory` and the CPU data manager to the same SDRAM. Confirm both masters' address maps. Reads must assert `readdatavalid` at least one cycle after command acceptance. Reset the master, interconnect and memory interface together.
+3. Regenerate the BSP; follow the [packing, cache and ownership contract](../software/README.md). The three buffers must not overlap or wrap the address bus. Test ID and scratch, then repeated frames against a CPU reference including untouched borders.
+4. Fit and time the **combined board design** before programming or claiming throughput. The standalone accelerator fit is not board timing closure.

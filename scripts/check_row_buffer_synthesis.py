@@ -12,12 +12,15 @@ import json
 import os
 from pathlib import Path
 import re
+import runpy
 import shutil
 import subprocess
 import tempfile
 import time
 
+
 ROOT = Path(__file__).resolve().parents[1]
+DATAPATH_SOURCES = runpy.run_path(str(ROOT / 'scripts/run_tests.py'))['DATAPATH_SOURCES']
 
 
 def main():
@@ -27,7 +30,7 @@ def main():
     parser.add_argument('--window', type=int, default=11)
     parser.add_argument('--pixel-bits', type=int, default=8)
     parser.add_argument('--timeout', type=int, default=480)
-    parser.add_argument('--top', choices=['streaming', 'packed', 'frontend', 'datapath'], default='streaming')
+    parser.add_argument('--top', choices=['streaming', 'packed', 'frontend', 'datapath', 'accel'], default='streaming')
     parser.add_argument('--taps', type=int, default=32)
     parser.add_argument('--spare-rows', type=int, default=1)
     args = parser.parse_args()
@@ -37,15 +40,15 @@ def main():
         parser.error('width/window/pixel-bits/timeout/taps/spare-rows must be positive')
     if args.top == 'streaming' and args.window < 2:
         parser.error('streaming window must be >=2 for the RAM check; K=1 is a bypass')
+    if args.top == 'accel' and (args.pixel_bits != 8 or args.spare_rows != 1):
+        parser.error('the accelerator uses 8-bit pixels and one spare row')
     directory, top, sources = {
         'streaming': ('row-buffer-synthesis', 'circular_row_buffer', ['row_ram_bank.sv', 'circular_row_buffer.sv']),
         'packed': ('packed-row-synthesis', 'packed_circular_row_buffer', ['row_word_bank.sv', 'packed_circular_row_buffer.sv']),
         'frontend': ('frontend-synthesis', 'stereo_frontend', ['row_word_bank.sv', 'packed_circular_row_buffer.sv',
                                                            'left_column_delay.sv', 'right_column_shift.sv', 'stereo_frontend.sv']),
-        'datapath': ('datapath-synthesis', 'stereo_sad_datapath', ['row_word_bank.sv', 'packed_circular_row_buffer.sv',
-                    'left_column_delay.sv', 'right_column_shift.sv', 'stereo_frontend.sv', 'column_sad.sv',
-                    'column_sum_buffer.sv', 'sad_engine.sv', 'comparator_tree.sv', 'sad_search_backend.sv',
-                    'stereo_sad_datapath.sv']),
+        'datapath': ('datapath-synthesis', 'stereo_sad_datapath', DATAPATH_SOURCES),
+        'accel': ('accel-synthesis', 'stereo_sad_accel', [*DATAPATH_SOURCES, 'stereo_sad_accel.sv']),
     }[args.top]
     parent = ROOT / 'build' / directory
     parent.mkdir(parents=True, exist_ok=True)
@@ -67,11 +70,11 @@ def main():
         *(f'set_global_assignment -name SYSTEMVERILOG_FILE {name}' for name in sources),
         f'set_global_assignment -name SDC_FILE "{(ROOT / "constraints/column_sum_buffer.sdc").as_posix()}"',
         f'set_parameter -name K {args.window}',
-        f'set_parameter -name PIXEL_W {args.pixel_bits}',
+        *([f'set_parameter -name PIXEL_W {args.pixel_bits}'] if args.top != 'accel' else []),
         f'set_parameter -name IMG_W {args.width}',
-        *([f'set_parameter -name SPARE_ROWS {args.spare_rows}'] if args.top != 'streaming' else []),
+        *([f'set_parameter -name SPARE_ROWS {args.spare_rows}'] if args.top not in ('streaming', 'accel') else []),
         *([f'set_parameter -name TAPS {args.taps}'] if args.top == 'frontend' else []),
-        *([f'set_parameter -name LANES {args.taps}'] if args.top == 'datapath' else []),
+        *([f'set_parameter -name LANES {args.taps}'] if args.top in ('datapath', 'accel') else []),
         '',
     ]), encoding='utf-8')
     command = [args.quartus_map, 'row_memory', '--read_settings_files=on', '--write_settings_files=off']
@@ -108,7 +111,7 @@ def main():
     report_file = work / 'output_files/row_memory.map.rpt'
     report = report_file.read_text(encoding='utf-8', errors='replace') if report_file.is_file() else ''
     evidence['m9k_ram_nodes'] = len(re.findall(r'^;[^\n]*;\s*M9K\s*;\s*Simple Dual Port\s*;', report, re.M))
-    images = 2 if args.top in ('frontend', 'datapath') else 1
+    images = 2 if args.top in ('frontend', 'datapath', 'accel') else 1
     stored_width = args.width if args.top == 'streaming' else ((args.width + 3) // 4) * 4
     row_banks = args.window + (args.spare_rows if args.top != 'streaming' else 0)
     evidence['row_banks_per_image'] = row_banks

@@ -1,5 +1,7 @@
 # Nios V–accelerator integration checklist
 
+For the **implemented** fixed-search accelerator and verified on-chip-RAM system, see the [frame verification record](verification/frame-controller.md). This checklist is for physical SDRAM bring-up. Bursts and FIFOs below are optional throughput ideas, not functional requirements of the one-winner design.
+
 ## Preserve the baseline
 
 - [ ] Archive the working Hello World project and bitstream.

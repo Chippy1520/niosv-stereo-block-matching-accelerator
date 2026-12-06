@@ -9,6 +9,7 @@ runner = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(runner)
 SUITES = runner.SUITES
 MODULES = {
+    'stereo_sad_accel': ('Accelerator/Frame Controller.md', 'accel'),
     'sad_search_backend': ('Accelerator/SAD Search Backend.md', 'search'),
     'stereo_sad_datapath': ('Accelerator/Stereo SAD Datapath.md', 'datapath'),
     'row_word_bank': ('Accelerator/Frontend/Row Word Bank.md', 'word-bank'),

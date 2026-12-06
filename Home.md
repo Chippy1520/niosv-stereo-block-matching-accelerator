@@ -15,9 +15,9 @@
 
 ## Current checkpoint
 
-The **packed-load frontend and full fixed-search compute datapath are implemented**: spare-row storage → aligned columns → SAD engines → tagged minimum-cost/disparity output. Readiness, row ownership and no-copy bank promotion remain caller-controlled.
+The [[Frame Controller]] runs the packed datapath from software start through the final accepted write. Read its state table, then trace one column through [[Stereo SAD Datapath]]. Try `python scripts/run_tests.py --suite accel`.
 
-**Next: interactive module-by-module simplification review and control planning.** A central FSM with distributed local controllers is the direction; one controller covers each complete PE. No controller RTL or visual Quartus design files exist yet. CPU/SDRAM transport, fitted timing and board integration are not established. The user has authorized sharing the current project snapshot, not marking these gates complete.
+**Evidence:** [controller, simulation and Quartus](docs/verification/frame-controller.md) · [Nios V/m shared-RAM example](hardware/README.md). Physical SDRAM and board measurements remain open.
 
 ## Architecture and explanations
 

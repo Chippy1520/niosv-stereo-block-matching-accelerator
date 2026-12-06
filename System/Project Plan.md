@@ -6,6 +6,10 @@ This is the **single active plan for current review and future implementation**.
 
 **Paper-design views:** [[Paper Design Plan.canvas|Original accelerator block plan]] · [[Paper System Plan.canvas|Original whole-system plan]]. Recovered from the pre-cleanup canvases with their original layout and connections, not recreated from memory. They show the intended architecture; this note remains the source of current implementation status and acceptance gates.
 
+## Current frame integration
+
+[[Frame Controller]] now owns the paired word loads, bank rotation, scan and winner writeback described below. Each complete PE uses its existing valid/clear sequencing, not an extra copy of the frame FSM. The [generated Nios V/m shared-RAM example](../hardware/README.md) and [verification record](../docs/verification/frame-controller.md) describe what was exercised. Next hardware gate: verify external SDRAM on the board and compare repeated frames against the CPU reference before reporting throughput.
+
 ## What exists
 
 | Implemented module | Explanation | Source |
@@ -23,10 +27,11 @@ This is the **single active plan for current review and future implementation**.
 | Pipelined minimum reduction | [[Minimum Comparator Tree - Code Walkthrough]] | `rtl/comparator_tree.sv` |
 | Full fixed-disparity search and winner tags | [[SAD Search Backend]] | `rtl/sad_search_backend.sv` |
 | Complete packed-load compute composition | [[Stereo SAD Datapath]] | `rtl/stereo_sad_datapath.sv` |
+| Autonomous Avalon accelerator | [[Frame Controller]] | `rtl/stereo_sad_accel.sv` |
 
 `circular_row_buffer_synth.sv` is the reduced synthesis smoke wrapper, not an additional functional datapath module. [[Verification Map]] links standalone benches and evidence. [[Column Pairing Verification]] verifies the delay/cache pairing only; it does not establish full frontend, lane-bank or board integration.
 
-## Next steps and acceptance gates
+## Original compute-only plan and acceptance gates (historical below)
 
 **Current decision:** the packed frontend, fixed-search backend and complete compute composition exist, including parameterized spare rows. [[Integration Readiness]] separates observed compute evidence from the missing system integration. The serial reference is not extra hardware in the packed path; the original paper canvases are not implementation evidence.
 

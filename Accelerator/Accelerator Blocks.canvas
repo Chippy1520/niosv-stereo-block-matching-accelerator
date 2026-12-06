@@ -1,6 +1,6 @@
 {
 	"nodes":[
-		{"id":"components-note","type":"text","x":0,"y":-180,"width":1900,"height":120,"text":"## Implemented compute datapath\n\n[[Stereo SAD Datapath]] composes packed storage/alignment and [[SAD Search Backend]]. One engine is shown as the replicated lane; the comparator is a child of the backend, not an extra instance. Controllers/transport remain in [[Project Plan]]."},
+		{"id":"components-note","type":"text","x":0,"y":-180,"width":1900,"height":120,"text":"## Implemented compute datapath\n\n[[Frame Controller]] drives [[Stereo SAD Datapath]]: packed row stores and alignment feed [[SAD Search Backend]]. One engine is shown for the replicated lane; the comparator belongs to the backend. See [[Project Plan]] for remaining board work."},
 		{"id":"left-row","type":"text","x":0,"y":0,"width":300,"height":220,"text":"## Left packed row store · RTL\n\nIndependent four-pixel loads → K-row column L[x].\n[[Packed Circular Row Buffer]]"},
 		{"id":"right-row","type":"text","x":0,"y":340,"width":300,"height":220,"text":"## Right packed row store · same RTL\n\nIndependent four-pixel loads → K-row column R[x].\n[[Packed Circular Row Buffer]]"},
 		{"id":"left-delay","type":"text","x":380,"y":0,"width":300,"height":220,"text":"## Left column delay · RTL\n\nRegister one whole column and valid. Match the right cache sampling edge; payload holds during bubbles.\n[[Left Column Delay]]"},

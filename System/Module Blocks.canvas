@@ -7,7 +7,7 @@
       "y": -180,
       "width": 1240,
       "height": 120,
-      "text": "## Whole-system map\n\nThe main plan owns future CPU, memory, transport and display work. The accelerator link opens the implemented compute path; this is not a completed board system."
+      "text": "## Whole-system map\n\nNios V/m programs the [[Frame Controller]] through its CSRs. Both access the same RAM. The example uses on-chip RAM; board SDRAM and display remain separate milestones."
     },
     {
       "id": "cpu",
@@ -35,7 +35,7 @@
       "fromSide": "right",
       "toNode": "accelerator",
       "toSide": "left",
-      "label": "implemented subset; system integration pending"
+      "label": "CSR start/status; shared-memory frames"
     }
   ]
 }

@@ -3,7 +3,11 @@
 
 [[Home]] → **Verification** · [[Integration Readiness]] · [[Verification Map]] · [[Testbench Guide]]
 
-## Current hierarchy of checks
+## Current frame integration
+
+[[Frame Controller]] adds the autonomous scheduler and Avalon master. `python scripts/run_tests.py --suite accel` drives only its software and memory ports and checks complete output words against raw images. See [test results and limits](../docs/verification/frame-controller.md).
+
+## Prior compute-only checkpoint
 
 Thirteen functional RTL blocks have registered standalone benches: [[Row Word Bank]] → [[Packed Circular Row Buffer]] → [[Stereo Frontend - Code Walkthrough]], and [[SAD Search Backend]] → [[Stereo SAD Datapath]]. Storage now has K active plus parameterized spare rows; accepted-read gating preserves spare-write headroom. [[Column Pairing Verification]] remains a local integration bench and the Python/deque checks remain. No FIFO, ownership/readiness controller, transport or board integration is claimed. See [[Testbench Guide]] and [[Hands-on Testbench Lab]].
 

@@ -2,6 +2,7 @@
 
 [[Home]] → [[System Architecture]] → [[Accelerator Architecture]] → [[Stereo Frontend]] / [[SAD Engine Architecture]].
 
+- [[Frame Controller]] — autonomous memory-to-memory accelerator, checked independently at its external ports. [Evidence](../docs/verification/frame-controller.md).
 - [[Verification]] — observed evidence and limits.
 - [[Integration Readiness]] — current packed-compute readiness, caller obligations and remaining controller/platform gates; links the archived serial-stage audit separately.
 - [[Testbench Guide]] — independently scored RTL benches.
