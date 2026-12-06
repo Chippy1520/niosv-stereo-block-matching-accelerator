@@ -1,5 +1,7 @@
 # Project status
 
+**Paper-to-RTL teaching guide:** the [numbered block schematic](paper-core-to-rtl.md) maps each paper block to its module, instance or inline logic. The engine detail follows real pixel values through both sums, selection and writeback. These are documentation of the existing core, not new hardware.
+
 The paper's fixed-disparity engine and frame controller have passed whole-image comparisons, including a 641-pixel-wide input with row padding. The [verification record](verification.md) separates clock counts on the accelerator bus, CPU integration on a small memory, and Quartus fit results.
 
 **Next board milestone:** demonstrate CPU and accelerator access to the same external SDRAM on the DE2-115, then compare a full frame with the CPU reference before measuring performance. The [Avalon guide](../hardware/README.md) starts with the smaller, reproducible on-chip RAM system.

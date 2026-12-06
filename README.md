@@ -4,6 +4,7 @@ For each patch in a rectified grayscale stereo pair, this SystemVerilog accelera
 
 | If you want to… | Start here |
 |---|---|
+| Explain the paper core block by block, with the matching SystemVerilog open | [Numbered schematic, engine detail and code walkthrough](docs/paper-core-to-rtl.md) |
 | Understand the paper design and follow one pixel from RAM back to RAM | [Design and RTL reading map](docs/design.md) |
 | Wire the CPU, accelerator and shared memory in Platform Designer | [Avalon setup](hardware/README.md) |
 | Start a frame, poll it and read the disparity image | [Nios V C API and register map](software/README.md) |
