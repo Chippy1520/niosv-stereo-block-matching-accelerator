@@ -8,7 +8,7 @@ The paper's fixed-disparity engine and frame controller have passed whole-image 
 
 **Controller scheduling:** the controller now reserves a result-buffer slot for each eligible issue and releases it on accepted writeback. That lets successive columns share the existing arithmetic pipeline without changing SAD scores or the memory layout. See the [streaming comparison](streaming-comparison.md) for the schedule comparison; the [archived pipeline evaluation](pipeline-performance.md) records the serial controller at `8d99bbc`.
 
-**Parallel row strips:** the [wrapper](modules/stereo_sad_strips.md) is selectable in Platform Designer; the default remains the one-core bypass. In the [VGA sweep](strip-comparison.md), three cores finished fastest on both shared-port memory profiles. This is not a board FPS measurement.
+**Parallel row strips:** the [wrapper](modules/stereo_sad_strips.md) is selectable in Platform Designer; the default remains the one-core bypass. On [eight real stereo pairs from QVGA through 1080p](resolution-timing.md#how-long-does-a-standard-frame-take), N=3 was fastest among N=1–4 under both shared-port memory profiles. The [VGA sweep](strip-comparison.md) tests larger counts and explains the port limit. These are accelerator simulations, not board FPS.
 
 **Camera geometry and frame size:** the [resolution experiment](resolution-timing.md) measures real stereo pairs from QVGA to 1080p. Changing viewpoint separation on the same-size Cones images changed the winning disparities but not the frame clocks.
 
