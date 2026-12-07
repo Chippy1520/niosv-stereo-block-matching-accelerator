@@ -1,0 +1,6 @@
+size,status,slow85_setup_slack_ns,slow85_effective_period_ns,slow85_clk_fmax,min_hold_slack_ns,hold_corner,setup_from,setup_to,hold_from,hold_to,report_directory
+320x240,queued,,,,,,,,,,
+640x480,global and stage paths measured,6.212,13.788,72.53 MHz,0.18,Fast 1200mV 0C Model,stereo_sad_accel:bands.strip[1].core|state.FRAME_CLEAR,stereo_sad_accel:bands.strip[1].core|stereo_sad_datapath:datapath|sad_search_backend:backend|sad_engine:g_lane[3].engine|column_sad:u_column_sad|g_leaf[8].g_pixel.difference_reg[7],stereo_sad_accel:bands.strip[2].core|stereo_sad_datapath:datapath|sad_search_backend:backend|sad_engine:g_lane[6].engine|column_sum_buffer:u_column_sum_buffer|g_history.wr_ptr[2],stereo_sad_accel:bands.strip[2].core|stereo_sad_datapath:datapath|sad_search_backend:backend|sad_engine:g_lane[6].engine|column_sum_buffer:u_column_sum_buffer|g_history.wr_ptr[2],build/usb-handoff/timing/640x480-46b253407a74
+960x540,queued,,,,,,,,,,
+1280x720,queued,,,,,,,,,,
+1920x1080,queued,,,,,,,,,,

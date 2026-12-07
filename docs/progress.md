@@ -4,7 +4,7 @@
 
 The paper's fixed-disparity engine and frame controller have passed whole-image comparisons, including a 641-pixel-wide input with row padding. The [verification record](verification.md) separates clock counts on the accelerator bus, CPU integration on a small memory, and Quartus fit results.
 
-**Next board milestone:** demonstrate CPU and accelerator access to the same external SDRAM on the DE2-115, then compare a full frame with the CPU reference before measuring performance. The [Avalon guide](../hardware/README.md) starts with the smaller, reproducible on-chip RAM system.
+**Remote board acceptance:** the [USB-only handoff](usb-handoff.md) connects the Windows GUI to a Nios V/m mailbox and three-strip accelerator through the onboard USB-Blaster. Standalone routed acceleration, model tests and capacity calculations are not a board pass. Use the known-answer two-slot test on the actual board and return its receipt. The [Avalon guide](../hardware/README.md) retains the smaller reproducible on-chip RAM experiment.
 
 **Controller scheduling:** the controller now reserves a result-buffer slot for each eligible issue and releases it on accepted writeback. That lets successive columns share the existing arithmetic pipeline without changing SAD scores or the memory layout. See the [streaming comparison](streaming-comparison.md) for the schedule comparison; the [archived pipeline evaluation](pipeline-performance.md) records the serial controller at `8d99bbc`.
 

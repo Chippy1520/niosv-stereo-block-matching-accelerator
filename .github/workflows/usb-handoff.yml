@@ -1,0 +1,25 @@
+name: USB handoff (offline)
+on: [push, pull_request, workflow_dispatch]
+permissions: {contents: read}
+jobs:
+  interfaces:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install simulator, host and RV32 toolchain
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y iverilog gcc-riscv64-unknown-elf python3-tk python3-venv
+          /usr/bin/python3 -m venv --system-site-packages .ci-venv
+          .ci-venv/bin/pip install -r host/windows/requirements.txt pyelftools==0.33 unicorn==2.1.4
+      - name: Exercise actual service ELF, offline host, sizing and SDR pin contract
+        run: |
+          source .ci-venv/bin/activate
+          python software/usb/build.py
+          python software/usb/test_elf.py
+          python -m unittest discover -s host/windows -v
+          python -m unittest discover -s tests/host -v
+          python scripts/accept_usb_board.py --out build/patterns
+          iverilog -g2012 -s tb_board_sdr -o build/sdr.vvp hardware/de2_usb/board_sdr.sv tests/usb_system/tb_board_sdr.sv
+          vvp build/sdr.vvp

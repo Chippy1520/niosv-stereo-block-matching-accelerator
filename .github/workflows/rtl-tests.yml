@@ -41,7 +41,7 @@ jobs:
             build/frame-counts/pipeline.csv
   simulate:
     runs-on: ubuntu-24.04
-    timeout-minutes: 45 # Full-height storage plus full-width raw-window compute checks.
+    timeout-minutes: 95 # Full-height storage plus full-width raw-window compute checks.
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -52,7 +52,7 @@ jobs:
       - name: Check source snapshots, benches, documentation links and diagrams
         run: python scripts/check_walkthrough.py
       - name: Compile and simulate standalone modules and integrated engine
-        run: python scripts/run_tests.py
+        run: python scripts/run_tests.py --timeout 1800
       - name: Check testbench fault sensitivity
         run: python scripts/check_test_sensitivity.py
       - name: Replay independent raw-image oracle

@@ -4,6 +4,8 @@ For each patch in a rectified grayscale stereo pair, this SystemVerilog accelera
 
 | If you want to… | Start here |
 |---|---|
+| Test the DE2-115 from Windows with the programming USB cable only | **[Board-holder handoff: build, cable, GUI, acceptance and return log](docs/usb-handoff.md)** |
+| Distinguish register latency, maximum clock and host frame rate | [Post-route stage timing](docs/routed-timing.md) · [SDRAM and USB budget](docs/usb-capacity.md) |
 | Explain the paper core block by block, with the matching SystemVerilog open | [Numbered schematic, engine detail and code walkthrough](docs/paper-core-to-rtl.md) |
 | Understand the paper design and follow one pixel from RAM back to RAM | [Design and RTL reading map](docs/design.md) |
 | Wire the CPU, accelerator and shared memory in Platform Designer | [Avalon setup](hardware/README.md) |
