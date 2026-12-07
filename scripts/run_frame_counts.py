@@ -13,6 +13,7 @@ import tempfile
 ROOT = Path(__file__).resolve().parents[1]
 TOP = 'tb_frame_counts'
 PERF = ROOT/'tests/perf'
+oracle = runpy.run_path(str(PERF/'timing_oracle.py'))
 # width, height, window size, number of disparities, pattern, RNG seed
 CASES = {'mini': (19, 15, 3, 5, 'shifted', 12345),
          'vga-shift': (640, 480, 11, 32, 'shifted', 12345),
@@ -82,7 +83,7 @@ def run_case(name, sim, out, photos=None):
         for profile in (0, 1):
             offset = log.tell()
             dump = ['+DUMP=observed.hex'] if photos and profile == 0 else []
-            call([*cmd, '+LEFT=left.hex', '+RIGHT=right.hex', '+EXPECTED=expected.hex', f'+PROFILE={profile}', *dump], tmp)
+            call([*cmd, '+LEFT=left.hex', '+RIGHT=right.hex', '+EXPECTED=expected.hex', '+TRACE=writes.txt', f'+PROFILE={profile}', *dump], tmp)
             with (out/f'{sim}.log').open('rb') as recorded:
                 recorded.seek(offset)
                 transcript = recorded.read().decode(errors='replace')
@@ -90,15 +91,15 @@ def run_case(name, sim, out, photos=None):
             stage = record(transcript, 'STAGE_COUNTS')
             if (row['img_w'], row['img_h'], row['k'], row['lanes'], row['profile']) != (w,h,k,lanes,profile):
                 raise RuntimeError(f'{name}: simulator did not use the requested parameters')
+            oracle['validate'](row, stage)
+            with (tmp/'writes.txt').open() as trace, (tmp/'expected.hex').open() as golden:
+                oracle['validate_trace'](row, stage, trace, golden)
             print(f"{name}: profile {profile}, {row['writes']} checked writes, {row['cycles']} clocks", flush=True)
             rows.append(row)
             stages.append(stage)
             if dump:
                 shutil.copyfile(tmp/'observed.hex', out/'observed.hex')
-    a, b = rows
-    wait = lambda row: sum(row[k] for k in ('read_stalls', 'write_stalls', 'response_waits'))
-    if wait(a) != 0 or b['cycles'] - a['cycles'] != wait(b):
-        raise RuntimeError(f'{name}: additional clocks not accounted for by the bus model')
+
     result.write_text(json.dumps({'case':name, **inputs, 'simulator':sim,
                                   'clock_ns':20, 'profiles':rows, 'pipeline':stages}, indent=2)+'\n', encoding='utf-8')
 

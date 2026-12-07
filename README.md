@@ -8,7 +8,7 @@ For each patch in a rectified grayscale stereo pair, this SystemVerilog accelera
 | Understand the paper design and follow one pixel from RAM back to RAM | [Design and RTL reading map](docs/design.md) |
 | Wire the CPU, accelerator and shared memory in Platform Designer | [Avalon setup](hardware/README.md) |
 | Start a frame, poll it and read the disparity image | [Nios V C API and register map](software/README.md) |
-| Explain the first-row fill, one pixel’s pipeline latency and the frame-time bottleneck | [Measured pipeline walkthrough](docs/pipeline-performance.md) |
+| Compare the historical serial issue schedule with credit-reserved streaming | [Streaming comparison](docs/streaming-comparison.md) · [Historical stage timings](docs/pipeline-performance.md) |
 | See how many clocks a frame takes, or reproduce the checks | [Frame counts and verification](docs/verification.md) |
 
 **Try it without an FPGA.** With Python 3 and Icarus Verilog (`iverilog` and `vvp`) on PATH, run this from the repository root:
@@ -17,6 +17,6 @@ For each patch in a rectified grayscale stereo pair, this SystemVerilog accelera
 python scripts/run_tests.py --suite accel
 ```
 
-This is the short controller check. At **640×480**, the full-frame bench checked **281,530** output words: **4,550,371 clocks** with no memory stalls, **5,095,567** with the test's delayed memory. These are accelerator clocks, not CPU or board timings. The [Nios V/m firmware simulation](hardware/README.md#run-the-cpu-comparison-in-questa) tests a separate, smaller system using on-chip RAM.
+This is the short controller check. The controller can issue new columns while earlier winners await writeback; it reserves space before issue so a stalled Avalon write cannot lose a result. The [streaming comparison](docs/streaming-comparison.md) covers accelerator clocks, not CPU or board timings. The [Nios V/m firmware simulation](hardware/README.md#run-the-cpu-comparison-in-questa) tests a separate, smaller system using on-chip RAM.
 
 [Original plans and next hardware milestone](docs/progress.md) · [GitHub verification runs](https://github.com/Chippy1520/niosv-stereo-block-matching-accelerator/actions/workflows/rtl-tests.yml)

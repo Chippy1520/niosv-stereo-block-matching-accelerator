@@ -20,17 +20,18 @@ module stereo_sad_accel #(
     localparam integer Y_W = IMG_H <= 1 ? 1 : $clog2(IMG_H);
     localparam integer BANK_W = $clog2(K+1); // one spare
     localparam integer FIRST_X = K+LANES-2;
-
+    localparam integer MIN_LEVELS = LANES > 1 ? $clog2(LANES) : 1;
+    localparam integer ISSUE_TO_WINNER = 3 + $clog2(K) + MIN_LEVELS;
+    // Two edges to enqueue/accept; one spare credit keeps issue independent of waitrequest.
+    localparam integer SLOT_W = $clog2(ISSUE_TO_WINNER + 2 + 1);
 
     typedef enum logic [3:0] {IDLE, FRAME_CLEAR, LEFT_REQ, LEFT_RESP,
-        RIGHT_REQ, RIGHT_RESP, SCAN, WAIT_WINNER, WRITE_RESULT,
-        ROW_CLEAR, NEXT_ROW} state_t;
+        RIGHT_REQ, RIGHT_RESP, SCAN, DRAIN, ROW_CLEAR, NEXT_ROW} state_t;
     state_t state;
     logic done, config_error;
     wire busy = state != IDLE;
     logic [31:0] left_base, right_base, output_base, scratch;
     logic [31:0] left_addr, right_addr, pixel_output_addr;
-    logic [31:0] result_hold;
     logic [WORD_W-1:0] word_index;
     logic [X_W-1:0] x;
     logic [Y_W-1:0] y;
@@ -38,6 +39,12 @@ module stereo_sad_accel #(
 
     wire winner_valid;
     wire [31:0] winner_record;
+    // Reserve a slot at issue, fill it at winner, release it only on bus acceptance.
+    logic [31:0] results [0:(1 << SLOT_W)-1];
+    logic [SLOT_W:0] reserved, produced, retired;
+    wire full = reserved == {~retired[SLOT_W], retired[SLOT_W-1:0]};
+    wire wrote = avm_write && !avm_waitrequest;
+    wire [SLOT_W:0] next_retired = retired + 1'b1;
     wire aligned = {left_base[1:0],right_base[1:0],output_base[1:0]} == 0;
     function automatic [BANK_W-1:0] next_bank(input [BANK_W-1:0] bank);
         next_bank = bank == K ? '0 : bank + 1'b1;
@@ -65,10 +72,10 @@ module stereo_sad_accel #(
         if (rst_n) case (state)
             LEFT_REQ: begin avm_read = 1'b1; avm_address = left_addr; end
             RIGHT_REQ: begin avm_read = 1'b1; avm_address = right_addr; end
-            WRITE_RESULT: begin
-                avm_write = 1'b1;
+            SCAN, DRAIN: begin
+                avm_write = produced != retired;
                 avm_address = pixel_output_addr;
-                avm_writedata = result_hold;
+                avm_writedata = results[retired[SLOT_W-1:0]];
             end
             default: ;
         endcase
@@ -78,7 +85,7 @@ module stereo_sad_accel #(
     wire row_clear = state == ROW_CLEAR;
     wire left_load = state == LEFT_RESP && avm_readdatavalid;
     wire right_load = state == RIGHT_RESP && avm_readdatavalid;
-    wire issue_column = state == SCAN;
+    wire issue_column = state == SCAN && !full;
     stereo_sad_datapath #(.K(K), .PIXEL_W(8), .IMG_W(IMG_W), .IMG_H(IMG_H),
         .LANES(LANES), .SPARE_ROWS(1)) datapath (
         .clk(clk), .rst_n(rst_n), .frame_clear_i(frame_clear), .row_clear_i(row_clear),
@@ -90,6 +97,22 @@ module stereo_sad_accel #(
         .sad_o(), .disparity_o(), .x_o(), .y_o(), .row_last_o()
     );
 
+    // Each pointer has one extra wrap bit. No reset is needed for invalid slots.
+    always_ff @(posedge clk) begin
+        if (!rst_n || frame_clear) begin
+            reserved <= '0;
+            produced <= '0;
+            retired <= '0;
+        end else begin
+            if (issue_column && x >= FIRST_X) reserved <= reserved + 1'b1;
+            if (winner_valid) begin
+                results[produced[SLOT_W-1:0]] <= winner_record;
+                produced <= produced + 1'b1;
+            end
+            if (wrote) retired <= next_retired;
+        end
+    end
+
     always_ff @(posedge clk) begin
         if (!rst_n) begin
             state <= IDLE;
@@ -100,6 +123,7 @@ module stereo_sad_accel #(
             output_base <= 0;
             scratch <= 0;
         end else begin
+            if (wrote) pixel_output_addr <= pixel_output_addr + 4;
             if (csr_write && csr_address == 5) scratch <= csr_writedata;
             case (state)
                 IDLE: if (csr_write) case (csr_address)
@@ -118,8 +142,7 @@ module stereo_sad_accel #(
                 FRAME_CLEAR: begin
                     left_addr <= left_base;
                     right_addr <= right_base;
-                    // The first K-1 rows are loaded but never scanned.
-                    pixel_output_addr <= output_base + 4*(K-1)*IMG_W;
+                    pixel_output_addr <= output_base + 4*((K-1)*IMG_W + FIRST_X);
                     word_index <= '0;
                     load_bank <= '0;
                     oldest_bank <= '0;
@@ -149,28 +172,16 @@ module stereo_sad_accel #(
                         state <= LEFT_REQ;
                     end
                 end
-                SCAN: begin
-                    if (x >= FIRST_X) state <= WAIT_WINNER;
-                    else begin
-                        x <= x + 1'b1;
-                        pixel_output_addr <= pixel_output_addr + 4;
-                    end
+                SCAN: if (issue_column) begin
+                    if (x == IMG_W-1) state <= DRAIN;
+                    else x <= x + 1'b1;
                 end
-                WAIT_WINNER: if (winner_valid) begin
-                    result_hold <= winner_record;
-                    state <= WRITE_RESULT;
+                // No further issue. Drain through acceptance, not just winner_valid.
+                DRAIN: if (wrote && next_retired == reserved) state <= ROW_CLEAR;
+                ROW_CLEAR: begin
+                    pixel_output_addr <= pixel_output_addr + 4*FIRST_X;
+                    state <= NEXT_ROW;
                 end
-                WRITE_RESULT: if (!avm_waitrequest) begin
-                    // Consuming the last pixel also advances to x=0 of the next row.
-                    pixel_output_addr <= pixel_output_addr + 4;
-                    if (x == IMG_W-1) state <= ROW_CLEAR;
-                    else begin
-                        x <= x + 1'b1;
-                        state <= SCAN;
-                    end
-                end
-
-                ROW_CLEAR: state <= NEXT_ROW;
                 NEXT_ROW: if (y == IMG_H-1) begin
                     done <= 1;
                     state <= IDLE;

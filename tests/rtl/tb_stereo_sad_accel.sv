@@ -80,10 +80,25 @@ module tb_stereo_sad_accel #(
     integer delay_left,p,x,y;
     reg [31:0] want;
     integer last_stalls=0;
+    localparam integer ROW_N=(IMG_W>X0)?IMG_W-X0:1;
+    localparam integer SOAK=64+K+LANES;
+    localparam integer NORMAL=0, READY=1, PRESSURE=2, ABORT_WRITE=3;
+    integer bus_mode=NORMAL, blocked_edges=0, last_accept=-1, adjacent=0;
+    integer mid_holds=0, final_holds=0;
+    function automatic integer hold_length(input integer n);
+        begin
+            if(n==COUNT-1) hold_length=SOAK+11;
+            else if(n==ROW_N/2 || ((n*13+7)%19)<4) hold_length=SOAK+(n*7)%23;
+            else hold_length=0;
+        end
+    endfunction
     always @(negedge clk) begin
         if(!rst_n || !avm_write || writes!=COUNT-1) last_stalls=0;
         // Hold the last result in flight so a premature DONE is observable.
-        if(avm_write && writes==COUNT-1 && last_stalls<5) begin
+        if(bus_mode==READY) avm_waitrequest<=0;
+        else if(bus_mode==ABORT_WRITE) avm_waitrequest<=avm_write && writes>=ROW_N/2;
+        else if(bus_mode==PRESSURE) avm_waitrequest<=avm_write && blocked_edges<hold_length(writes);
+        else if(avm_write && writes==COUNT-1 && last_stalls<5) begin
             avm_waitrequest<=1; last_stalls=last_stalls+1;
         end else avm_waitrequest <= (cycles%19<6 || cycles%7==0);
     end
@@ -91,7 +106,7 @@ module tb_stereo_sad_accel #(
         cycles=cycles+1;
         if(cycles>5000+PIXELS*(LANES+K+80)*8) $fatal(1,"Timeout, writes=%0d/%0d",writes,COUNT);
         avm_readdatavalid<=0; avm_readdata<='x;
-        if(!rst_n) begin pending<=0; stalled<=0; end
+        if(!rst_n) begin pending<=0; stalled<=0; blocked_edges=0; end
         else begin
             if((^{avm_read,avm_write})===1'bx || (avm_read && avm_write)) $fatal(1,"Invalid bus command");
             if(stalled && ({avm_read,avm_write,avm_address}!=={prev_read,prev_write,prev_addr} ||
@@ -115,9 +130,22 @@ module tb_stereo_sad_accel #(
                     response<=read_word(avm_address); pending<=1; delay_left<=cycles%6;
                 end
             end
+            if(avm_write && avm_waitrequest) blocked_edges=blocked_edges+1;
             if(avm_write && !avm_waitrequest) begin
                 if(avm_address<ob || avm_address>=ob+4*PIXELS) $fatal(1,"Output outside frame: %h",avm_address);
                 p=(avm_address-ob)/4; x=p%IMG_W; y=p/IMG_W;
+                if(x!==X0+writes%ROW_N || y!==Y0+writes/ROW_N)
+                    $fatal(1,"Raster order at accepted #%0d: got (%0d,%0d), expected (%0d,%0d)",writes,x,y,X0+writes%ROW_N,Y0+writes/ROW_N);
+                if(bus_mode==READY && x>X0) begin
+                    if(cycles!=last_accept+1) $fatal(1,"Throughput bubble before (%0d,%0d): accept cycles %0d -> %0d, required gap 1",x,y,last_accept,cycles);
+                    adjacent=adjacent+1;
+                end
+                if(bus_mode==PRESSURE) begin
+                    if(blocked_edges!=hold_length(writes)) $fatal(1,"Bad stall stimulus at #%0d: held %0d",writes,blocked_edges);
+                    if(blocked_edges>=SOAK && writes==COUNT-1) final_holds=final_holds+1;
+                    else if(blocked_edges>=SOAK) mid_holds=mid_holds+1;
+                end
+                last_accept=cycles; blocked_edges=0;
                 if(x<X0 || y<Y0 || seen[p]) $fatal(1,"Border or duplicate write at (%0d,%0d)",x,y);
                 want=expected(x,y);
                 if(avm_writedata!==want) $fatal(1,"(%0d,%0d) got %h expected %h",x,y,avm_writedata,want);
@@ -186,6 +214,19 @@ module tb_stereo_sad_accel #(
         run_frame(1);
         wr(1,lb+1); wr(0,1); check(0,7,6); // invalid restart preserves old done
         run_frame(2); run_frame(3);
+        if(COUNT!=0) begin
+            bus_mode=READY; run_frame(4);
+            if(adjacent!=COUNT-(IMG_H-Y0)) $fatal(1,"Missing adjacent pairs: %0d",adjacent);
+            bus_mode=PRESSURE; run_frame(5);
+            if(final_holds!=1 || (ROW_N/2<COUNT-1 && mid_holds==0)) $fatal(1,"Missing long stall coverage");
+            // Abort a stalled mid-row winner; restart with new bases and pixels.
+            bus_mode=ABORT_WRITE; prepare(6); bases(); active=1; wr(0,1);
+            while(blocked_edges<SOAK) @(negedge clk);
+            check(0,7,1); reset_bus(); bus_mode=READY;
+            repeat(SOAK) @(negedge clk); check(0,7,0);
+            run_frame(7);
+            $display("STREAM PASS pairs/frame=%0d long_nonfinal=%0d final_hold=%0d reset_at_record=%0d",COUNT-(IMG_H-Y0),mid_holds,SOAK+11,ROW_N/2);
+        end
         $display("PASS tb_stereo_sad_accel K=%0d W=%0d H=%0d lanes=%0d records/frame=%0d",K,IMG_W,IMG_H,LANES,COUNT);
         $finish;
     end

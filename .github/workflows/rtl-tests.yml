@@ -15,8 +15,8 @@ jobs:
         run: sudo apt-get update && sudo apt-get install -y verilator python3-numpy
       - name: Check every result and count clocks for both full frames and memory profiles
         run: /usr/bin/python3 scripts/run_frame_counts.py --sim verilator
-      - name: Cross-check stage timing and row cadence against the event model
-        run: /usr/bin/python3 scripts/report_pipeline.py build/frame-counts/*/verilator.json --csv build/frame-counts/pipeline.csv
+      - name: Verify accepted-write cadence and compare with the serial schedule
+        run: /usr/bin/python3 scripts/report_pipeline.py build/frame-counts/*/verilator.json --baseline docs/pipeline-counts.csv --csv build/frame-counts/pipeline.csv
       - uses: actions/upload-artifact@v4
         if: always()
         with:

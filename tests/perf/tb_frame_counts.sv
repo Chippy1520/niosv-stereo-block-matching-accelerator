@@ -33,7 +33,8 @@ module tb_frame_counts #(
         @(negedge clk);
     endtask
 
-    string left_path,right_path,expected_path,dump_path;
+    string left_path,right_path,expected_path,dump_path,trace_path;
+    integer trace_fd=0;
     integer profile=0, p, reads=0, writes=0, responses=0;
     longint cycles=0, first_write=-1, last_write=-1, due=-1;
     longint read_stalls=0, write_stalls=0, response_waits=0;
@@ -48,6 +49,10 @@ module tb_frame_counts #(
             !$value$plusargs("EXPECTED=%s",expected_path)) $fatal(1,"Require +LEFT, +RIGHT and +EXPECTED hex paths");
         if ($test$plusargs("PROFILE") && !$value$plusargs("PROFILE=%d",profile)) $fatal(1,"Invalid PROFILE");
         if (profile!==0 && profile!==1) $fatal(1,"Unsupported PROFILE=%0d",profile);
+        if ($value$plusargs("TRACE=%s",trace_path)) begin
+            trace_fd=$fopen(trace_path,"w");
+            if (!trace_fd) $fatal(1,"Cannot open write trace");
+        end
         $readmemh(left_path,left_mem); $readmemh(right_path,right_mem); $readmemh(expected_path,expected);
         for (p=0;p<INPUT_WORDS;p=p+1)
             if ((^left_mem[p])===1'bx || (^right_mem[p])===1'bx) $fatal(1,"Missing/unknown input word %0d",p);
@@ -99,6 +104,7 @@ module tb_frame_counts #(
             if (avm_write && !avm_waitrequest) begin
                 if (avm_address<OB || avm_address>=OB+4*PIXELS) $fatal(1,"Out-of-range write %h",avm_address);
                 p=(avm_address-OB)/4;
+                if (trace_fd) $fdisplay(trace_fd,"%0d %0d %08h",cycles,p,avm_writedata);
                 if (border(p) || written[p]) $fatal(1,"Border/duplicate write at pixel %0d",p);
                 if (avm_writedata!==expected[p]) $fatal(1,"pixel %0d got %h expected %h at edge %0d",p,avm_writedata,expected[p],cycles);
                 result[p]=avm_writedata; written[p]=1; writes=writes+1;
@@ -116,6 +122,7 @@ module tb_frame_counts #(
                 for (p=0;p<PIXELS;p=p+1)
                     if (result[p]!==expected[p] || written[p]==border(p)) $fatal(1,"Final memory mismatch at %0d",p);
                 if ($value$plusargs("DUMP=%s",dump_path)) $writememh(dump_path,result);
+                if (trace_fd) $fclose(trace_fd);
                 report_stages();
                 $display("FRAME_COUNTS k=%0d img_w=%0d img_h=%0d lanes=%0d profile=%0d cycles=%0d reads=%0d writes=%0d responses=%0d read_stalls=%0d write_stalls=%0d response_waits=%0d first_write=%0d last_write=%0d",K,IMG_W,IMG_H,LANES,profile,cycles,reads,writes,responses,read_stalls,write_stalls,response_waits,first_write,last_write);
                 $finish;

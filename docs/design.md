@@ -11,7 +11,7 @@ The team’s sketch asks: **why fetch the same left window for every disparity?*
 | On paper | In this implementation |
 |---|---|
 | The sketch illustrates 32 engines for disparities 0–31. A smaller bank could search in passes and merge the winners. | One engine per disparity from 0 through `LANES−1`; the bank and comparator tree exist. Reducing `LANES` narrows the search. There is no replay scheduler or cross-pass best map. |
-| A controller pairs the images, tracks coordinates, drains rows and returns winners to memory. | A central frame controller now does this. It loads one left word and then its right partner, scans a complete row, and holds one interior winner for writeback. There is no output FIFO. |
+| A controller pairs the images, tracks coordinates, drains rows and returns winners to memory. | A central frame controller now does this. It loads one left word and then its right partner, scans a complete row, and buffers interior winners in issue order until memory accepts them. |
 | Nios V launches the accelerator; both access frames in external SDRAM. Ethernet ingress and VGA display are optional. | The [hardware guide](../hardware/README.md) covers the Avalon connection and the generated Nios V/m example: CPU and accelerator share **64 KiB of on-chip RAM**. Its [CPU comparison](../software/shared_ram_smoke.c) exercises the system in simulation, not the DE2-115 SDRAM pins, timing or bandwidth. |
 
 ## Follow pixel (6, 2) from RAM to RAM
@@ -32,9 +32,11 @@ The controller loads three paired rows before the first scan. Each store has a s
 
 **Pipeline latency.** Count from the internal column read at edge `t`: RAM columns appear after `t`, aligned columns and tags after `t+1`; engines sample at `t+2`. Add `ceil(log2 K)` edges for vertical reduction, one for horizontal accumulation and `max(1, ceil(log2 LANES))` for minimum selection. Here the tagged winner appears **after `t+8`**, before write acceptance.
 
-**Bus acceptance.** If `waitrequest` stays high for two edges, write, address and data remain stable at x = 6. Neither edge transfers data or issues another column; in-flight valid bits still advance. The first unstalled edge commits one write and advances x to 7. A read likewise needs acceptance, then a later `readdatavalid` for its data.
+**Bus acceptance.** Suppose memory stalls the write for (6,2). Address, data and write stay stable; x=7 need not wait for that transfer. The scan may issue more eligible columns while it has credits. Each reserves one slot **at issue**, before its winner exists. Returning winners enter the buffer even during a stall. Only an accepted write removes the oldest word and returns its credit.
 
 **Row boundary.** Drain through the last winner and its accepted write; clear horizontal history and tags on a **separate edge**. Rotate the oldest-bank index and load the next row, retaining overlapping rows. Frame clear instead discards in-flight work and suppresses reads and loads without erasing RAM; a new frame must reestablish bank ownership. For a frame with an interior, `done` follows final write acceptance and row cleanup. The [controller bench](../tests/rtl/tb_stereo_sad_accel.sv) checks stalls, duplicate writes, untouched borders and final-write completion.
+
+**Why one bounded result buffer?** The serial controller at `8d99bbc` waited for every store before issuing the next eligible column. A queue that counts only *arrived* winners is unsafe: a long stall can fill it while more winners are still in flight. Reserving space for both groups bounds storage without adding stall logic to every arithmetic stage. A second queue or a whole-row store is unnecessary for correctness: winners already return in raster order. Buffering cannot make a stalled memory accept writes faster. See the [streaming comparison](streaming-comparison.md) for the measured effect.
 
 ## RTL reading map
 

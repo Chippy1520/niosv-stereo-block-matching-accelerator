@@ -1,6 +1,8 @@
-# What happens between START and the last pixel?
+# Historical pipeline timing: START to the last pixel
 
-**The accelerator fills its first 11 stereo rows once, but it waits for a winner for every output pixel.** On a 640×480 pair with always-ready memory, the first answer is in RAM after **142.14 µs**. The complete frame takes **91.01 ms**. To explain the difference, follow the same run at three scales: one frame, one row buffer, one pixel.
+This page and its frame-budget figure describe **commit `8d99bbc`**. Its SAD arithmetic was already pipelined; its controller serialized eligible columns. For the controller that overlaps issue and writeback, use the [streaming comparison](streaming-comparison.md).
+
+**The baseline accelerator fills its first 11 stereo rows once, but it waits for a winner for every output pixel.** On a 640×480 pair with always-ready memory, the first answer is in RAM after **142.14 µs**. The complete frame takes **91.01 ms**. To explain the difference, follow the same run at three scales: one frame, one row buffer, one pixel.
 
 ![VGA frame-time budget on a common millisecond axis. Waiting for the winner takes 73.20 ms in both runs; loading the two eyes grows from 6.14 to 14.79 ms with delayed memory.](diagrams/vga-frame-budget.png)
 
@@ -15,7 +17,7 @@
 | Scanning the left border and advancing rows | 0.404 ms | 0.404 ms | 41 history-building columns on each scanned row, plus frame/row control. |
 | **START → DONE** | **91.007 ms** | **101.911 ms** | Each clock belongs to exactly one row above. Display times are rounded. |
 
-Slower memory adds **10.904 ms**, not slower arithmetic: **8.643 ms** more loading and **2.261 ms** more writing. The largest baseline cost is the controller’s **one-pixel-at-a-time schedule** (80.4% of frame clocks waiting for a winner). That does *not* mean 80.4% of clocks can be removed. The useful next experiment is to compare this controller with one that can accept a new eligible column before the previous write completes, under the same bus profiles and pixel checks.
+Slower memory adds **10.904 ms**, not slower arithmetic: **8.643 ms** more loading and **2.261 ms** more writing. The largest baseline cost is the controller’s **one-pixel-at-a-time schedule** (80.4% of frame clocks waiting for a winner). That does *not* mean 80.4% of clocks can be removed. See the [streaming comparison](streaming-comparison.md) for that controller experiment.
 
 ## 2. Why isn’t there an answer immediately?
 
@@ -68,7 +70,7 @@ Widening VGA from 640 to 641 needs a **161st packed word per eye per row**. The 
 - [Independent timing model](../tests/perf/timing_oracle.py) predicts from dimensions, register depths and the memory rules, not from the RTL trace. The independent [pixel oracle](../scripts/frame_vectors.py) checks the SAD result and the [frame bench](../tests/perf/tb_frame_counts.sv) checks every write and untouched border. The six runs checked **3,858,460** output words in total.
 - The two [memory profiles and photo sources](verification.md#reproduce-the-counts) are deterministic test cases, not measured SDRAM or best/worst-case guarantees. Verilator 5.020, 8-bit grayscale, simulated 50 MHz (20 ns/clock). No CPU preparation, image file loading, cache maintenance, polling, or display time is included. No board or depth-accuracy claim.
 
-From the repo root, with Python 3.10+, NumPy, Pillow, Verilator 5 and a C++ toolchain:
+To reproduce these historical numbers, use a separate checkout of `8d99bbc`. From that checkout’s root, with Python 3.10+, NumPy, Pillow, Verilator 5 and a C++ toolchain:
 
 ```sh
 python scripts/run_frame_counts.py --sim verilator
