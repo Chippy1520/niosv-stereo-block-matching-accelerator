@@ -8,17 +8,50 @@ This guide is specific to the ABI-1 mailbox and its **32-bit** internal-record d
 
 `Windows GUI/CLI → Quartus System Console → onboard USB-Blaster/JTAG → Avalon master → mailbox + external SDRAM`. Windows sends the packed left and right planes to SDRAM, then publishes **slot, followed by sequence**. Nios V/m checks the request, reports ACK/BUSY, programs the accelerator, and commits DONE/completion or ERROR. The accelerator is an Avalon bus master: it reads/writes image memory itself, with no CPU pixel copy. Windows downloads the result only for the matching completed sequence. Nios does **not** drive a separate USB DMA engine. The GUI reports request/ack/completion, state, errors, transfer progress and times. ABI 1 permits two slots; the reference GUI serializes jobs. Only the precompiled geometry works; changing image dimensions requires rebuilding hardware, firmware descriptor and host validation together. [ABI, offsets and recovery](../software/usb/README.md) · [Windows commands](../host/windows/README.md) · [board address map](../hardware/de2_usb/README.md).
 
+## How the whole system fits together
+
+```mermaid
+flowchart LR
+    Host["Windows CLI or GUI"] <-->|USB-Blaster / JTAG| JTAG["Avalon JTAG master"]
+    JTAG <-->|request and completion| MB["ABI-1 mailbox in FPGA RAM"]
+    MB <--> CPU["Nios V/m · boots from initialized FPGA RAM"]
+    CPU <-->|control and status registers| SAD["Three-strip stereo SAD"]
+    JTAG <-->|input planes and result plane| MEM["SDRAM controller and external SDRAM"]
+    SAD <-->|input reads and result writes| MEM
+```
+
+1. **Board top and Platform Designer.** The board wrapper takes the 50 MHz oscillator, drives the SDRAM clock with a phase-shifted PLL output, and holds the system in reset until the PLL locks. Platform Designer connects the JTAG master, CPU, on-chip RAM, accelerator and SDRAM controller through Avalon. [Board wrapper](../hardware/de2_usb/de2_usb.sv) · [Platform Designer system](../hardware/de2_usb/system.tcl).
+2. **Frame control.** On boot, the firmware publishes the image geometry and slot layout. On each job, it gives the accelerator the two input base addresses and the result base, starts it and waits for completion. The three strips own disjoint horizontal bands of output rows. Each strip reads the preceding 10 input rows it needs at its upper edge, and all three arbitrate for the shared SDRAM port. [Firmware](../software/usb/service.c) · [Strip wrapper](modules/stereo_sad_strips.md).
+3. **Pixel calculation.** Each core unpacks four 8-bit pixels per input word, buffers recent rows, and aligns the left column with 32 right-column taps. Each lane sums 11 absolute differences vertically and accumulates 11 adjacent column sums horizontally. A comparator tree selects the lowest cost, breaking ties toward the smaller disparity. The frame controller retains results through Avalon write stalls. [Datapath walkthrough](modules/stereo_sad_datapath.md) · [Frame controller walkthrough](modules/stereo_sad_accel.md).
+4. **Result.** Each valid SDRAM record contains a validity bit, a disparity in pixels and its SAD cost. After the final write and matching completion, the host decodes the disparity into a grayscale PNG. The full frame coordinates of the crop start at `(41,10)` and the PNG preserves the values 0–31 directly. [Record ABI](../software/README.md#shared-memory-abi) · [Windows client](../host/windows/README.md).
+
+The repository also builds a small CPU/accelerator example with shared on-chip RAM for simulation. The native USB batch target uses the same SAD datapath with packed byte writeback, a USB DEVICE controller and firmware that preloads a batch and schedules result transfers. Its Windows client can apply a calibration lookup table to the returned disparities for depth display. [Small shared-RAM system](../hardware/README.md#run-the-cpu-comparison-in-questa) · [Native USB target](../hardware/de2_native/README.md) · [Batch host](../host/windows/BATCH.md).
+
 ## 1. Build and qualify a programming image
 
 **Evidence for the first bring-up prerelease.** The 22.1 board project generated and passed Analysis & Synthesis (100,406 estimated logic elements, 931,120 memory bits, one PLL). The local compiler issued warnings 12189/12192: simulation-only IP, with core `6AF7_D036` not supporting evaluation mode. An early fitter log also exposed a missing PLL-pin match; this source uses the name emitted by `derive_pll_clocks` and rejects an empty match. Neither an ordinary SOF nor all-corner board timing is certified by this prerelease. The Windows EXE passed its offline two-slot self-test through System Console, and its GUI opened and closed on Windows. The actual RV32 service passed instruction-emulated mailbox/error tests and the SDRAM controller passed independent pin-command simulations, including the 8/7-cycle read/write limits. These are separate checks, not a USB cable or SDRAM hardware test.
 
 1. Clone this repository, record `git rev-parse HEAD`, and use the **same revision** for hardware, firmware and host. Install Quartus Prime Lite **22.1std build 915** with Cyclone IV support, Platform Designer, Nios V tools, the USB-Blaster driver, Windows Git Bash, Python 3.10+ and an RV32I/ILP32-capable GCC. Use the Nios V synthesis entitlement appropriate to your installation. An installation that can generate HDL or run Questa may still lack permission to assemble a normal SOF.
-2. From the repository root, Windows Git Bash: `bash hardware/de2_usb/build.sh`. For a nondefault install, set `QUARTUS_ROOTDIR` to the `quartus` directory and `RVCC` to the bare-metal compiler. The script creates a new build directory, generates `usb_system.sopcinfo`, builds the ELF, embeds it in the 64 KiB reset RAM, and records `firmware.sha256`. Archive the exact reports. **Do not use a standalone `row_memory` project or an old SOF.**
+2. From the repository root in Windows Git Bash, run `bash hardware/de2_usb/build.sh`. Set `QUARTUS_ROOTDIR` to the `quartus` directory for a nondefault install. The script looks for the bundled Ashling compiler alongside Quartus. Set `RVCC` to select a different bare-metal compiler. Each build directory retains its own `usb_system.sopcinfo`, `usb-service.elf`, reset RAM HEX and `firmware.sha256`. A completed build with an ordinary SOF also records `bitstream.sha256`. Keep the reports together with these files.
 3. Inspect `build/usb-handoff/board-location.txt` and the build's map/fit/assembler/TimeQuest reports, not just the script exit status. Require the matching part, pin report, placed/routed design, an ordinary non-time-limited `.sof` for a stand-alone handoff, and no unresolved timing or constraint issues. Check system and forwarded SDRAM clocks, setup/hold at all corners, DQ input **and** output delays and any unconstrained paths. Confirm the populated SDRAM part and PCB delay budget against [board.sdc](../hardware/de2_usb/board.sdc). If no eligible SOF is produced, or SDRAM timing is unconstrained/failing, **stop; return reports rather than treating the image as qualified**. Do not commit generated vendor IP or license files.
 
 ## 2. Connect from Windows
 
-With the DE2-115 powered, RUN/PROG in **RUN**, connect the board's **USB-Blaster programming** port to the PC. Do not use the separate USB host/device ports. Verify the chain with `jtagconfig`; program the verified `.sof` into the **FPGA** through Quartus Programmer (volatile JTAG; do not flash configuration memory). Release KEY[0]. A freshly configured, firmware-initialized reset RAM gives a known boot epoch. No separate ELF download should be necessary with this build. Use only one client at a time.
+With the DE2-115 powered and RUN/PROG in **RUN**, connect the board's **USB-Blaster programming** port to the PC. Verify the chain with `jtagconfig` and program the verified `.sof` into the **FPGA** through volatile JTAG. Release KEY[0]. The service boots from the firmware embedded in reset RAM. Program the same SOF again after a power cycle, including for the cold-boot repeat. Use only one client at a time.
+
+For command-line programming, run this in PowerShell from the repository root **after reviewing the timing and assembler reports**. Adjust the Quartus path and cable name to match the machine. In the chain output, `020F70DD` can appear with a shared device label. Confirm the physical FPGA is the DE2-115's EP4CE115. `@1` selects the first device and applies when the board is the only device on the chain.
+
+```powershell
+$quartus = 'C:/intelFPGA_lite/22.1std/quartus/bin64'
+& "$quartus/jtagconfig.exe"
+$image = Get-Content -Raw build/usb-handoff/board-location.txt |
+    ConvertFrom-StringData
+if (-not $image.sof -or -not (Test-Path -LiteralPath $image.sof)) {
+    throw 'The current build did not publish an ordinary SOF.'
+}
+& "$quartus/quartus_pgm.exe" -c 'USB-Blaster [USB-0]' -m jtag -o "p;$($image.sof)@1"
+if ($LASTEXITCODE -ne 0) { throw 'FPGA programming failed.' }
+```
 
 The Windows desktop bundle can be opened as `StereoUSB.exe` (GUI) or run as `.\StereoUSB.exe list`, `.\StereoUSB.exe status` and `.\StereoUSB.exe --self-test`. It includes the Python runtime, **not** Quartus, its license or its driver. For the source interface, use PowerShell in the checkout:
 
@@ -30,6 +63,8 @@ python host/windows/gui.py
 ```
 
 If more than one master is found, pass `--master '<exact path printed by list>'` or select the path in the GUI. Expect magic `0x53414431`, ABI 1, W=640, H=480, K=11, 32 lanes, N=3, two slots, stride 1,843,200, IDLE/no error and zero request/ack/completed after a fresh boot. Stop for inconsistent status; do not clear the mailbox manually. For only an offline client self-test use `python host/windows/stereo.py --self-test` (mock, not hardware).
+
+After acceptance passes, select two 640×480 8-bit grayscale images in the GUI or run `python host/windows/stereo.py run --left left.png --right right.png --output disparity.png` with the GUI closed. Choose a new output filename. Use a rectified stereo pair so corresponding points are on the same row.
 
 ## 3. Return a reproducible result
 

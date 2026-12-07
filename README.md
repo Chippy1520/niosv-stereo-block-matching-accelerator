@@ -10,7 +10,7 @@
 |---|---|
 | Build the native USB image or check whether this is the right board revision | [ISP1362 target and bring-up](hardware/de2_native/README.md) |
 | Prepare uncompressed pairs, configure the depth LUT and save maps/timestamps on Windows | [Native batch client and manifest](host/windows/BATCH.md) |
-| Reproduce the earlier two-slot **JTAG** bring-up | [Legacy board handoff and GUI](docs/usb-handoff.md) |
+| Build and run the two-slot **JTAG** design | [Full system overview and DE2-115 runbook](docs/usb-handoff.md) |
 | Distinguish register latency, maximum clock and host frame rate | [Post-route stage timing](docs/routed-timing.md) · [SDRAM and USB budget](docs/usb-capacity.md) |
 | Explain the paper core block by block, with the matching SystemVerilog open | [Numbered schematic, engine detail and code walkthrough](docs/paper-core-to-rtl.md) |
 | Understand the paper design and follow one pixel from RAM back to RAM | [Design and RTL reading map](docs/design.md) |

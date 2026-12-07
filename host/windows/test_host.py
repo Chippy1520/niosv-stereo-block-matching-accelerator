@@ -1,6 +1,7 @@
 """Run with python -m unittest discover -s host/windows. No hardware access."""
 import os
 from pathlib import Path
+import sys
 import tempfile
 import unittest
 from unittest.mock import patch
@@ -10,6 +11,17 @@ import stereo
 
 
 class HostTests(unittest.TestCase):
+    def test_console_eof_after_completion(self):
+        worker = (
+            "import os, stat, sys\n"
+            "assert stat.S_ISFIFO(os.fstat(sys.stdin.fileno()).st_mode)\n"
+            "print('SADHOST OK', flush=True)\n"
+            "assert sys.stdin.read() == ''\n"
+        )
+        events = []
+        stereo.invoke([sys.executable, '-c', worker], os.environ, Path.cwd(), 10, events.append)
+        self.assertEqual(events, ['OK'])
+
     def test_reference(self):
         stereo.self_test(log=lambda _: None)
 

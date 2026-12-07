@@ -29,7 +29,8 @@ def console_path(explicit):
 
 def invoke(cmd, env, directory, timeout, log):
     deadline = time.monotonic() + timeout
-    p = subprocess.Popen(cmd, env=env, cwd=directory, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE,
+    # System Console starts shutting down when its CLI sees EOF, even while --script is still running.
+    p = subprocess.Popen(cmd, env=env, cwd=directory, stdin=subprocess.PIPE, stdout=subprocess.PIPE,
                          stderr=subprocess.STDOUT, text=True, errors='replace', creationflags=getattr(subprocess, 'CREATE_NO_WINDOW', 0))
     lines = queue.Queue()
     def pump():
@@ -55,6 +56,8 @@ def invoke(cmd, env, directory, timeout, log):
                 if msg.startswith('ERROR '):
                     raise RuntimeError(msg[6:])
                 success = msg == 'OK'
+                if success:
+                    p.stdin.close()
             elif line.strip():
                 diagnostic = line[-500:]
         if p.wait(timeout=max(0, deadline-time.monotonic())) or not success:
@@ -62,6 +65,7 @@ def invoke(cmd, env, directory, timeout, log):
     except (queue.Empty, subprocess.TimeoutExpired):
         raise RuntimeError('System Console deadline expired; inspect status before retrying') from None
     finally:
+        p.stdin.close()
         if p.poll() is None:
             if os.name == 'nt':
                 subprocess.run(['taskkill', '/PID', str(p.pid), '/T', '/F'], capture_output=True, timeout=10)

@@ -1,6 +1,6 @@
 # DE2-115 USB-Blaster board build
 
-Run `bash hardware/de2_usb/build.sh` from Windows Git Bash with Quartus Lite 22.1std. This builds a fresh ignored `build/usb-handoff/board-build-*` and publishes the absolute `.sopcinfo` and (if assembly succeeds) `.sof` paths in `build/usb-handoff/board-location.txt`. The project here is the source template; open the generated `.qpf` to inspect a built revision. Never point the root project at this QSF. Platform Designer recopies the SAD RTL at generation time.
+Run `bash hardware/de2_usb/build.sh` from Windows Git Bash with Quartus Lite 22.1std. This creates an ignored `build/usb-handoff/board-build-*` with its own ELF, HEX and Quartus reports. `build/usb-handoff/board-location.txt` identifies the current attempt. It records `sof=` only when the assembler succeeds, TimeQuest runs successfully and the ordinary `de2_usb.sof` is present. Review timing slack and constraints before programming. Open the generated `.qpf` to inspect a built revision. Platform Designer recopies the SAD RTL at generation time.
 
 | Byte address | Size | Accessible by |
 |---|---:|---|

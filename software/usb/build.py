@@ -1,4 +1,5 @@
 """Cross-build the freestanding service. Set RVCC to override tool discovery."""
+import argparse
 import os
 from pathlib import Path
 import shutil
@@ -22,11 +23,14 @@ def compiler():
 
 
 if __name__ == '__main__':
-    OUT.mkdir(exist_ok=True)
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--output', type=Path, default=ELF)
+    elf = parser.parse_args().output.resolve()
+    elf.parent.mkdir(parents=True, exist_ok=True)
     subprocess.run([compiler(), '-march=rv32i', '-mabi=ilp32', '-Os', '-std=c11',
                     '-Wall', '-Wextra', '-Werror', '-ffreestanding', '-fno-pic',
                     '-msmall-data-limit=0', '-mno-relax', '-nostdlib', '-nostartfiles',
                     '-Wl,--build-id=none,-s', '-Tstandalone/reset.ld',
                     '-I' + os.environ.get('BSP_INCLUDE', 'standalone'),
-                    'start.S', 'service.c', '-o', str(ELF)], cwd=HERE, check=True)
-    print(ELF)
+                    'start.S', 'service.c', '-o', str(elf)], cwd=HERE, check=True)
+    print(elf)
