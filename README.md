@@ -1,10 +1,16 @@
-# Nios V stereo block-matching accelerator
+# Nios V stereo accelerator on DE2-115
 
-For each patch in a rectified grayscale stereo pair, this SystemVerilog accelerator finds the horizontal shift with the lowest sum of absolute differences (SAD). It keeps the original paper design: reuse buffered rows, broadcast one left column to all disparity engines, and compare their costs. Nios V supplies three buffer addresses and starts the frame; the accelerator moves the pixels over Avalon-MM.
+**Workload:** preload up to 100 uncompressed 640×480 stereo pairs, compute full-resolution disparity on the FPGA, and return one byte per pixel to Windows. The accelerator searches 32 horizontal disparities with an 11×11 SAD window. Nios V owns the accelerator; the Windows host owns calibration and presentation.
+
+**Batch data path:** `raw left/right → board SDRAM → three-strip SAD → 8-bit map + Nios timestamps → Windows depth LUT`. Preload ends before processing starts. While map *i* is being transferred, the accelerator may work on pair *i+1* using the other result slot. Nothing is recomputed on Windows to produce the displayed disparity. [Batch messages and ownership](docs/batch-protocol.md) · [Results, timing limits and hardware acceptance](docs/batch-results.md) · [Project status](docs/progress.md).
+
+**Check the USB controller before building.** The native USB DEVICE target in `hardware/de2_native` is for the **ISP1362** version of the DE2-115, not the later **CY7C67200** version. Check the chip marking near the Type-B port. Do not load an ISP1362 pinout on a Cypress board. The USB-Blaster/JTAG mailbox is a separate, older transport. No physical native-USB batch time or end-to-end frame rate has been measured.
 
 | If you want to… | Start here |
 |---|---|
-| Test the DE2-115 from Windows with the programming USB cable only | **[Board-holder handoff: build, cable, GUI, acceptance and return log](docs/usb-handoff.md)** |
+| Build the native USB image or check whether this is the right board revision | [ISP1362 target and bring-up](hardware/de2_native/README.md) |
+| Prepare uncompressed pairs, configure the depth LUT and save maps/timestamps on Windows | [Native batch client and manifest](host/windows/BATCH.md) |
+| Reproduce the earlier two-slot **JTAG** bring-up | [Legacy board handoff and GUI](docs/usb-handoff.md) |
 | Distinguish register latency, maximum clock and host frame rate | [Post-route stage timing](docs/routed-timing.md) · [SDRAM and USB budget](docs/usb-capacity.md) |
 | Explain the paper core block by block, with the matching SystemVerilog open | [Numbered schematic, engine detail and code walkthrough](docs/paper-core-to-rtl.md) |
 | Understand the paper design and follow one pixel from RAM back to RAM | [Design and RTL reading map](docs/design.md) |
@@ -15,7 +21,7 @@ For each patch in a rectified grayscale stereo pair, this SystemVerilog accelera
 | Choose camera spacing or budget time from QVGA to 1080p | [Physical baseline experiment and measured resolution sweep](docs/resolution-timing.md) |
 | See how many clocks a frame takes, or reproduce the checks | [Frame counts and verification](docs/verification.md) |
 
-**Try it without an FPGA.** With Python 3 and Icarus Verilog (`iverilog` and `vvp`) on PATH, run this from the repository root:
+**Try it without an FPGA.** With Python 3 and native GCC, run `python tests/batch/integration.py --full` to test preloading, overlap and output integrity for 1, 5 and 100 pairs. This uses the real host and scheduler with modeled peripherals. To test the accelerator RTL separately, install Icarus Verilog (`iverilog` and `vvp`) and run:
 
 ```sh
 python scripts/run_tests.py --suite accel

@@ -1,5 +1,7 @@
 # Project status
 
+**Current showcase:** 640×480 raw stereo, all inputs preloaded, then full 8-bit disparity maps in frame order. The production host and scheduler passed a modeled 100-pair exchange; the FPGA-side service cross-links and the USB bridge and driver have separate bus-level tests. See [the batch wire contract](batch-protocol.md) and [results and interpretation](batch-results.md). Still open: a timed, pixel-checked native USB capture on a matching [ISP1362 board](../hardware/de2_native/README.md). No Cypress board target, native board FPS, or timing-qualified native image is claimed. The older JTAG evidence below uses a different ABI and 32-bit return size.
+
 **Paper-to-RTL teaching guide:** the [numbered block schematic](paper-core-to-rtl.md) maps each paper block to its module, instance or inline logic. The engine detail follows real pixel values through both sums, selection and writeback. These are documentation of the existing core, not new hardware.
 
 The paper's fixed-disparity engine and frame controller have passed whole-image comparisons, including a 641-pixel-wide input with row padding. The [verification record](verification.md) separates clock counts on the accelerator bus, CPU integration on a small memory, and Quartus fit results.

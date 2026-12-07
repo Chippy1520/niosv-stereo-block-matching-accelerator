@@ -1,0 +1,31 @@
+name: Native batch protocol (host + C firmware model)
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  batch:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Host and wire integrity
+        run: |
+          python -m pip install pillow
+          python -m unittest discover -s host/windows -p test_batch.py -v
+          python -m unittest discover -s tests/batch -p test_wire.py -v
+      - name: Real protocol implementations, emulated device I/O (not a board run)
+        run: |
+          python tests/batch/integration.py --full
+          python software/batch/test_engine.py --full
+      - name: Native USB firmware against modeled chip registers (test IDs only)
+        run: |
+          gcc -std=c11 -Wall -Wextra -Werror -DISP1362_TEST_IO -DNATIVE_USB_VID=0x1234 -DNATIVE_USB_PID=0x5678 -Isoftware/batch software/batch/native_usb.c tests/batch/isp1362_driver_test.c -o "$RUNNER_TEMP/dc-test"
+          "$RUNNER_TEMP/dc-test"
+      - name: ISP1362 external bus bridge (not a USB endpoint model)
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y iverilog
+          iverilog -g2012 -s tb_isp1362_dc -o "$RUNNER_TEMP/bridge.vvp" hardware/de2_native/isp1362_dc.sv tests/batch/tb_isp1362_dc.sv
+          vvp "$RUNNER_TEMP/bridge.vvp"

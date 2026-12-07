@@ -1,4 +1,6 @@
-# Board-holder handoff: DE2-115 → Windows, one USB cable
+# Legacy board handoff: USB-Blaster/JTAG (not USB DEVICE)
+
+This guide is specific to the ABI-1 mailbox and its **32-bit** internal-record download. For the packed 8-bit, 100-pair native USB batch, use the [batch contract](batch-protocol.md) and [results guide](batch-results.md). The images and host programs are not interchangeable.
 
 **Purpose:** verify a 640×480-per-eye, 11×11 SAD, 32-disparity, three-strip system on the Cyclone IV EP4CE115F29C7. This is a source handoff for hardware bring-up, not a claim of board timing closure or 30 returned pairs/s. No camera, VGA monitor, Ethernet cable, serial COM port or native USB firmware is required.
 

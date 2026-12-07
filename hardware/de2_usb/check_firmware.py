@@ -4,7 +4,8 @@ from pathlib import Path
 import struct
 
 
-def check(elf_path, hex_path):
+def check(elf_path, hex_path, max_segment_end=4096):
+    if not 0 < max_segment_end <= 65536: raise ValueError('bad reset RAM limit')
     e=elf_path.read_bytes()
     if e[:6]!=b'\x7fELF\x01\x01' or struct.unpack_from('<H',e,18)[0]!=243 or struct.unpack_from('<I',e,24)[0]!=0:
         raise ValueError('expected little-endian RV32 ELF, entry 0')
@@ -13,7 +14,7 @@ def check(elf_path, hex_path):
     for i in range(num):
         typ,off,va,pa,size,mem,_,_=struct.unpack_from('<8I',e,ph+i*step)
         if typ!=1:continue
-        if va!=pa or pa+mem>4096 or mem<size or off+size>len(e):raise ValueError('bad reset segment')
+        if va!=pa or pa+mem>max_segment_end or mem<size or off+size>len(e):raise ValueError('bad reset segment')
         expected[pa:pa+size]=e[off:off+size]; loaded+=size
     if not loaded or not any(expected[:4]):raise ValueError('empty reset code')
     actual=bytearray(65536);covered=set();high=0;eof=False
@@ -34,5 +35,6 @@ def check(elf_path, hex_path):
     return loaded
 
 if __name__=='__main__':
-    p=argparse.ArgumentParser(description=__doc__);p.add_argument('elf',type=Path);p.add_argument('hex',type=Path);a=p.parse_args()
-    print(f'PASS: reset vector and {check(a.elf,a.hex)} ELF load bytes match RAM image; remaining bytes zero')
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument('elf',type=Path);p.add_argument('hex',type=Path)
+    p.add_argument('--max-segment-end', type=int, default=4096);a=p.parse_args()
+    print(f'PASS: reset vector and {check(a.elf,a.hex,a.max_segment_end)} ELF load bytes match RAM image; remaining bytes zero')

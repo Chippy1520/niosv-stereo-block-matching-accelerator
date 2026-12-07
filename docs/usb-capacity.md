@@ -1,4 +1,6 @@
-# Can the Windows USB path sustain 30 stereo pairs/s?
+# Historical capacity calculation: USB-Blaster/JTAG and 32-bit results
+
+The figures below refer to the two-slot ABI-1 design only. For preloaded 480p inputs, one-byte disparity outputs and sequential native USB reads overlapped with compute, use [batch results and interpretation](batch-results.md).
 
 **Capacity: yes for two slots at all five sizes. Throughput: not established.** Even 320×240 requires 13.824 MB/s of useful round-trip payload. At 1280×720 and above, the combined traffic cannot fit on a single ideal 32-bit, 50 MHz command port at 30 pairs/s, even with an infinitely fast cable. MB/s below means decimal millions of bytes/s; MiB means 2²⁰ bytes. A frame here is a complete stereo pair plus its result.
 

@@ -1,5 +1,7 @@
 # Windows stereo host — USB-Blaster JTAG to Avalon-MM
 
+This page covers the legacy programming-cable client. The native USB DEVICE batch has a [different wire protocol](../../docs/batch-protocol.md); do not run this GUI against it.
+
 From the repository root in PowerShell, use Python 3.10+ with Tk and the locally installed Quartus System Console. No COM port, serial driver, programmer, or network server is used by this client.
 
 ```powershell
