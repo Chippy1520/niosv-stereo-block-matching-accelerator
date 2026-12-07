@@ -15,6 +15,8 @@ jobs:
         run: sudo apt-get update && sudo apt-get install -y verilator python3-numpy
       - name: Check every result and count clocks for both full frames and memory profiles
         run: /usr/bin/python3 scripts/run_frame_counts.py --sim verilator
+      - name: Cross-check stage timing and row cadence against the event model
+        run: /usr/bin/python3 scripts/report_pipeline.py build/frame-counts/*/verilator.json --csv build/frame-counts/pipeline.csv
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -22,6 +24,7 @@ jobs:
           path: |
             build/frame-counts/*/verilator.json
             build/frame-counts/*/verilator.log
+            build/frame-counts/pipeline.csv
   simulate:
     runs-on: ubuntu-24.04
     timeout-minutes: 45 # Full-height storage plus full-width raw-window compute checks.

@@ -41,6 +41,8 @@ module tb_frame_counts #(
     reg held_read, held_write;
     bit stalled=0;
 
+    `include "stage_probe.svh"
+
     initial begin
         if (!$value$plusargs("LEFT=%s",left_path) || !$value$plusargs("RIGHT=%s",right_path) ||
             !$value$plusargs("EXPECTED=%s",expected_path)) $fatal(1,"Require +LEFT, +RIGHT and +EXPECTED hex paths");
@@ -68,6 +70,7 @@ module tb_frame_counts #(
             avm_readdatavalid=(due==cycles);
             avm_readdata=avm_readdatavalid ? reply : 32'bx;
             @(posedge clk);
+            sample_stage_edge();
             if ((^{avm_read,avm_write})===1'bx || (avm_read && avm_write)) $fatal(1,"Invalid bus command");
             if (stalled && ({avm_read,avm_write,avm_address}!=={held_read,held_write,held_addr} ||
                             (held_write && avm_writedata!==held_data))) $fatal(1,"Command changed during stall");
@@ -106,12 +109,14 @@ module tb_frame_counts #(
             // At edge zero, switch CSR from START to status without an intervening posedge.
             @(negedge clk);
             csr_write=0; csr_read=1; #1;
+            sample_stage_results();
             if (csr_readdata[2:0]===3'b010) begin
                 if (stalled || due>=0 || responses!=reads || reads!=READS || writes!=OUTPUTS)
                     $fatal(1,"Incomplete frame: reads=%0d/%0d responses=%0d writes=%0d/%0d",reads,READS,responses,writes,OUTPUTS);
                 for (p=0;p<PIXELS;p=p+1)
                     if (result[p]!==expected[p] || written[p]==border(p)) $fatal(1,"Final memory mismatch at %0d",p);
                 if ($value$plusargs("DUMP=%s",dump_path)) $writememh(dump_path,result);
+                report_stages();
                 $display("FRAME_COUNTS k=%0d img_w=%0d img_h=%0d lanes=%0d profile=%0d cycles=%0d reads=%0d writes=%0d responses=%0d read_stalls=%0d write_stalls=%0d response_waits=%0d first_write=%0d last_write=%0d",K,IMG_W,IMG_H,LANES,profile,cycles,reads,writes,responses,read_stalls,write_stalls,response_waits,first_write,last_write);
                 $finish;
             end else if (csr_readdata[2:0]!==3'b001) $fatal(1,"Bad status %h at edge %0d",csr_readdata,cycles);

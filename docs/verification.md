@@ -1,5 +1,7 @@
 # Verification and frame timing
 
+For the time breakdown rather than just the totals, see [one frame, one buffer, one pixel](pipeline-performance.md): measured load and warm-up, registered stage timing, and same-row output cadence.
+
 ## How many clocks does a frame take?
 
 The [frame bench](../tests/perf/tb_frame_counts.sv) starts the actual accelerator through its CSR port. **START is edge 0; the count ends on the rising edge that sets DONE.** Reset, CPU setup/polling, file I/O and simulator runtime are excluded. Each run checks every accepted write against an [independent pixel oracle](../scripts/frame_vectors.py) and verifies that border locations remain untouched.

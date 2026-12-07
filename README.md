@@ -8,6 +8,7 @@ For each patch in a rectified grayscale stereo pair, this SystemVerilog accelera
 | Understand the paper design and follow one pixel from RAM back to RAM | [Design and RTL reading map](docs/design.md) |
 | Wire the CPU, accelerator and shared memory in Platform Designer | [Avalon setup](hardware/README.md) |
 | Start a frame, poll it and read the disparity image | [Nios V C API and register map](software/README.md) |
+| Explain the first-row fill, one pixel’s pipeline latency and the frame-time bottleneck | [Measured pipeline walkthrough](docs/pipeline-performance.md) |
 | See how many clocks a frame takes, or reproduce the checks | [Frame counts and verification](docs/verification.md) |
 
 **Try it without an FPGA.** With Python 3 and Icarus Verilog (`iverilog` and `vvp`) on PATH, run this from the repository root:
