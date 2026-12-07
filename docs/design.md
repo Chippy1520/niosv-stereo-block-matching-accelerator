@@ -38,6 +38,14 @@ The controller loads three paired rows before the first scan. Each store has a s
 
 **Why one bounded result buffer?** The serial controller at `8d99bbc` waited for every store before issuing the next eligible column. A queue that counts only *arrived* winners is unsafe: a long stall can fill it while more winners are still in flight. Reserving space for both groups bounds storage without adding stall logic to every arithmetic stage. A second queue or a whole-row store is unnecessary for correctness: winners already return in raster order. Buffering cannot make a stalled memory accept writes faster. See the [streaming comparison](streaming-comparison.md) for the measured effect.
 
+## Optional parallel row strips
+
+The [Platform Designer component](../hardware/README.md) uses the [strip wrapper](modules/stereo_sad_strips.md), which instantiates one `stereo_sad_accel` directly at the default `N=1`. `LANES` searches disparities for one pixel; `N` lets cores scan different output rows. The strips span the full width, so neither the disparity range nor the horizontal border changes.
+
+A window is tagged by its bottom-right pixel. A strip whose first owned output row is global `g` must read from `g−(K−1)`: local input row zero is the top of the first window, and local row `K−1` produces global row `g`. Neighbours reread these `K−1` halo rows from both images but never own the same output row. Writes from different strips may interleave on the bus; each accepted record still lands at `output_base + 4*(global_y*IMG_W + x)`. Read the completed buffer by address, not by transfer order.
+
+Replication can overlap scans, but the cores share one memory port. Halo reads add traffic; valid output writes do not decrease. The [strip comparison](strip-comparison.md) should be read for its tested geometry and memory timing, not as a universal choice of `N`.
+
 ## RTL reading map
 
 Follow the active path from frame sequencing down to storage and arithmetic. The first link opens a short line guide with the matching RTL; the last opens its self-checking bench.

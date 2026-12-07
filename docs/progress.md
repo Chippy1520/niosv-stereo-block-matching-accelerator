@@ -8,4 +8,8 @@ The paper's fixed-disparity engine and frame controller have passed whole-image 
 
 **Controller scheduling:** the controller now reserves a result-buffer slot for each eligible issue and releases it on accepted writeback. That lets successive columns share the existing arithmetic pipeline without changing SAD scores or the memory layout. See the [streaming comparison](streaming-comparison.md) for the schedule comparison; the [archived pipeline evaluation](pipeline-performance.md) records the serial controller at `8d99bbc`.
 
+**Parallel row strips:** the [wrapper](modules/stereo_sad_strips.md) is selectable in Platform Designer; the default remains the one-core bypass. In the [VGA sweep](strip-comparison.md), three cores finished fastest on both shared-port memory profiles. This is not a board FPS measurement.
+
+**Camera geometry and frame size:** the [resolution experiment](resolution-timing.md) measures real stereo pairs from QVGA to 1080p. Changing viewpoint separation on the same-size Cones images changed the winning disparities but not the frame clocks.
+
 **Original planning documents, not current implementation claims:** [feasibility report](stereo_block_matching_feasibility_report.pdf) · [design hierarchy](design_hierarchy.pdf). The original [accelerator sketch](https://github.com/Chippy1520/niosv-stereo-block-matching-accelerator/blob/a1339a0476622ded14e30255711932aeb84f9e36/Accelerator/Paper%20Design%20Plan.canvas) and [system sketch](https://github.com/Chippy1520/niosv-stereo-block-matching-accelerator/blob/a1339a0476622ded14e30255711932aeb84f9e36/System/Paper%20System%20Plan.canvas) remain in project history. The [design guide](design.md) traces them to the current RTL.

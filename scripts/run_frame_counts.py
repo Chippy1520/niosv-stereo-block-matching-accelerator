@@ -32,17 +32,9 @@ def run_case(name, sim, out, photos=None):
     result = out / f'{sim}.json'
     result.unlink(missing_ok=True)  # Never reuse an old pass after a failed rerun.
     if photos:
-        import numpy as np
-        from PIL import Image
         vectors = runpy.run_path(str(ROOT/'scripts/frame_vectors.py'))
         vectors['self_check']()
-        images = []
-        for path in photos:
-            with Image.open(path) as im:
-                images.append(np.array(im.convert('L')))
-        left, right = images
-        if left.shape != right.shape:
-            raise ValueError('The stereo pair must have the same dimensions; no rectification or resizing is applied.')
+        left, right = vectors['photographs'](photos)
         h, w = left.shape
         k, lanes = 11, 32
         vectors['write_hex'](out/'left.hex', vectors['packed'](left, 0))

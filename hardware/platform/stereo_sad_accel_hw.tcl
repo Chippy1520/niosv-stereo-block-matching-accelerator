@@ -6,12 +6,12 @@ set_module_property GROUP "Image processing"
 
 foreach type {QUARTUS_SYNTH SIM_VERILOG} {
     add_fileset $type $type ""
-    set_fileset_property $type TOP_LEVEL stereo_sad_accel
-    foreach mod {row_word_bank packed_circular_row_buffer left_column_delay right_column_shift stereo_frontend column_sad column_sum_buffer sad_engine comparator_tree sad_search_backend stereo_sad_datapath stereo_sad_accel} {
+    set_fileset_property $type TOP_LEVEL stereo_sad_strips
+    foreach mod {row_word_bank packed_circular_row_buffer left_column_delay right_column_shift stereo_frontend column_sad column_sum_buffer sad_engine comparator_tree sad_search_backend stereo_sad_datapath stereo_sad_accel stereo_sad_strips} {
         add_fileset_file $mod.sv SYSTEM_VERILOG PATH ../../rtl/$mod.sv
     }
 }
-foreach {param default} {K 11 IMG_W 640 IMG_H 480 LANES 32} {
+foreach {param default} {K 11 IMG_W 640 IMG_H 480 LANES 32 N 1} {
     add_parameter $param INTEGER $default
     set_parameter_property $param HDL_PARAMETER true
 }

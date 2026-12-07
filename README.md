@@ -9,6 +9,8 @@ For each patch in a rectified grayscale stereo pair, this SystemVerilog accelera
 | Wire the CPU, accelerator and shared memory in Platform Designer | [Avalon setup](hardware/README.md) |
 | Start a frame, poll it and read the disparity image | [Nios V C API and register map](software/README.md) |
 | Compare the historical serial issue schedule with credit-reserved streaming | [Streaming comparison](docs/streaming-comparison.md) · [Historical stage timings](docs/pipeline-performance.md) |
+| Choose a strip count for one 32-bit memory port | [Experiments, diagrams and VGA frame times](docs/strip-comparison.md) · [Wrapper walkthrough](docs/modules/stereo_sad_strips.md) |
+| Choose camera spacing or budget time from QVGA to 1080p | [Physical baseline experiment and measured resolution sweep](docs/resolution-timing.md) |
 | See how many clocks a frame takes, or reproduce the checks | [Frame counts and verification](docs/verification.md) |
 
 **Try it without an FPGA.** With Python 3 and Icarus Verilog (`iverilog` and `vvp`) on PATH, run this from the repository root:

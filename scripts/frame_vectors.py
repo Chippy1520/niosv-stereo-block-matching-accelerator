@@ -9,6 +9,18 @@ VALID = 1 << 31
 PATTERNS = ('shifted', 'noise', 'tie')
 
 
+def photographs(paths):
+    from PIL import Image
+    images = []
+    for path in paths:
+        with Image.open(path) as image:
+            images.append(np.array(image.convert('L')))
+    left, right = images
+    if left.shape != right.shape:
+        raise ValueError('Stereo photographs must have identical dimensions; no resizing is applied.')
+    return left, right
+
+
 def frames(w, h, lanes, pattern, seed):
     rng = np.random.default_rng(seed % (1 << 128) if seed < 0 else seed)
     left, right = rng.integers(256, size=(2, h, w), dtype=np.uint8)

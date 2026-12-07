@@ -1,6 +1,6 @@
 # Verification and frame timing
 
-For current scheduling and measurements, see the [streaming comparison](streaming-comparison.md). The [historical pipeline walkthrough](pipeline-performance.md) explains the arithmetic latency and the older controller’s write cadence.
+For current scheduling and measurements, see the [single-core streaming comparison](streaming-comparison.md) and the [horizontal-strip sweep](strip-comparison.md). The [historical pipeline walkthrough](pipeline-performance.md) explains the arithmetic latency and the older controller’s write cadence.
 
 **Check the streaming writer:** `python scripts/run_tests.py --suite accel` runs the [controller bench](../tests/rtl/tb_stereo_sad_accel.sv). It checks accepted writes in raster order and, with ready memory, requires consecutive interior pixels of the same row to land on consecutive edges. Long stalls test a different property: the presented word must stay stable, and a stalled final word must not allow early completion.
 

@@ -55,7 +55,8 @@ def check_links():
 
 
 def check_diagrams():
-    for name in ('paper-core', 'paper-core-blocks', 'paper-core-lane', 'avalon'):
+    for name in ('paper-core', 'paper-core-blocks', 'paper-core-lane', 'avalon',
+                 'strip-row-ownership', 'strip-shared-port', 'strip-frame-times'):
         path = ROOT / 'docs/diagrams' / f'{name}.excalidraw'
         scene = json.loads(path.read_text(encoding='utf-8'))
         ids = [e['id'] for e in scene['elements'] if not e.get('isDeleted')]

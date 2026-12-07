@@ -12,6 +12,9 @@ add_instance sad stereo_sad_accel 1.0
 foreach {name value} {K 3 IMG_W 19 IMG_H 15 LANES 5} {
     set_instance_parameter_value sad $name $value
 }
+if {[info exists strip_count]} {
+    set_instance_parameter_value sad N $strip_count
+}
 foreach port {cpu.clk ram.clk1 sad.clock} { add_connection clock.clk $port }
 foreach port {cpu.reset ram.reset1 sad.reset} { add_connection clock.clk_reset $port }
 proc map_at {master slave base} {

@@ -4,7 +4,7 @@
 
 [Editable diagram](../docs/diagrams/avalon.excalidraw) · [Register map and C API](../software/README.md) · [Paper design](../docs/design.md) · [Verification](../docs/verification.md)
 
-[`stereo_sad_accel_hw.tcl`](platform/stereo_sad_accel_hw.tcl) packages the [controller](../rtl/stereo_sad_accel.sv) and datapath. There are two Avalon-MM connections: the CPU programs `sad.csr`; `sad.memory` reads images and writes results itself. There is no interrupt or CPU copy loop.
+[`stereo_sad_accel_hw.tcl`](platform/stereo_sad_accel_hw.tcl) packages the [strip wrapper](../rtl/stereo_sad_strips.sv). Its `N` parameter defaults to 1, which instantiates the [original controller](../rtl/stereo_sad_accel.sv) directly. Larger values split full-width bands across cores on the **same** memory port. The CPU programs `sad.csr`; `sad.memory` reads both images and writes final results. There is no interrupt, strip-copy step or new firmware API.
 
 ## Reproduce the small Nios V/m system
 
@@ -15,6 +15,8 @@
 * Map `cpu.data_manager` to `sad.csr` at `0x10000`. The CSR agent uses **word** addressing on its local port, with zero read latency; Platform Designer translates the CPU's byte addresses. The script also wires the CPU timer and debug agents.
 
 Start in the checkout root in Git Bash with Quartus 22.1std and Nios V tools on PATH. Generate fresh RTL and BSP files in a new scratch directory (use a space-free `TMPDIR` for the Windows BSP launcher):
+
+Optionally add `--cmd="set strip_count 3"` to the `qsys-script` invocation below to exercise three bands; omit it for the single-core baseline. This is a build-time choice, not a runtime CSR. Confirm `.N (3)` on the `stereo_sad_strips` instance in the generated `shared_ram/synthesis/shared_ram.v` before interpreting a multicore test.
 
 ```sh
 REPO=$(pwd -W)
