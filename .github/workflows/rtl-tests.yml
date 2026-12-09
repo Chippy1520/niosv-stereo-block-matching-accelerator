@@ -29,6 +29,8 @@ jobs:
         run: sudo apt-get update && sudo apt-get install -y verilator python3-numpy
       - name: Check every result and count clocks for both full frames and memory profiles
         run: /usr/bin/python3 scripts/run_frame_counts.py --sim verilator
+      - name: Compare the packed SAD2 VGA map through the modeled final commit
+        run: /usr/bin/python3 scripts/run_burst_frame.py --sim verilator
       - name: Verify accepted-write cadence and compare with the serial schedule
         run: /usr/bin/python3 scripts/report_pipeline.py build/frame-counts/*/verilator.json --baseline docs/pipeline-counts.csv --csv build/frame-counts/pipeline.csv
       - uses: actions/upload-artifact@v4
@@ -39,6 +41,8 @@ jobs:
             build/frame-counts/*/verilator.json
             build/frame-counts/*/verilator.log
             build/frame-counts/pipeline.csv
+            build/burst-frame/result.json
+            build/burst-frame/simulation.log
   simulate:
     runs-on: ubuntu-24.04
     timeout-minutes: 95 # Full-height storage plus full-width raw-window compute checks.

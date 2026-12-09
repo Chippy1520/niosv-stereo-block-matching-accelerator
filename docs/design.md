@@ -16,6 +16,8 @@ The team’s sketch asks: **why fetch the same left window for every disparity?*
 
 ## Follow pixel (6, 2) from RAM to RAM
 
+The example below describes **SAD1**, the legacy record-output controller. In the selectable [SAD2 burst controller](modules/stereo_sad_burst.md), the spare row loads concurrently with the scan; two packed output rows let writes proceed independently of both.
+
 In the [CPU example](../software/shared_ram_smoke.c) (19×15, `K=3`, five lanes, 8-bit pixels), the first comparable window ends at **(6, 2)**. The report uses the window centre; RTL tags its bottom-right pixel. Every candidate has a complete window when `y ≥ K−1` and `x ≥ K+LANES−2` inside the image.
 
 | Stage | At (6, 2) |
@@ -52,6 +54,7 @@ Follow the active path from frame sequencing down to storage and arithmetic. The
 
 | Walkthrough | What it owns | Test |
 |---|---|---|
+| [stereo_sad_burst](modules/stereo_sad_burst.md) | SAD2: overlapping row prefetch, packed output rows and independent read/write bursts with commit response. | [Protocol and pixel scoreboard](../tests/rtl/tb_stereo_sad_burst.sv) |
 | [stereo_sad_accel](modules/stereo_sad_accel.md) | Start/status, addresses, paired loads, bank rotation, scan and write acceptance. | [Controller](../tests/rtl/tb_stereo_sad_accel.sv) |
 | [stereo_sad_datapath](modules/stereo_sad_datapath.md) | Connects the frontend to the search and packs the winning word; no bus control. | [Whole datapath](../tests/rtl/tb_stereo_sad_datapath.sv) |
 | [stereo_frontend](modules/stereo_frontend.md) | Two row stores, one scan coordinate, aligned left/right columns and row-end tag. | [Frontend](../tests/rtl/tb_stereo_frontend.sv) |

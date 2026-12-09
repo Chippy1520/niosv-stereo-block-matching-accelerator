@@ -1,5 +1,7 @@
 # Project status
 
+**SAD2 burst controller:** [RTL and verification](modules/stereo_sad_burst.md) for the selectable, single-strip scheduler. The installed SAD1 profiles and their 32-bit debug-record format remain separate. [Next board/software milestone](burst-nios-handoff.md): burst SDRAM for input, non-posted SRAM writes, packed-map firmware and physical timing. No SAD2 board latency is claimed.
+
 **64-disparity JTAG profile (2026-12-09):** one 64-lane strip at 640×480 with an 11×11 SAD window. Quartus Lite 22.1 fitted 63,460 of 114,480 logic elements. The worst constrained setup slack was +0.221 ns and the worst constrained hold slack was +0.146 ns under the existing board timing model. The DE2-115 returned the expected result for every pixel in both 567×470 acceptance crops (shifts 47 and 63), using both slots. Interiors pair 060 also matched the CPU SAD reference across all 266,490 valid pixels, including 292 disparities above 31. The original Interiors 100 capture used the three-strip 32-lane profile. [JTAG runbook](usb-handoff.md)
 
 **Cypress native USB (2026-12-09):** the DE2-115 received all 100 official Interiors stereo pairs over USB DEVICE and returned all 100 FPGA maps with 64 disparity candidates. Every map matched the CPU-checked reference. The fitted image passed constrained setup and hold timing with +0.228 ns and +0.115 ns worst slack. The lab run took 204.4 s to preload and 123.9 s to compute and return the maps. [Cypress runbook and results](cypress-demo.md)

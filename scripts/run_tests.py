@@ -32,9 +32,11 @@ COMPARATOR_MATRIX = [(1, 1), (2, 8), (3, 8), (5, 8), (11, 15),
 SEARCH_MATRIX = [(1, 8, 1, 1), (1, 8, 9, 3), (2, 8, 7, 1), (3, 8, 13, 5),
                  (5, 8, 3, 7), (11, 8, 640, 32), (11, 8, 641, 7),
                  (16, 8, 24, 3), (3, 1, 13, 4), (11, 10, 17, 5)]
-IMAGE_SUITES = ('frontend', 'search', 'datapath', 'control', 'accel', 'strips')
+IMAGE_SUITES = ('frontend', 'search', 'datapath', 'control', 'accel', 'strips', 'burst')
 # K, width, height, lanes: smallest, bank wrap, empty x/y and 32-disparity frames.
 ACCEL_MATRIX = [(1, 1, 1, 1), (3, 19, 15, 5), (5, 5, 9, 3), (5, 17, 2, 3), (11, 47, 12, 32)]
+BURST_MATRIX = [(3, 67, 19, 4), (1, 1, 1, 1), (11, 7, 14, 32), (3, 37, 2, 4),
+                (11, 85, 15, 64)]
 PACKED_SUITES = ('packed-row', 'frontend', 'datapath', 'control')
 # K, width, height, lanes, N: bypass, ring wrap, uneven bands, K=1,
 # fewer valid rows than strips, and empty horizontal/vertical interiors.
@@ -71,6 +73,7 @@ SUITES = {
     'datapath': ('tb_stereo_sad_datapath', DATAPATH_SOURCES),
     'control': ('tb_stereo_control', DATAPATH_SOURCES),
     'accel': ('tb_stereo_sad_accel', [*DATAPATH_SOURCES, 'stereo_sad_accel.sv']),
+    'burst': ('tb_stereo_sad_burst', [*DATAPATH_SOURCES, 'stereo_sad_burst.sv']),
     'strips': ('tb_stereo_sad_strips', [*DATAPATH_SOURCES, 'stereo_sad_accel.sv', 'stereo_sad_strips.sv']),
     'comparator': ('tb_comparator_tree', ['comparator_tree.sv']),
     'shift': ('tb_right_column_shift', ['right_column_shift.sv']),
@@ -116,11 +119,11 @@ def main():
             cases = [(k, p)]
         except ValueError:
             parser.error('Use K:P[:W[:T]], image suites only for T; K<=64 (bank DEPTH<=2048), P<=16 (word-bank<=128), image W<=2048, T<=64; all positive')
-    if args.height is not None and (args.suite not in ('search', 'datapath', 'control', 'accel', 'strips') or not 1 <= args.height <= 2048):
-        parser.error('--height requires search/datapath/control/accel/strips and a value in 1..2048')
+    if args.height is not None and (args.suite not in ('search', 'datapath', 'control', 'accel', 'strips', 'burst') or not 1 <= args.height <= 2048):
+        parser.error('--height requires search/datapath/control/accel/strips/burst and a value in 1..2048')
     if args.strips is not None and (args.suite != 'strips' or not 1 <= args.strips <= 64):
         parser.error('--strips requires --suite strips and a value in 1..64')
-    if args.suite in ('accel', 'strips') and args.case and p != 8:
+    if args.suite in ('accel', 'strips', 'burst') and args.case and p != 8:
         parser.error('the accelerator uses 8-bit grayscale inputs')
     if args.spare_rows is not None and (args.suite not in PACKED_SUITES or not 1 <= args.spare_rows <= 64):
         parser.error('--spare-rows requires packed-row/frontend/datapath/control and a value in 1..64')
@@ -171,11 +174,12 @@ def main():
     passed = 0
     for suite in names:
         top, _ = SUITES[suite]
-        if suite in ('accel', 'strips'):
+        if suite in ('accel', 'strips', 'burst'):
             if args.case:
                 geometries = [(cases[0][0], width, cases[0][0]+4, taps, 2)]
             else:
-                geometries = STRIP_MATRIX if suite == 'strips' else [(*case, 1) for case in ACCEL_MATRIX]
+                matrix = BURST_MATRIX if suite == 'burst' else ACCEL_MATRIX
+                geometries = STRIP_MATRIX if suite == 'strips' else [(*case, 1) for case in matrix]
             for k, w, h, lanes, n in geometries:
                 h = args.height or h
                 params = dict(K=k, IMG_W=w, IMG_H=h, LANES=lanes)
