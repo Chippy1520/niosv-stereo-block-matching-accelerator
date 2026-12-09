@@ -30,7 +30,7 @@ paths="--search-path=$src,$repo/hardware/platform,\$"
 "$q/sopc_builder/bin/qsys-generate" usb_system.qsys --synthesis=VERILOG "$paths" |& tee generate.log
 test -s usb_system.sopcinfo
 python "$src/check_map.py" usb_system.sopcinfo
-python "$repo/software/usb/build.py" --output "$build/$elf"
+python "$repo/software/usb/build.py" --sopcinfo usb_system.sopcinfo --output "$build/$elf"
 # Embed the firmware at the CPU reset vector. No separate debugger download or
 # live mailbox reset is required after programming a freshly built image.
 ramhex=usb_system/synthesis/submodules/usb_system_ram.hex

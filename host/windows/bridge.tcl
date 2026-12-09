@@ -13,8 +13,11 @@ proc snapshot {} {
 proc compatible {d} {
     dict with d {
         global env
-        if {$w!=$env(SAD_EXPECT_W) || $h!=$env(SAD_EXPECT_H) || $n!=3} {error {geometry does not match expected firmware profile}}
-        if {$magic!=0x53414431 || $abi!=1 || $k!=11 || $lanes!=32 || $n<1 || $n>4 || $w<42 || $h<11 || $w>4096 || $h>4096 || $slots!=2 || $base!=0x08000000 || $slot>=2 || $state ni {1 2 3 4}} {error {incompatible mailbox v1 descriptor/status}}
+        set profiles {32 3 64 1}
+        if {$w!=$env(SAD_EXPECT_W) || $h!=$env(SAD_EXPECT_H)} {error {geometry does not match expected firmware profile}}
+        if {![dict exists $profiles $lanes] || [dict get $profiles $lanes]!=$n} {error {unsupported JTAG accelerator profile}}
+        if {[info exists env(SAD_EXPECT_LANES)] && $env(SAD_EXPECT_LANES) ne "" && $lanes!=$env(SAD_EXPECT_LANES)} {error {lane count does not match requested profile}}
+        if {$magic!=0x53414431 || $abi!=1 || $k!=11 || $w<$k+$lanes-1 || $h<11 || $w>4096 || $h>4096 || $slots!=2 || $base!=0x08000000 || $slot>=2 || $state ni {1 2 3 4}} {error {incompatible mailbox v1 descriptor/status}}
         set plane [align64 [expr {4*(($w+3)/4)*$h}]]
         if {$stride!=2*$plane+[align64 [expr {4*$w*$h}]] || 2*$stride>0x08000000} {error {invalid SDRAM slot bounds}}
     }
@@ -55,6 +58,7 @@ proc transaction {} {
     dict with d {}
     if {$w!=$env(SAD_W) || $h!=$env(SAD_H)} {error {image dimensions differ from firmware}}
     if {$state ni {1 3} || $error!=0 || $req!=$ack || $req!=$completed} {error {pending request or firmware fault; no upload}}
+    event "lanes $lanes"
     set target [expr {1-$slot}]; set seq [expr {($req+1)&0xffffffff}]; if {!$seq} {set seq 1}
     set start [expr {$base+$target*$stride}]; set size [expr {4*(($w+3)/4)*$h}]; set plane [align64 $size]
     if {[snapshot] ne $d} {error {unstable mailbox}}

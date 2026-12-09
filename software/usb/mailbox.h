@@ -12,7 +12,13 @@ enum usb_offset {
 enum usb_state { USB_IDLE=1, USB_BUSY, USB_DONE, USB_FAILED };
 enum usb_error { USB_OK, USB_BAD_SLOT, USB_WRONG_DEVICE, USB_ALREADY_BUSY,
                  USB_CONFIG_ERROR, USB_TIMEOUT };
-enum { USB_WIDTH=640, USB_HEIGHT=480, USB_WINDOW=11, USB_D=32, USB_CORES=3 };
+#ifndef USB_D
+#define USB_D 32
+#endif
+#ifndef USB_CORES
+#define USB_CORES 3
+#endif
+enum { USB_WIDTH=640, USB_HEIGHT=480, USB_WINDOW=11 };
 #define USB_ALIGN64(x) (((x)+63u)&~63u)
 #define USB_PLANE USB_ALIGN64(4u*((USB_WIDTH+3u)/4u)*USB_HEIGHT)
 #define USB_ARENA (2u*USB_PLANE + USB_ALIGN64(4u*USB_WIDTH*USB_HEIGHT))

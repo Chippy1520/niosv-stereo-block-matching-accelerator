@@ -14,7 +14,16 @@ foreach {name bytes} {ram 65536 mailbox 4096} {
 add_instance jtag altera_jtag_avalon_master
 add_instance sdram board_sdr
 add_instance sad stereo_sad_accel
-foreach {p v} {N 3 K 11 IMG_W 640 IMG_H 480 LANES 32} {set_instance_parameter_value sad $p $v}
+set lanes 64
+if {[info exists ::env(SAD_JTAG_LANES)]} {set lanes $::env(SAD_JTAG_LANES)}
+switch -- $lanes {
+ 32 {set strips 3}
+ 64 {set strips 1}
+ default {error {SAD_JTAG_LANES must be 32 or 64}}
+}
+foreach {p v} [list N $strips K 11 IMG_W 640 IMG_H 480 LANES $lanes] {
+ set_instance_parameter_value sad $p $v
+}
 foreach port {cpu.clk ram.clk1 mailbox.clk1 sad.clock jtag.clk sdram.clk} {add_connection clock.clk $port}
 foreach port {cpu.reset ram.reset1 mailbox.reset1 sad.reset jtag.clk_reset sdram.reset} {add_connection clock.clk_reset $port}
 proc map_at {master slave base} {

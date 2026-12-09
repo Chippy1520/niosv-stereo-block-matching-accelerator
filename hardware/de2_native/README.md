@@ -2,6 +2,8 @@
 
 Check the chip marking and board schematic **before programming**. This project targets the Rev B wiring for the Philips/NXP **ISP1362** and external D+ pull-up (R93). It is not the Cypress CY7C67200/HPI board: that controller uses different pins and different device firmware. The USB Type-B connector alone does not identify the board. The USB-Blaster connector is for programming, not batch data.
 
+The lab board was identified as **Cypress CY7C67200** after the ISP1362 probe. Use the [JTAG board target](../de2_usb/README.md) for this board. Native USB on this revision needs a Cypress HPI target and matching firmware. [CY7C67200 datasheet](https://datasheet.octopart.com/CY7C67200-48BAXI-Cypress-Semiconductor-datasheet-17271694.pdf)
+
 ## Build and first capture
 
 From the repository root in Windows Git Bash, use Quartus Lite 22.1std, Platform Designer, Intel `elf2hex`, Python and an RV32I/ILP32 GCC. `QUARTUS_ROOTDIR` and `RVCC` can override the installed paths. Assembling a programmable image requires the applicable Intel Nios V IP license. Each invocation prints its own new directory under `build/native/` and keeps its stage logs there.

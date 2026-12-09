@@ -13,13 +13,13 @@ import time
 from PIL import Image
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT/'host/windows'))
-from stereo import execute
+from stereo import crop_origin, execute
 
 W, H = 640, 480
-SHIFTS = (7, 19)
+SHIFTS = {32: (7, 19), 64: (47, 63)}
 
 def make_inputs(folder, shift):
-    # Distinct x values at every disparity in 0..31, also across byte wrap.
+    # Distinct x values at each supported disparity, also across byte wrap.
     # Therefore only the known disparity gives zero SAD over each valid window.
     imgs = []
     for eye, offset in [('left',0),('right',shift)]:
@@ -33,20 +33,23 @@ def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('--out',type=Path,required=True,help='a NEW directory')
     p.add_argument('--hardware',action='store_true',help='submit both test pairs to a booted board, not a mock')
+    p.add_argument('--lanes',type=int,choices=SHIFTS,default=32)
     p.add_argument('--master',default=''); p.add_argument('--console'); p.add_argument('--timeout',type=float,default=240)
     a=p.parse_args(); a.out.mkdir(parents=True,exist_ok=False)
-    report={'mode':'hardware' if a.hardware else 'inputs-only', 'passed':False, 'jobs':[]}
+    x0, y0 = crop_origin(a.lanes)
+    roi = W-x0, H-y0
+    report={'mode':'hardware' if a.hardware else 'inputs-only', 'lanes':a.lanes, 'passed':False, 'jobs':[]}
     try:
         slots=[]; seqs=[]
-        for shift in SHIFTS:
-            left,right=make_inputs(a.out,shift); raw=bytes([shift])*((W-41)*(H-10)); expected=hashlib.sha256(raw).hexdigest()
+        for shift in SHIFTS[a.lanes]:
+            left,right=make_inputs(a.out,shift); raw=bytes([shift])*(roi[0]*roi[1]); expected=hashlib.sha256(raw).hexdigest()
             j={'shift':shift,'roi_sha256_expected':expected,'upload_bytes':2*W*H,'download_bytes':4*W*H};report['jobs'].append(j)
             if not a.hardware:continue
             dest=a.out/f'roi-{shift}.png'; lines=[]; j['log']=lines
             def log(s):print(s,flush=True);lines.append(s)
-            start=time.perf_counter(); execute('run',left,right,dest,a.master,a.console,timeout=a.timeout,log=log);j['elapsed_s']=time.perf_counter()-start
+            start=time.perf_counter(); execute('run',left,right,dest,a.master,a.console,timeout=a.timeout,log=log,expected_lanes=a.lanes);j['elapsed_s']=time.perf_counter()-start
             with Image.open(dest) as img:
-                if img.mode!='L' or img.size!=(W-41,H-10) or img.tobytes()!=raw:raise RuntimeError('disparity check failed incl. seams')
+                if img.mode!='L' or img.size!=roi or img.tobytes()!=raw:raise RuntimeError('disparity check failed in valid region')
             for direction in ('upload','download'):
                 elapsed=[int(s.split()[1]) for s in lines if re.fullmatch(direction+r'_ms \d+',s)]
                 if len(elapsed)!=1 or elapsed[0]<=0:raise RuntimeError('missing transfer timing')

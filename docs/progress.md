@@ -1,5 +1,9 @@
 # Project status
 
+**64-disparity JTAG profile (2026-12-09):** one 64-lane strip at 640×480 with an 11×11 SAD window. Quartus Lite 22.1 fitted 63,460 of 114,480 logic elements. The worst constrained setup slack was +0.221 ns and the worst constrained hold slack was +0.146 ns under the existing board timing model. The DE2-115 returned the expected result for every pixel in both 567×470 acceptance crops (shifts 47 and 63), using both slots. Interiors pair 060 also matched the CPU SAD reference across all 266,490 valid pixels, including 292 disparities above 31. The original Interiors 100 capture used the three-strip 32-lane profile. [JTAG runbook](usb-handoff.md)
+
+The lab board's controller is **Cypress CY7C67200**. The earlier chip-ID probe used the ISP1362 register interface. Native USB on the lab board needs Cypress HPI hardware integration and firmware. [Cypress CY7C67200 datasheet](https://datasheet.octopart.com/CY7C67200-48BAXI-Cypress-Semiconductor-datasheet-17271694.pdf)
+
 **Current showcase:** 640×480 raw stereo, all inputs preloaded, then full 8-bit disparity maps in frame order. The production host and scheduler passed a modeled 100-pair exchange; the FPGA-side service cross-links and the USB bridge and driver have separate bus-level tests. See [the batch wire contract](batch-protocol.md) and [results and interpretation](batch-results.md). Still open: a timed, pixel-checked native USB capture on a matching [ISP1362 board](../hardware/de2_native/README.md). No Cypress board target, native board FPS, or timing-qualified native image is claimed. The older JTAG evidence below uses a different ABI and 32-bit return size.
 
 **Paper-to-RTL teaching guide:** the [numbered block schematic](paper-core-to-rtl.md) maps each paper block to its module, instance or inline logic. The engine detail follows real pixel values through both sums, selection and writeback. These are documentation of the existing core, not new hardware.

@@ -2,6 +2,8 @@
 
 Run `bash hardware/de2_usb/build.sh` from Windows Git Bash with Quartus Lite 22.1std. This creates an ignored `build/usb-handoff/board-build-*` with its own ELF, HEX and Quartus reports. `build/usb-handoff/board-location.txt` identifies the current attempt. It records `sof=` only when the assembler succeeds, TimeQuest runs successfully and the ordinary `de2_usb.sof` is present. Review timing slack and constraints before programming. Open the generated `.qpf` to inspect a built revision. Platform Designer recopies the SAD RTL at generation time.
 
+The default VGA profile uses 64 disparities and one strip. Run `SAD_JTAG_LANES=32 bash hardware/de2_usb/build.sh` for three strips and 32 disparities. The firmware build reads the lane and strip counts from the generated `.sopcinfo` and publishes them in the mailbox. The USB-Blaster path works on the Cypress CY7C67200 board through the FPGA programming connection.
+
 | Byte address | Size | Accessible by |
 |---|---:|---|
 | `0` | 64 KiB | CPU instruction/data; reset RAM |

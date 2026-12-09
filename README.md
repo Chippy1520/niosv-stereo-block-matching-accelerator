@@ -4,7 +4,9 @@
 
 **Batch data path:** `raw left/right → board SDRAM → three-strip SAD → 8-bit map + Nios timestamps → Windows depth LUT`. Preload ends before processing starts. While map *i* is being transferred, the accelerator may work on pair *i+1* using the other result slot. Nothing is recomputed on Windows to produce the displayed disparity. [Batch messages and ownership](docs/batch-protocol.md) · [Results, timing limits and hardware acceptance](docs/batch-results.md) · [Project status](docs/progress.md).
 
-**Check the USB controller before building.** The native USB DEVICE target in `hardware/de2_native` is for the **ISP1362** version of the DE2-115, not the later **CY7C67200** version. Check the chip marking near the Type-B port. Do not load an ISP1362 pinout on a Cypress board. The USB-Blaster/JTAG mailbox is a separate, older transport. No physical native-USB batch time or end-to-end frame rate has been measured.
+**Check the USB controller before building.** The lab board uses a **Cypress CY7C67200**. Its native USB ports require a Cypress HPI target and firmware. The existing [native USB DEVICE target](hardware/de2_native/README.md) requires the ISP1362 board revision. The USB-Blaster/JTAG path works through the FPGA programming connection. [Cypress CY7C67200 datasheet](https://datasheet.octopart.com/CY7C67200-48BAXI-Cypress-Semiconductor-datasheet-17271694.pdf)
+
+**JTAG disparity search:** the [board build](hardware/de2_usb/README.md) defaults to one strip with 64 candidates (0–63 pixels) at 640×480. Set `SAD_JTAG_LANES=32` to build the three-strip profile used for the original Interiors 100 capture.
 
 | If you want to… | Start here |
 |---|---|

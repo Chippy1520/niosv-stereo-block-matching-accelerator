@@ -2,11 +2,11 @@
 
 This guide is specific to the ABI-1 mailbox and its **32-bit** internal-record download. For the packed 8-bit, 100-pair native USB batch, use the [batch contract](batch-protocol.md) and [results guide](batch-results.md). The images and host programs are not interchangeable.
 
-**Purpose:** verify a 640×480-per-eye, 11×11 SAD, 32-disparity, three-strip system on the Cyclone IV EP4CE115F29C7. This is a source handoff for hardware bring-up, not a claim of board timing closure or 30 returned pairs/s. No camera, VGA monitor, Ethernet cable, serial COM port or native USB firmware is required.
+**Purpose:** verify a 640×480-per-eye, 11×11 SAD system on the Cyclone IV EP4CE115F29C7. The [board build](../hardware/de2_usb/README.md) defaults to the one-strip 64-disparity profile. The original three-strip 32-disparity profile remains selectable with `SAD_JTAG_LANES=32`. Historical build and performance figures below refer to that original profile. The lab board has a Cypress CY7C67200, and this handoff uses its USB-Blaster programming connection.
 
 ## What crosses the cable
 
-`Windows GUI/CLI → Quartus System Console → onboard USB-Blaster/JTAG → Avalon master → mailbox + external SDRAM`. Windows sends the packed left and right planes to SDRAM, then publishes **slot, followed by sequence**. Nios V/m checks the request, reports ACK/BUSY, programs the accelerator, and commits DONE/completion or ERROR. The accelerator is an Avalon bus master: it reads/writes image memory itself, with no CPU pixel copy. Windows downloads the result only for the matching completed sequence. Nios does **not** drive a separate USB DMA engine. The GUI reports request/ack/completion, state, errors, transfer progress and times. ABI 1 permits two slots; the reference GUI serializes jobs. Only the precompiled geometry works; changing image dimensions requires rebuilding hardware, firmware descriptor and host validation together. [ABI, offsets and recovery](../software/usb/README.md) · [Windows commands](../host/windows/README.md) · [board address map](../hardware/de2_usb/README.md).
+`Windows GUI/CLI → Quartus System Console → onboard USB-Blaster/JTAG → Avalon master → mailbox + external SDRAM`. Windows sends the packed left and right planes to SDRAM, then publishes **slot, followed by sequence**. Nios V/m checks the request, reports ACK/BUSY, programs the accelerator, and commits DONE/completion or ERROR. The accelerator reads and writes image memory as an Avalon bus master. Windows downloads the result for the matching completed sequence. ABI 1 permits two slots, and the reference GUI serializes jobs. Changing image dimensions requires rebuilding hardware, firmware descriptor and host validation together. [ABI, offsets and recovery](../software/usb/README.md) · [Windows commands](../host/windows/README.md) · [board address map](../hardware/de2_usb/README.md).
 
 ## How the whole system fits together
 
@@ -15,15 +15,15 @@ flowchart LR
     Host["Windows CLI or GUI"] <-->|USB-Blaster / JTAG| JTAG["Avalon JTAG master"]
     JTAG <-->|request and completion| MB["ABI-1 mailbox in FPGA RAM"]
     MB <--> CPU["Nios V/m · boots from initialized FPGA RAM"]
-    CPU <-->|control and status registers| SAD["Three-strip stereo SAD"]
+    CPU <-->|control and status registers| SAD["Stereo SAD"]
     JTAG <-->|input planes and result plane| MEM["SDRAM controller and external SDRAM"]
     SAD <-->|input reads and result writes| MEM
 ```
 
 1. **Board top and Platform Designer.** The board wrapper takes the 50 MHz oscillator, drives the SDRAM clock with a phase-shifted PLL output, and holds the system in reset until the PLL locks. Platform Designer connects the JTAG master, CPU, on-chip RAM, accelerator and SDRAM controller through Avalon. [Board wrapper](../hardware/de2_usb/de2_usb.sv) · [Platform Designer system](../hardware/de2_usb/system.tcl).
-2. **Frame control.** On boot, the firmware publishes the image geometry and slot layout. On each job, it gives the accelerator the two input base addresses and the result base, starts it and waits for completion. The three strips own disjoint horizontal bands of output rows. Each strip reads the preceding 10 input rows it needs at its upper edge, and all three arbitrate for the shared SDRAM port. [Firmware](../software/usb/service.c) · [Strip wrapper](modules/stereo_sad_strips.md).
-3. **Pixel calculation.** Each core unpacks four 8-bit pixels per input word, buffers recent rows, and aligns the left column with 32 right-column taps. Each lane sums 11 absolute differences vertically and accumulates 11 adjacent column sums horizontally. A comparator tree selects the lowest cost, breaking ties toward the smaller disparity. The frame controller retains results through Avalon write stalls. [Datapath walkthrough](modules/stereo_sad_datapath.md) · [Frame controller walkthrough](modules/stereo_sad_accel.md).
-4. **Result.** Each valid SDRAM record contains a validity bit, a disparity in pixels and its SAD cost. After the final write and matching completion, the host decodes the disparity into a grayscale PNG. The full frame coordinates of the crop start at `(41,10)` and the PNG preserves the values 0–31 directly. [Record ABI](../software/README.md#shared-memory-abi) · [Windows client](../host/windows/README.md).
+2. **Frame control.** On boot, the firmware publishes the image geometry and slot layout. On each job it gives the accelerator the two input base addresses and the result base, starts it and waits for completion. The one-strip profile sends the full frame through one core. In the three-strip profile the cores work on disjoint bands, read their preceding 10 input rows, and arbitrate for the shared SDRAM port. [Firmware](../software/usb/service.c) · [Strip wrapper](modules/stereo_sad_strips.md).
+3. **Pixel calculation.** Each core unpacks four 8-bit pixels per input word, buffers recent rows, and aligns the left column with one right-column tap per disparity candidate. Each lane sums 11 absolute differences vertically and accumulates 11 adjacent column sums horizontally. A comparator tree selects the lowest cost, breaking ties toward the smaller disparity. The frame controller retains results through Avalon write stalls. [Datapath walkthrough](modules/stereo_sad_datapath.md) · [Frame controller walkthrough](modules/stereo_sad_accel.md).
+4. **Result.** Each valid SDRAM record contains a validity bit, a disparity in pixels and its SAD cost. After the final write and matching completion, the host decodes the disparity into a grayscale PNG. The 64-lane crop starts at `(73,10)` and preserves values 0–63. The 32-lane crop starts at `(41,10)` and preserves values 0–31. [Record ABI](../software/README.md#shared-memory-abi) · [Windows client](../host/windows/README.md).
 
 The repository also builds a small CPU/accelerator example with shared on-chip RAM for simulation. The native USB batch target uses the same SAD datapath with packed byte writeback, a USB DEVICE controller and firmware that preloads a batch and schedules result transfers. Its Windows client can apply a calibration lookup table to the returned disparities for depth display. [Small shared-RAM system](../hardware/README.md#run-the-cpu-comparison-in-questa) · [Native USB target](../hardware/de2_native/README.md) · [Batch host](../host/windows/BATCH.md).
 
@@ -64,7 +64,7 @@ python host/windows/stereo.py status
 python host/windows/gui.py
 ```
 
-If more than one master is found, pass `--master '<exact path printed by list>'` or select the path in the GUI. Expect magic `0x53414431`, ABI 1, W=640, H=480, K=11, 32 lanes, N=3, two slots, stride 1,843,200, IDLE/no error and zero request/ack/completed after a fresh boot. Stop for inconsistent status; do not clear the mailbox manually. For only an offline client self-test use `python host/windows/stereo.py --self-test` (mock, not hardware).
+If more than one master is found, pass `--master '<exact path printed by list>'` or select it in the GUI. Expect magic `0x53414431`, ABI 1, W=640, H=480, K=11, and the configured profile (64 lanes with N=1 or 32 lanes with N=3). Both use two slots of 1,843,200 bytes each. After a fresh boot, expect IDLE, no error and zero request/ack/completed. Stop for inconsistent status. Use `python host/windows/stereo.py --self-test` to exercise both profiles offline.
 
 After acceptance passes, select two 640×480 8-bit grayscale images in the GUI or run `python host/windows/stereo.py run --left left.png --right right.png --output disparity.png` with the GUI closed. Choose a new output filename. Use a rectified stereo pair so corresponding points are on the same row.
 
@@ -73,10 +73,10 @@ After acceptance passes, select two 640×480 8-bit grayscale images in the GUI o
 Close the GUI or leave it idle. In the same shell, run:
 
 ```powershell
-python scripts/accept_usb_board.py --hardware --out board-test-01 --timeout 240
+python scripts/accept_usb_board.py --hardware --lanes 64 --out board-test-64 --timeout 240
 ```
 
-This submits two different full VGA pairs, alternates slots, checks every valid output pixel including both strip seams, and checks sequences. The ROI is **599×470**, starting at `(41,10)`; outside it SDRAM words can be stale. The two expected disparities are 7 and 19. `receipt.json` contains hashes, statuses, measured transfer times, useful MB/s, and end-to-end time (not on-chip latency). A generated `inputs-only` or mock report is **not** a board pass. On failure do not retry a timed-out outstanding transaction automatically: quarantine both slots, capture status and establish a new coordinated boot epoch before reuse.
+This submits two different full VGA pairs, alternates slots, checks every valid output pixel, and checks sequences. The 64-lane test expects disparities 47 and 63 across a **567×470** crop. Use `--lanes 32` for disparities 7 and 19 across the **599×470** crop, including both strip seams. `receipt.json` contains hashes, statuses, transfer times, and end-to-end time. On failure, quarantine both slots, capture status, and establish a new coordinated boot epoch before reuse.
 
 Return **receipt.json**, commit SHA, SOF and ELF SHA-256, board revision/SDRAM markings, cable/driver and Quartus versions, fit/assembler/TimeQuest summaries and a cold-boot repeat. Redact machine- or account-specific details before posting logs publicly. To characterize operation rather than just verify it, repeat runs with new output directories; report median/worst elapsed and up/down payload rates, not the USB nameplate rate. Record any reset or disconnect. The acceptance test does not prove sustained pipelined throughput.
 
