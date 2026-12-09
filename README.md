@@ -1,5 +1,7 @@
 # Nios V stereo accelerator on DE2-115
 
+**New selectable accelerator (SAD2):** the [burst controller](docs/modules/stereo_sad_burst.md) loads the spare row during scanning and writes packed, full-raster disparity bursts on a separate port. It is **not enabled by the existing board builds**. [Copy-ready Nios/API and SRAM/SDRAM handoff](docs/burst-nios-handoff.md).
+
 **Workload:** preload up to 100 uncompressed 640×480 stereo pairs, compute full-resolution disparity on the FPGA, and return one byte per pixel to Windows. The accelerator searches 32 horizontal disparities with an 11×11 SAD window. Nios V owns the accelerator; the Windows host owns calibration and presentation.
 
 **Batch data path:** `raw left/right → board SDRAM → three-strip SAD → 8-bit map + Nios timestamps → Windows depth LUT`. Preload ends before processing starts. While map *i* is being transferred, the accelerator may work on pair *i+1* using the other result slot. Nothing is recomputed on Windows to produce the displayed disparity. [Batch messages and ownership](docs/batch-protocol.md) · [Results, timing limits and hardware acceptance](docs/batch-results.md) · [Project status](docs/progress.md).
