@@ -54,7 +54,7 @@ proc transaction {} {
     global svc env
     set d [snapshot]; event "mailbox $d"; compatible $d
     if {$env(SAD_MODE) eq "status"} {return}
-    if {$env(SAD_MODE) ne "run"} {error {unknown operation}}
+    if {$env(SAD_MODE) ni {run batch}} {error {unknown operation}}
     dict with d {}
     if {$w!=$env(SAD_W) || $h!=$env(SAD_H)} {error {image dimensions differ from firmware}}
     if {$state ni {1 3} || $error!=0 || $req!=$ack || $req!=$completed} {error {pending request or firmware fault; no upload}}
@@ -93,6 +93,23 @@ proc main {} {
     if {$p eq "" && [llength $paths]==1} {set p [lindex $paths 0]}
     if {$p ni $paths} {error {select an exact master path from the list}}
     set svc [claim_service master $p ""]
-    try {transaction} finally {close_service master $svc}
+    try {
+        if {$env(SAD_MODE) eq "batch"} {
+            set count $env(SAD_BATCH_COUNT)
+            if {![string is integer -strict $count] || $count < 1 || $count > 100} {
+                error {batch count must be between 1 and 100}
+            }
+            set work $env(SAD_DIR)
+            for {set i 0} {$i < $count} {incr i} {
+                set env(SAD_DIR) [file join $work [format %03d $i]]
+                event "frame-start $i"
+                set started [clock milliseconds]
+                transaction
+                event "frame-finished $i [expr {[clock milliseconds]-$started}]"
+            }
+        } else {
+            transaction
+        }
+    } finally {close_service master $svc}
 }
 if {[catch {main} msg]} {event "ERROR $msg"} else {event OK}

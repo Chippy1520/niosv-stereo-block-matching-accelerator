@@ -22,3 +22,7 @@ For completed changes made as part of assisted project work:
 6. Check GitHub Actions and report the real outcome and commit/repository link. If tests fail or progress is incomplete, do not label the milestone verified.
 
 This agreement is a workflow for active assisted work, not a background daemon. Manual edits are not automatically committed. A current explicit user request not to publish overrides the default.
+
+## Local Interiors 100 PDF
+
+After changes to SAD RTL or the JTAG board configuration or firmware that affect disparity results, run `python scripts/interiors_jtag.py --rebuild` with the DE2-115 connected. The workflow verifies 100 pairs before replacing the latest 64-disparity PDF. If the board or dataset is unavailable, report the blocker and keep the last verified PDF. See the [local capture instructions](docs/usb-handoff.md#refresh-the-interiors-100-pdf-locally).

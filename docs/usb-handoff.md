@@ -80,6 +80,21 @@ This submits two different full VGA pairs, alternates slots, checks every valid 
 
 Return **receipt.json**, commit SHA, SOF and ELF SHA-256, board revision/SDRAM markings, cable/driver and Quartus versions, fit/assembler/TimeQuest summaries and a cold-boot repeat. Redact machine- or account-specific details before posting logs publicly. To characterize operation rather than just verify it, repeat runs with new output directories; report median/worst elapsed and up/down payload rates, not the USB nameplate rate. Record any reset or disconnect. The acceptance test does not prove sustained pipelined throughput.
 
+## Refresh the Interiors 100 PDF locally
+
+Extract the official `Interiors-100-FPGA.zip` under `build/interiors-100-v1/inputs/` so that folder contains `manifest.json` and `gray/`. Use Windows with Python 3.11+, Git for Windows, the Quartus and Nios V tools above, and the connected DE2-115 USB-Blaster. Close other JTAG clients before starting. [Stereo Interiors 100 release](https://github.com/Chippy1520/niosv-stereo-block-matching-accelerator/releases/tag/interiors-100-v1)
+
+From the accelerator repository root, install the Python dependencies once and run the workflow after each SAD change that affects output.
+
+```powershell
+python -m pip install Pillow numpy matplotlib
+python scripts/interiors_jtag.py --rebuild
+```
+
+The script builds the 64-disparity image, checks the SOF hash and constrained timing summary, programs FPGA SRAM, and captures all 100 pairs in one System Console session. It compares the valid pixels against a CPU reference with disparities 0–63. A successful run saves the raw 640×480 maps, timing CSV, receipt, and side-by-side PDF in a timestamped folder under `build/interiors-100-v1/reports/` and then replaces `latest-64.pdf` in that directory.
+
+Omit `--rebuild` to reuse the already built 64-disparity image. Use `--manifest` if the release was extracted elsewhere, or `--out` to select a different report directory.
+
 ## Performance interpretation
 
 - [Tagged stage latency](strip-stage-latency.md): the first eligible issue takes 12 clocks to winner, one more to enqueue and 14/15 total to accepted write in the two simulated profiles, for all five sizes. [Routed per-stage setup/hold and exact endpoints](routed-timing.md) are standalone accelerator results; one route cannot establish Fmax at a different size or for the Nios board. [Full-frame cycles and warm-up](resolution-timing.md) use explicitly modeled memory.

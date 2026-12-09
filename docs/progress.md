@@ -4,6 +4,8 @@
 
 The lab board's controller is **Cypress CY7C67200**. The earlier chip-ID probe used the ISP1362 register interface. Native USB on the lab board needs Cypress HPI hardware integration and firmware. [Cypress CY7C67200 datasheet](https://datasheet.octopart.com/CY7C67200-48BAXI-Cypress-Semiconductor-datasheet-17271694.pdf)
 
+**Interiors 100 at 64 disparities (2026-12-09):** all 100 FPGA maps matched the CPU reference at all 26,649,000 valid pixels. The run includes 32,705 disparities above 31. The local workflow saved the raw maps and a 34-page side-by-side PDF. [Refresh the report locally](usb-handoff.md#refresh-the-interiors-100-pdf-locally)
+
 **Current showcase:** 640×480 raw stereo, all inputs preloaded, then full 8-bit disparity maps in frame order. The production host and scheduler passed a modeled 100-pair exchange; the FPGA-side service cross-links and the USB bridge and driver have separate bus-level tests. See [the batch wire contract](batch-protocol.md) and [results and interpretation](batch-results.md). Still open: a timed, pixel-checked native USB capture on a matching [ISP1362 board](../hardware/de2_native/README.md). No Cypress board target, native board FPS, or timing-qualified native image is claimed. The older JTAG evidence below uses a different ABI and 32-bit return size.
 
 **Paper-to-RTL teaching guide:** the [numbered block schematic](paper-core-to-rtl.md) maps each paper block to its module, instance or inline logic. The engine detail follows real pixel values through both sums, selection and writeback. These are documentation of the existing core, not new hardware.
