@@ -6,5 +6,6 @@
 *.qpf text eol=lf
 *.qsf text eol=lf
 *.sdc text eol=lf
+hardware/de2_native/build.sh text eol=lf
 *.pdf binary
 *.png binary

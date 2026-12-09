@@ -1,6 +1,10 @@
 #include "batch.h"
 
 enum { BEGIN=1, PAIR, RUN, ACK, OK=0x81, MAP, ERROR=0xff };
+#ifndef BATCH_LANES
+#define BATCH_LANES 32u
+#endif
+_Static_assert(BATCH_LANES == 32 || BATCH_LANES == 64, "unsupported disparity profile");
 #define MAGIC UINT32_C(0x31424153)
 static void put(uint8_t *p, uint32_t x) {
     for (unsigned i=0;i<4;i++,x>>=8) p[i]=(uint8_t)x;
@@ -67,7 +71,7 @@ static int map(struct batch *s) {
     unsigned n=0;
     for(unsigned y=0;y<B_HEIGHT;y++) for(unsigned x=0;x<B_WIDTH;x++) {
         uint8_t d=255;
-        if(y>=10 && x>=41) { uint32_t w=words[y*B_WIDTH+x]; if(w>>31) d=(w>>15)&31; }
+        if(y>=10 && x>=10+BATCH_LANES-1) { uint32_t w=words[y*B_WIDTH+x]; if(w>>31) d=(w>>15)&(BATCH_LANES-1); }
         s->buf[n++]=d;
         if(n==sizeof s->buf) {
             if(!body(s,&c,s->buf,n)) return B_IO;

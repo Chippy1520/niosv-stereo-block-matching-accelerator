@@ -3,7 +3,7 @@ import sys
 import xml.etree.ElementTree as ET
 
 
-def check(path):
+def check(path, cypress=False):
     root = ET.parse(path).getroot()
     mod = {m.get('name'): m for m in root.findall('module')}
     def value(node, key):
@@ -12,7 +12,8 @@ def check(path):
         if mod[name].get('kind') != kind:
             raise ValueError(f'{name}: expected {kind}')
     params = {'cpu': {'resetSlave':'ram.s1','clockFrequency':'50000000'}, 'ram': {'memorySize':'65536'},
-              'sad': {'N':'3','K':'11','LANES':'32','IMG_W':'640','IMG_H':'480'}}
+              'sad': {'N':'1' if cypress else '3','K':'11','LANES':'64' if cypress else '32',
+                      'IMG_W':'640','IMG_H':'480'}, 'dc': {'CYPRESS':str(int(cypress))}}
     for name, fields in params.items():
         for field, expected in fields.items():
             if value(mod[name], field) != expected:
@@ -24,8 +25,8 @@ def check(path):
     actual = {(c.get('start'),c.get('end')):int(value(c,'baseAddress'),0) for c in root.findall("connection[@kind='avalon']")}
     if actual != expected:
         raise ValueError(f'Unexpected native addresses/masters: {actual}')
-    print(f'PASS native ISP1362 map: {len(actual)} Avalon connections, 50 MHz, three VGA strips, reset RAM and firmware offsets')
+    print(f'PASS native map: {len(actual)} Avalon connections, 50 MHz, VGA, reset RAM and firmware offsets')
 
 
 if __name__ == '__main__':
-    check(sys.argv[1])
+    check(sys.argv[1], "--cypress" in sys.argv[2:])

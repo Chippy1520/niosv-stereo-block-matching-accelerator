@@ -1,5 +1,8 @@
 """Freestanding Nios V/m batch build: --core doesn't need a USB driver."""
 import argparse
+import hashlib
+import re
+import struct
 import os
 from pathlib import Path
 import runpy
@@ -10,10 +13,28 @@ usb = here.parent / 'usb'
 root = here.parents[1]
 out = root / 'build/batch-fw'
 
+
+def cypress_header(source, target):
+    content = source.read_bytes()
+    if hashlib.sha256(content).hexdigest() != '4c09a27e6627784cd6022ea7cbc43e24283594f6dc3734eeb8fcd9604cc19b9f':
+        raise ValueError('expected pcd_asm.h from Terasic Cypress System CD v3.0.6')
+    blob = bytes(int(x, 16) for x in re.findall(rb'0x([0-9a-fA-F]{2})', content))
+    length = struct.unpack_from('<H', blob, 11)[0] - 2
+    origin = struct.unpack_from('<H', blob, 14)[0]
+    payload = blob[16:]
+    if length != len(payload) or origin != 0x3e00:
+        raise ValueError('unexpected Cypress PCD image extent')
+    lines = ['    ' + ', '.join(f'0x{x:02x}' for x in payload[i:i+16]) + ','
+             for i in range(0, length, 16)]
+    target.write_text(f'#define CYPRESS_ORIGIN 0x{origin:x}u\n'
+                      'static const uint8_t cypress_pcd[] = {\n'
+                      + '\n'.join(lines) + '\n};\n', encoding='ascii')
+
 if __name__ == '__main__':
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('--core', action='store_true', help='link relocatable service only')
     p.add_argument('--output', type=Path, help='output file (default: under build/batch-fw)')
+    p.add_argument('--cypress', type=Path, metavar='PCD_ASM_H', help='use the locally supplied Terasic HPI lab demo payload')
     p.add_argument('--usb-source', type=Path, default=here/'native_usb.c')
     p.add_argument('--vid', type=lambda v:int(v,0), default=0)
     p.add_argument('--pid', type=lambda v:int(v,0), default=0)
@@ -21,9 +42,11 @@ if __name__ == '__main__':
     args = p.parse_args()
     if bool(args.vid)!=bool(args.pid) or not all(0<=x<=65535 for x in (args.vid,args.pid)):
         p.error('supply both authorized nonzero 16-bit IDs, or neither for link-only')
+    if args.cypress and (args.core or args.vid or args.pid or args.require_ids):
+        p.error('--cypress uses the vendor lab payload and is incompatible with custom IDs or --core')
     if args.require_ids and not args.vid:
         p.error('board build requires nonzero assigned IDs')
-    if not args.core and not args.usb_source.is_file():
+    if not args.core and not args.cypress and not args.usb_source.is_file():
         p.error('supply --usb-source path/to/native_usb.c, or --core')
     out.mkdir(parents=True, exist_ok=True)
     cc = runpy.run_path(str(usb/'build.py'))['compiler']()
@@ -39,5 +62,9 @@ if __name__ == '__main__':
         target = out/'batch-service.elf'
     target = args.output or target
     target.parent.mkdir(parents=True, exist_ok=True)
+    if args.cypress:
+        cypress_header(args.cypress, target.parent/'cypress_pcd.h')
+        flags += ['-DBATCH_LANES=64', '-I'+str(target.parent.resolve())]
+        src[-1] = here/'cypress_usb.c'
     subprocess.run([*flags, *src, '-lgcc', '-o', target], check=True)
     print(target)

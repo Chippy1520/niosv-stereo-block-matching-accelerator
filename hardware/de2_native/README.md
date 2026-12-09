@@ -1,8 +1,10 @@
-# DE2-115 native USB DEVICE target: ISP1362 only
+# DE2-115 native USB DEVICE targets
 
-Check the chip marking and board schematic **before programming**. This project targets the Rev B wiring for the Philips/NXP **ISP1362** and external D+ pull-up (R93). It is not the Cypress CY7C67200/HPI board: that controller uses different pins and different device firmware. The USB Type-B connector alone does not identify the board. The USB-Blaster connector is for programming, not batch data.
+For the **Cypress CY7C67200**, use the [64-disparity USB DEVICE lab demo](../../docs/cypress-demo.md). The Cypress profile selects all four HPI addresses and uses the Terasic PCD payload for enumeration.
 
-The lab board was identified as **Cypress CY7C67200** after the ISP1362 probe. Use the [JTAG board target](../de2_usb/README.md) for this board. Native USB on this revision needs a Cypress HPI target and matching firmware. [CY7C67200 datasheet](https://datasheet.octopart.com/CY7C67200-48BAXI-Cypress-Semiconductor-datasheet-17271694.pdf)
+## ISP1362 profile
+
+Check the chip marking and board schematic **before programming**. The default profile targets the Rev B wiring for the Philips/NXP **ISP1362** and external D+ pull-up (R93). It is not the Cypress CY7C67200/HPI board: that controller uses different pins and different device firmware. The USB Type-B connector alone does not identify the board. The USB-Blaster connector is for programming, not batch data.
 
 ## Build and first capture
 

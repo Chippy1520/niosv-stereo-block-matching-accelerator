@@ -2,6 +2,8 @@ package require -exact qsys 16.1
 set_module_property NAME isp1362_dc
 set_module_property VERSION 1.0
 set_module_property GROUP Memory
+add_parameter CYPRESS INTEGER 0
+set_parameter_property CYPRESS HDL_PARAMETER true
 add_fileset synth QUARTUS_SYNTH ""
 set_fileset_property synth TOP_LEVEL isp1362_dc
 add_fileset_file isp1362_dc.sv SYSTEM_VERILOG PATH isp1362_dc.sv

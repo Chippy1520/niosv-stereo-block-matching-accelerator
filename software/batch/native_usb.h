@@ -1,7 +1,7 @@
 #ifndef SAD_NATIVE_USB_H
 #define SAD_NATIVE_USB_H
-/* ISP1362 only. Single caller (no ISR). Zero means the whole operation
- * completed. On any negative result discard the session and call init again. */
+/* Single caller (no ISR). Zero means the whole operation
+ * completed. On a negative result reset the board and start a new session. */
 int native_usb_init(void);
 /* Only when no batch owns resources: service enumeration until the first OUT. */
 void native_usb_wait_begin(void);

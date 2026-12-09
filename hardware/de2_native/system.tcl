@@ -11,10 +11,14 @@ foreach {name bytes} {ram 65536} {
  add_instance $name altera_avalon_onchip_memory2
  set_instance_parameter_value $name memorySize $bytes
 }
+if {![info exists cypress]} {set cypress 0}
 add_instance dc isp1362_dc
+set_instance_parameter_value dc CYPRESS $cypress
 add_instance sdram board_sdr
 add_instance sad stereo_sad_accel
-foreach {p v} {N 3 K 11 IMG_W 640 IMG_H 480 LANES 32} {set_instance_parameter_value sad $p $v}
+set strips [expr {$cypress ? 1 : 3}]
+set lanes [expr {$cypress ? 64 : 32}]
+foreach {p v} [list N $strips K 11 IMG_W 640 IMG_H 480 LANES $lanes] {set_instance_parameter_value sad $p $v}
 foreach port {cpu.clk ram.clk1 sad.clock dc.clk sdram.clk} {add_connection clock.clk $port}
 foreach port {cpu.reset ram.reset1 sad.reset dc.reset sdram.reset} {add_connection clock.clk_reset $port}
 proc map_at {master slave base} {

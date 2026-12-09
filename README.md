@@ -4,13 +4,14 @@
 
 **Batch data path:** `raw left/right → board SDRAM → three-strip SAD → 8-bit map + Nios timestamps → Windows depth LUT`. Preload ends before processing starts. While map *i* is being transferred, the accelerator may work on pair *i+1* using the other result slot. Nothing is recomputed on Windows to produce the displayed disparity. [Batch messages and ownership](docs/batch-protocol.md) · [Results, timing limits and hardware acceptance](docs/batch-results.md) · [Project status](docs/progress.md).
 
-**Check the USB controller before building.** The lab board uses a **Cypress CY7C67200**. Its native USB ports require a Cypress HPI target and firmware. The existing [native USB DEVICE target](hardware/de2_native/README.md) requires the ISP1362 board revision. The USB-Blaster/JTAG path works through the FPGA programming connection. [Cypress CY7C67200 datasheet](https://datasheet.octopart.com/CY7C67200-48BAXI-Cypress-Semiconductor-datasheet-17271694.pdf)
+**Check the USB controller before building.** The lab board uses a **Cypress CY7C67200**. The [Cypress USB DEVICE demo](docs/cypress-demo.md) passed a full 100-pair Interiors run with all 64-disparity maps checked against the reference. The [ISP1362 profile](hardware/de2_native/README.md) remains available for that board revision. [Cypress CY7C67200 datasheet](https://datasheet.octopart.com/CY7C67200-48BAXI-Cypress-Semiconductor-datasheet-17271694.pdf)
 
 **JTAG disparity search:** the [board build](hardware/de2_usb/README.md) defaults to one strip with 64 candidates (0–63 pixels) at 640×480. Set `SAD_JTAG_LANES=32` to build the three-strip profile used for the original Interiors 100 capture.
 
 | If you want to… | Start here |
 |---|---|
-| Build the native USB image or check whether this is the right board revision | [ISP1362 target and bring-up](hardware/de2_native/README.md) |
+| Run the 100-pair Cypress USB DEVICE demo | [Build, wire and run the live capture](docs/cypress-demo.md) |
+| Verify the board controller and build profile | [Native board targets](hardware/de2_native/README.md) |
 | Prepare uncompressed pairs, configure the depth LUT and save maps/timestamps on Windows | [Native batch client and manifest](host/windows/BATCH.md) |
 | Build and run the two-slot **JTAG** design | [Full system overview and DE2-115 runbook](docs/usb-handoff.md) |
 | Refresh the 100-pair PDF after a SAD change | [Local 64-disparity capture workflow](docs/usb-handoff.md#refresh-the-interiors-100-pdf-locally) |

@@ -24,7 +24,9 @@ MAP telemetry: `start_tick`, `done_observed_tick`, `clock_hz`, `frame_id` (all L
 
 For three pairs the wire order is `BEGIN(3)/OK`, `PAIR(0)/OK`, `PAIR(1)/OK`, `PAIR(2)/OK`, `RUN(3)/MAP(0)`, `ACK(0)/MAP(1)`, `ACK(1)/MAP(2)`, `ACK(2)/OK`. No further inputs cross the wire after RUN. While sending a finished result, the board may have exactly the **next** pair executing in a different output slot. A delayed host stalls slot reuse; it must never silently drop a result. The first result fills the pipeline and the final result drains it. Checksums validate transport, not stereo correctness: compare sample maps with the pixel reference in [the results guide](batch-results.md).
 
-Store disparity, not normalized brightness or quantized metres. At interior pixels (`x >= 41 && y >= 10`), extract bits `[19:15]` only from valid internal records; use `255` for invalid. Set the entire unwritten border to `255` regardless of old SDRAM contents. Valid range `0..31` includes zero. Depth is a *host-side* calibrated lookup in physical units; it does not add a second plane to the USB payload.
+The [Cypress lab profile](cypress-demo.md) and the default ISP1362 profile share SAB1 framing. The Cypress image uses 64 candidates, masks columns before x=73, and returns 0?63 for valid pixels. The ISP1362 image uses the 32-candidate geometry below.
+
+Store disparity as a raw byte. At interior pixels (`x >= 41 && y >= 10`), extract bits `[19:15]` only from valid internal records; use `255` for invalid. Set the entire unwritten border to `255` regardless of old SDRAM contents. Valid range `0..31` includes zero. Depth is a *host-side* calibrated lookup in physical units; it does not add a second plane to the USB payload.
 
 Nios polls for the next job's DONE after each 512-byte disparity chunk of the prior MAP while a job is outstanding. It remembers the first observation, so waiting for the host to save depth and send ACK normally does not inflate compute time if the job has already finished. A long blocking write or completion after the last poll can still make DONE appear late; these are not hardware-latched timestamps.
 

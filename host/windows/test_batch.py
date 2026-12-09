@@ -13,9 +13,11 @@ import batch as b
 class Peer:
     packet = 512
 
-    def __init__(self, fault=None):
+    def __init__(self, fault=None, lanes=32):
         self.commands, self.pending, self.reply = [], bytearray(), bytearray()
         self.fault = fault
+        self.lanes = lanes
+        self.packet = 64 if lanes == 64 else 512
 
     def write(self, part, timeout):
         assert 0 < len(part) <= 16384 and timeout > 0
@@ -35,7 +37,9 @@ class Peer:
                     self.count = idx
                 if cmd == 3 or (cmd == 4 and idx+1 < self.count):
                     kind, idx = 0x82, 0 if cmd == 3 else idx+1
-                    d = b'\xff'*(640*10) + (b'\xff'*41 + bytes([idx])*599)*470
+                    x0 = 10 + self.lanes - 1
+                    value = 63 - idx if self.lanes == 64 else idx
+                    d = b'\xff'*(640*10) + (b'\xff'*x0 + bytes([value])*(640-x0))*470
                     if self.fault == 'border': d = b'\x00'+d[1:]
                     if self.fault == 'code': d = d[:-1]+b'\x20'
                     data = struct.pack('<4I', 0xfffffffe, 1, 0 if self.fault=='clock' else 50000000, idx+(self.fault=='id')) + d
@@ -47,7 +51,7 @@ class Peer:
         return n
 
     def read(self, n, timeout):
-        assert n % 512 == 0 and n <= 16384 and timeout > 0
+        assert n % self.packet == 0 and n <= 16384 and timeout > 0
         if self.fault == 'timeout': raise TimeoutError('device silent')
         part = self.reply[:min(n, 1501)]
         del self.reply[:len(part)]
@@ -66,6 +70,15 @@ class TestBatch(unittest.TestCase):
         result = b.run(peer, self.pairs, 42, 1000, save)
         self.assertEqual(saved, [0, 1]); self.assertGreater(result['preload_ns'], 0)
         self.assertEqual(peer.commands, [(1,2),(2,0),(2,1),(3,2),(4,0),(4,1)])
+
+    def test_cypress_full_speed_packets_and_64_disparities(self):
+        peer = Peer(lanes=64)
+        saved = []
+        b.run(peer, self.pairs, 42, 1000, lambda i, data, timing: saved.append(data), lanes=64)
+        self.assertEqual([data[-1] for data in saved], [63, 62])
+        self.assertEqual(saved[0][6400:6474], b'\xff'*73 + b'\x3f')
+        with self.assertRaisesRegex(ValueError, 'disparity code'):
+            b.validate_map(saved[0])
 
     def test_never_ack_bad_map(self):
         for fault in ('session','order','size','id','clock','border','code','crc','error','timeout'):

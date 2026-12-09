@@ -1,6 +1,6 @@
 # Legacy board handoff: USB-Blaster/JTAG (not USB DEVICE)
 
-This guide is specific to the ABI-1 mailbox and its **32-bit** internal-record download. For the packed 8-bit, 100-pair native USB batch, use the [batch contract](batch-protocol.md) and [results guide](batch-results.md). The images and host programs are not interchangeable.
+This guide is specific to the ABI-1 mailbox and its **32-bit** internal-record download. For the packed 8-bit, 100-pair native USB batch, use the [Cypress USB DEVICE demo](cypress-demo.md) and [batch contract](batch-protocol.md). The images and host programs are not interchangeable.
 
 **Purpose:** verify a 640×480-per-eye, 11×11 SAD system on the Cyclone IV EP4CE115F29C7. The [board build](../hardware/de2_usb/README.md) defaults to the one-strip 64-disparity profile. The original three-strip 32-disparity profile remains selectable with `SAD_JTAG_LANES=32`. Historical build and performance figures below refer to that original profile. The lab board has a Cypress CY7C67200, and this handoff uses its USB-Blaster programming connection.
 

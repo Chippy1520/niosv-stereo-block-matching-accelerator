@@ -1,5 +1,7 @@
 # Native USB DEVICE batch capture (Windows)
 
+For the Cypress CY7C67200 board and 64-disparity live capture, see the [Cypress demo](../../docs/cypress-demo.md). The commands below describe the ISP1362 profile.
+
 This client requires a programmed DE2-115 whose **USB DEVICE** controller enumerates and implements the batch ABI below. The [USB-Blaster/JTAG application](README.md) is a different transport: its mailbox image alone cannot service these requests. Do not rebind the programming cable's driver. Software tests are not board qualification, evidence of timing closure, or a measured frame rate.
 
 ## First capture
