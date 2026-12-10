@@ -42,6 +42,24 @@ module stereo_sad_burst #(
 
     logic busy, done, config_error, frame_clear;
     logic [31:0] left_base, right_base, out_base, scratch;
+    // Runtime depth8 map. Entry data needs no reset: validity gates enable.
+    logic [7:0] depth_lut [0:LANES-1];
+    logic [LANES-1:0] depth_valid;
+    logic depth_enabled;
+    wire depth_ready=&depth_valid;
+    wire [7:0] entry_index=csr_writedata[15:8];
+    always_ff @(posedge clk) begin
+        if (!rst_n) begin depth_valid<='0; depth_enabled<=0; end
+        else if (!busy && csr_write) begin
+            if (csr_address==6 && csr_writedata==0) begin
+                depth_valid<='0; depth_enabled<=0;
+            end else if (csr_address==6 && csr_writedata==1) depth_enabled<=depth_ready;
+            else if (csr_address==7 && !depth_enabled && entry_index<LANES) begin
+                depth_lut[DW'(entry_index)]<=csr_writedata[7:0];
+                depth_valid[DW'(entry_index)]<=1'b1;
+            end
+        end
+    end
     wire aligned={left_base[1:0],right_base[1:0],out_base[1:0]}==0;
     wire running=rst_n && busy && !frame_clear;
     wire finished;
@@ -54,6 +72,8 @@ module stereo_sad_burst #(
             3: csr_readdata=out_base;
             4: csr_readdata=32'h53414432;
             5: csr_readdata=scratch;
+            6: csr_readdata=32'h44385531; // D8U1 capability
+            7: csr_readdata={30'b0,depth_ready,depth_enabled};
             default: ;
         endcase
     end
@@ -178,7 +198,7 @@ module stereo_sad_burst #(
     logic [31:0] packed_word;
     always_comb begin
         packed_word=packed_base;
-        packed_word[8*2'(win_x) +: 8]=8'(disparity);
+        packed_word[8*2'(win_x) +: 8]=depth_enabled ? depth_lut[disparity] : 8'(disparity);
     end
     always_ff @(posedge clk) if (win) partial<=packed_word;
     wire store_border=running && scan==BORDER;

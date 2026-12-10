@@ -4,11 +4,22 @@
 
 This controller runs one strip with the existing SAD datapath, not a new matching algorithm. SAD1 stays available for cost/validity records; SAD2 produces a whole packed disparity plane. The separate masters can run concurrently only if the system provides independent memory service. No board profile is changed by adding this module.
 
-- **Lines 21–79, geometry and control:** the maximum is eight 32-bit words per burst, shortened at the end of a row or a 4 KiB page. The aligned-base START and status contract retains the SAD1 register offsets; read the ID before interpreting memory.
-- **Lines 81–110, load ownership:** `granted` limits how many stereo rows the reader may fetch. The reader gets each eye contiguously, writes returned words directly into the current load bank, and increments `loaded` only after the last word of the right eye. The active banks are never a DMA destination. There is no frame-sized copy or input FIFO.
-- **Lines 112–175, scan ownership:** begin with K complete input rows. While scanning the current window, grant the following row into the spare, unless this is the last row. Wait for the tagged last winner, clear horizontal history separately, and rotate only when the new row is complete. Input and result row ownership are independent.
-- **Lines 176–191, map packing:** each winner replaces its addressed byte in a word initialized to `0xffffffff`. Top border rows, full left-border words, the partial prefix, and final high lanes are defined. One output half is built while the other can be sent. When both halves are occupied, pause **before** starting another scan, not midway through its unstallable arithmetic.
-- **Lines 193–232, writeback:** the burst base/count and stalled write data remain stable. A row half is released only after its last burst receives `writeresponsevalid`. The same event on the final row completes the frame; a posted-write bridge cannot be treated as a physical commit. See the handoff for reset and success-response requirements.
+- **Lines 21–99, geometry and control:** the maximum is eight 32-bit words per burst, shortened at the end of a row or a 4 KiB page. The aligned-base START and status contract retains the SAD1 register offsets; read the ID before interpreting memory.
+- **Lines 101–130, load ownership:** `granted` limits how many stereo rows the reader may fetch. The reader gets each eye contiguously, writes returned words directly into the current load bank, and increments `loaded` only after the last word of the right eye. The active banks are never a DMA destination. There is no frame-sized copy or input FIFO.
+- **Lines 132–195, scan ownership:** begin with K complete input rows. While scanning the current window, grant the following row into the spare, unless this is the last row. Wait for the tagged last winner, clear horizontal history separately, and rotate only when the new row is complete. Input and result row ownership are independent.
+- **Lines 196–211, map packing:** each winner replaces its addressed byte in a word initialized to `0xffffffff`. Top border rows, full left-border words, the partial prefix, and final high lanes are defined. One output half is built while the other can be sent. When both halves are occupied, pause **before** starting another scan, not midway through its unstallable arithmetic.
+- **Lines 213–252, writeback:** the burst base/count and stalled write data remain stable. A row half is released only after its last burst receives `writeresponsevalid`. The same event on the final row completes the frame; a posted-write bridge cannot be treated as a physical commit. See the handoff for reset and success-response requirements.
+
+### Programming the optional depth8 output
+
+Word offsets below are relative to the CSR base. Probe word 6 (byte offset `0x18`) for `0x44385531` (`D8U1`) before using the extension. The SAD2 ID at word 4 is unchanged.
+
+1. While idle, write 0 to word 6. This selects raw disparity and invalidates all entries. Reset does the same; START and frame clear do not.
+2. Write `(disparity << 8) | code` to word 7 (`0x1c`) once for every lane, in any order. Bits 15:8 select the lane; bits 7:0 are the output byte. Duplicate writes replace that entry, out-of-range indices are ignored, and writes while enabled are ignored.
+3. Read word 7: bit 1 means every lane has been written; bit 0 means conversion is enabled. Write 1 to word 6 to enable a complete table. An incomplete table stays disabled. Both words ignore writes while busy. Disable and reload to change calibration.
+4. Start normally. Only valid winner bytes are translated. Invalid pixels and high padding bytes remain `0xff`; the stride, burst protocol and frame latency are unchanged. Software supplies the calibration; there is no per-pixel division. A programmed code of 255 cannot be distinguished from a border using the byte alone.
+
+Run `python scripts/run_depth8_rtl.py` with Icarus on PATH for the [independent packed-frame and CSR tests](../../tests/rtl/tb_sad2_depth8.sv) at 1, 5, 32 and 64 lanes.
 
 Reproduce the directed checks with `python scripts/run_tests.py --suite burst`. For a byte-by-byte VGA oracle run use `python scripts/run_burst_frame.py --sim questa` (or `--sim verilator`; optional `--photos LEFT.png RIGHT.png`, `--lanes 32|64`). The default memory model returns the first word after 8 clocks and subsequent words every clock; the independent writer offers one 32-bit acceptance opportunity every 4 clocks and acknowledges 3 clocks after the last beat. These are explicit service assumptions, **not measurements of SDRAM refresh, SRAM timing, Nios contention or USB**. Run Quartus Analysis & Synthesis with `python scripts/check_row_buffer_synthesis.py --top burst --quartus-map PATH`.
 
@@ -59,6 +70,24 @@ module stereo_sad_burst #(
 
     logic busy, done, config_error, frame_clear;
     logic [31:0] left_base, right_base, out_base, scratch;
+    // Runtime depth8 map. Entry data needs no reset: validity gates enable.
+    logic [7:0] depth_lut [0:LANES-1];
+    logic [LANES-1:0] depth_valid;
+    logic depth_enabled;
+    wire depth_ready=&depth_valid;
+    wire [7:0] entry_index=csr_writedata[15:8];
+    always_ff @(posedge clk) begin
+        if (!rst_n) begin depth_valid<='0; depth_enabled<=0; end
+        else if (!busy && csr_write) begin
+            if (csr_address==6 && csr_writedata==0) begin
+                depth_valid<='0; depth_enabled<=0;
+            end else if (csr_address==6 && csr_writedata==1) depth_enabled<=depth_ready;
+            else if (csr_address==7 && !depth_enabled && entry_index<LANES) begin
+                depth_lut[DW'(entry_index)]<=csr_writedata[7:0];
+                depth_valid[DW'(entry_index)]<=1'b1;
+            end
+        end
+    end
     wire aligned={left_base[1:0],right_base[1:0],out_base[1:0]}==0;
     wire running=rst_n && busy && !frame_clear;
     wire finished;
@@ -71,6 +100,8 @@ module stereo_sad_burst #(
             3: csr_readdata=out_base;
             4: csr_readdata=32'h53414432;
             5: csr_readdata=scratch;
+            6: csr_readdata=32'h44385531; // D8U1 capability
+            7: csr_readdata={30'b0,depth_ready,depth_enabled};
             default: ;
         endcase
     end
@@ -195,7 +226,7 @@ module stereo_sad_burst #(
     logic [31:0] packed_word;
     always_comb begin
         packed_word=packed_base;
-        packed_word[8*2'(win_x) +: 8]=8'(disparity);
+        packed_word[8*2'(win_x) +: 8]=depth_enabled ? depth_lut[disparity] : 8'(disparity);
     end
     always_ff @(posedge clk) if (win) partial<=packed_word;
     wire store_border=running && scan==BORDER;

@@ -26,6 +26,10 @@ Use 32-bit MMIO. The slave sees word indices; Nios DIRECT macros take **byte off
 | 3 | 0x0c | packed output base | output base |
 | 4 | 0x10 | — | `0x53414432` (SAD2); reject `0x53414431` |
 | 5 | 0x14 | scratch | scratch (probe when idle) |
+| 6 | 0x18 | 0: disable and clear table validity; 1: enable complete table | `0x44385531` (`D8U1`) |
+| 7 | 0x1c | `[15:8]` disparity index, `[7:0]` depth code | bit 1: complete, bit 0: enabled |
+
+The disparity encoding below is the reset default. See [8-bit depth mode](depth8.md) for the alternate pixel meaning; the output slot size, borders and packing do not change.
 
 An aligned START while idle clears DONE and CONFIG_ERROR and sets BUSY. A misaligned START sets CONFIG_ERROR without launching or necessarily clearing an earlier DONE; check error first. START and base writes while busy are ignored. Dimensions are elaboration parameters, not START arguments. Both input planes have the same four-byte-rounded row pitch as output; for non-word widths pad every input row rather than concatenating tight rows. For VGA each input is 307,200 grayscale bytes, left and right separate. SAD2 output byte `(x,y)` is at `output + y * pitch + x`, `pitch = 4 * ((W + 3) / 4)` using integer division. Byte lane 0 holds the lowest address, four disparities per word. For native K=11, LANES=32 the invalid border is `y < 10 || x < 41`; all invalid pixels and unused high lanes of a partial last word are explicitly `0xff`. Valid disparities are `0..31` (zero is valid). Shapes with no valid interior write all `0xff`. Reserve `H*pitch`, not the SAD1 `4*W*H` record space. Do **not** test bit 31 or shift a SAD2 word by 15.
 

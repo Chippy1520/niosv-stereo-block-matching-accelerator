@@ -55,6 +55,10 @@ jobs:
         run: sudo apt-get update && sudo apt-get install -y iverilog
       - name: Check source snapshots, benches, documentation links and diagrams
         run: python scripts/check_walkthrough.py
+      - name: Check depth8 packing and calibrated host capture
+        run: |
+          python scripts/run_depth8_rtl.py
+          python -m unittest discover -s host/windows -p test_depth8.py -v
       - name: Compile and simulate standalone modules and integrated engine
         run: python scripts/run_tests.py --timeout 1800
       - name: Check testbench fault sensitivity
