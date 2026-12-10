@@ -2,6 +2,8 @@
 
 **SAD2 output:** the [burst controller](docs/modules/stereo_sad_burst.md) can write raw disparity or a calibrated **8-bit depth image**. The [depth LUT and dataflow](docs/depth8.md) sit after the minimum comparator, before the byte packer. Use the [sad0.2 board integration](https://github.com/LGsekara1/HW_Accelerator/tree/sad0.2) for native USB depth capture. This standalone repo's existing SAD1 board builds are unchanged. [Nios register map and original integration handoff](docs/burst-nios-handoff.md).
 
+**Depth8 test results:** [offline verification, 64-lane Quartus synthesis and the physical handoff](docs/depth8-verification.md).
+
 **Workload:** preload up to 100 uncompressed 640×480 stereo pairs, compute full-resolution disparity on the FPGA, and return one byte per pixel to Windows. The accelerator searches 32 horizontal disparities with an 11×11 SAD window. Nios V owns the accelerator; the Windows host owns calibration and presentation.
 
 **Batch data path:** `raw left/right → board SDRAM → three-strip SAD → 8-bit map + Nios timestamps → Windows depth LUT`. Preload ends before processing starts. While map *i* is being transferred, the accelerator may work on pair *i+1* using the other result slot. Nothing is recomputed on Windows to produce the displayed disparity. [Batch messages and ownership](docs/batch-protocol.md) · [Results, timing limits and hardware acceptance](docs/batch-results.md) · [Project status](docs/progress.md).

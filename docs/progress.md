@@ -1,6 +1,6 @@
 # Project status
 
-**SAD2 depth image:** the [runtime disparity-to-depth table](depth8.md) adds an optional 8-bit metric output after winner selection. The earlier board measurements below predate this mode.
+**SAD2 depth image:** the [runtime disparity-to-depth table](depth8.md) passed depth-specific RTL and host tests. The 64-lane accelerator passed Quartus Analysis & Synthesis (60,612 estimated LEs). [Evidence, warnings and board handoff](depth8-verification.md). The earlier board measurements below predate this mode.
 
 **SAD2 burst controller:** [RTL and verification](modules/stereo_sad_burst.md) for the selectable, single-strip scheduler. The installed SAD1 profiles and their 32-bit debug-record format remain separate. [Next board/software milestone](burst-nios-handoff.md): burst SDRAM for input, non-posted SRAM writes, packed-map firmware and physical timing. No SAD2 board latency is claimed.
 
