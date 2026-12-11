@@ -1,0 +1,9 @@
+run,design,corner,clock,fmax_MHz,restricted_MHz,source
+checkpoint-sad2-1080p-rHP1Lm-5jcyx6r3,fresh-depth8-board,Slow 1200mV 85C Model,pll|auto_generated|pll1|clk[0],70.8,70.8,de2_native.sta.rpt
+checkpoint-sad2-1080p-rHP1Lm-5jcyx6r3,fresh-depth8-board,Slow 1200mV 85C Model,altera_reserved_tck,134.44,134.44,de2_native.sta.rpt
+checkpoint-sad2-1080p-rHP1Lm-5jcyx6r3,fresh-depth8-board,Slow 1200mV 0C Model,pll|auto_generated|pll1|clk[0],77.14,77.14,de2_native.sta.rpt
+checkpoint-sad2-1080p-rHP1Lm-5jcyx6r3,fresh-depth8-board,Slow 1200mV 0C Model,altera_reserved_tck,146.37,146.37,de2_native.sta.rpt
+checkpoint-sad2-vga-QJ0053-w6j0xazj,fresh-depth8-board,Slow 1200mV 85C Model,pll|auto_generated|pll1|clk[0],67.54,67.54,de2_native.sta.rpt
+checkpoint-sad2-vga-QJ0053-w6j0xazj,fresh-depth8-board,Slow 1200mV 85C Model,altera_reserved_tck,119.16,119.16,de2_native.sta.rpt
+checkpoint-sad2-vga-QJ0053-w6j0xazj,fresh-depth8-board,Slow 1200mV 0C Model,pll|auto_generated|pll1|clk[0],73.02,73.02,de2_native.sta.rpt
+checkpoint-sad2-vga-QJ0053-w6j0xazj,fresh-depth8-board,Slow 1200mV 0C Model,altera_reserved_tck,134.63,134.63,de2_native.sta.rpt

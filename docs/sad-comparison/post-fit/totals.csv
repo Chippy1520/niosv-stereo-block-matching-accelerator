@@ -1,0 +1,33 @@
+run,design,stage,resource,count,available,pct_device,source
+checkpoint-sad2-1080p-rHP1Lm-5jcyx6r3,fresh-depth8-board,fit,Total logic elements,64174,114480,56.05695,de2_native.fit.summary
+checkpoint-sad2-1080p-rHP1Lm-5jcyx6r3,fresh-depth8-board,fit,Total combinational functions,59158,114480,51.6754,de2_native.fit.summary
+checkpoint-sad2-1080p-rHP1Lm-5jcyx6r3,fresh-depth8-board,fit,Dedicated logic registers,35499,114480,31.00891,de2_native.fit.summary
+checkpoint-sad2-1080p-rHP1Lm-5jcyx6r3,fresh-depth8-board,fit,Total registers,35499,,,de2_native.fit.summary
+checkpoint-sad2-1080p-rHP1Lm-5jcyx6r3,fresh-depth8-board,fit,Total pins,81,529,15.31191,de2_native.fit.summary
+checkpoint-sad2-1080p-rHP1Lm-5jcyx6r3,fresh-depth8-board,fit,Total virtual pins,0,,,de2_native.fit.summary
+checkpoint-sad2-1080p-rHP1Lm-5jcyx6r3,fresh-depth8-board,fit,Total memory bits,927552,3981312,23.29765,de2_native.fit.summary
+checkpoint-sad2-1080p-rHP1Lm-5jcyx6r3,fresh-depth8-board,fit,Embedded Multiplier 9-bit elements,0,532,0.0,de2_native.fit.summary
+checkpoint-sad2-1080p-rHP1Lm-5jcyx6r3,fresh-depth8-board,fit,Total PLLs,1,4,25.0,de2_native.fit.summary
+checkpoint-sad2-1080p-rHP1Lm-5jcyx6r3,fresh-depth8-board,fit,Total registers*,35499,117053,30.32729,de2_native.fit.rpt
+checkpoint-sad2-1080p-rHP1Lm-5jcyx6r3,fresh-depth8-board,fit,-- I/O registers,0,2573,0.0,de2_native.fit.rpt
+checkpoint-sad2-1080p-rHP1Lm-5jcyx6r3,fresh-depth8-board,fit,Total LABs:  partially or completely used,4604,7155,64.34661,de2_native.fit.rpt
+checkpoint-sad2-1080p-rHP1Lm-5jcyx6r3,fresh-depth8-board,fit,M9Ks,119,432,27.5463,de2_native.fit.rpt
+checkpoint-sad2-1080p-rHP1Lm-5jcyx6r3,fresh-depth8-board,fit,Total block memory implementation bits,1096704,3981312,27.5463,de2_native.fit.rpt
+checkpoint-sad2-1080p-rHP1Lm-5jcyx6r3,fresh-depth8-board,fit,-- Global clocks,4,20,20.0,de2_native.fit.rpt
+checkpoint-sad2-1080p-rHP1Lm-5jcyx6r3,fresh-depth8-board,fit,JTAGs,1,1,100.0,de2_native.fit.rpt
+checkpoint-sad2-vga-QJ0053-w6j0xazj,fresh-depth8-board,fit,Total logic elements,64137,114480,56.02463,de2_native.fit.summary
+checkpoint-sad2-vga-QJ0053-w6j0xazj,fresh-depth8-board,fit,Total combinational functions,59135,114480,51.65531,de2_native.fit.summary
+checkpoint-sad2-vga-QJ0053-w6j0xazj,fresh-depth8-board,fit,Dedicated logic registers,35469,114480,30.9827,de2_native.fit.summary
+checkpoint-sad2-vga-QJ0053-w6j0xazj,fresh-depth8-board,fit,Total registers,35469,,,de2_native.fit.summary
+checkpoint-sad2-vga-QJ0053-w6j0xazj,fresh-depth8-board,fit,Total pins,81,529,15.31191,de2_native.fit.summary
+checkpoint-sad2-vga-QJ0053-w6j0xazj,fresh-depth8-board,fit,Total virtual pins,0,,,de2_native.fit.summary
+checkpoint-sad2-vga-QJ0053-w6j0xazj,fresh-depth8-board,fit,Total memory bits,661312,3981312,16.6104,de2_native.fit.summary
+checkpoint-sad2-vga-QJ0053-w6j0xazj,fresh-depth8-board,fit,Embedded Multiplier 9-bit elements,0,532,0.0,de2_native.fit.summary
+checkpoint-sad2-vga-QJ0053-w6j0xazj,fresh-depth8-board,fit,Total PLLs,1,4,25.0,de2_native.fit.summary
+checkpoint-sad2-vga-QJ0053-w6j0xazj,fresh-depth8-board,fit,Total registers*,35469,117053,30.30166,de2_native.fit.rpt
+checkpoint-sad2-vga-QJ0053-w6j0xazj,fresh-depth8-board,fit,-- I/O registers,0,2573,0.0,de2_native.fit.rpt
+checkpoint-sad2-vga-QJ0053-w6j0xazj,fresh-depth8-board,fit,Total LABs:  partially or completely used,4613,7155,64.4724,de2_native.fit.rpt
+checkpoint-sad2-vga-QJ0053-w6j0xazj,fresh-depth8-board,fit,M9Ks,93,432,21.52778,de2_native.fit.rpt
+checkpoint-sad2-vga-QJ0053-w6j0xazj,fresh-depth8-board,fit,Total block memory implementation bits,857088,3981312,21.52778,de2_native.fit.rpt
+checkpoint-sad2-vga-QJ0053-w6j0xazj,fresh-depth8-board,fit,-- Global clocks,4,20,20.0,de2_native.fit.rpt
+checkpoint-sad2-vga-QJ0053-w6j0xazj,fresh-depth8-board,fit,JTAGs,1,1,100.0,de2_native.fit.rpt

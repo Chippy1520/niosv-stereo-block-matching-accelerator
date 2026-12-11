@@ -1,5 +1,7 @@
 # Nios V stereo accelerator on DE2-115
 
+**SAD1/SAD2 comparison:** [six editable architecture figures, simulation timings, both native depth8 fits and the physical VGA acceptance status](docs/sad-comparison/README.md). The integrated depth8 board build is a separate pinned project; the first returned physical depth map did not pass CRC.
+
 **New selectable accelerator (SAD2):** the [burst controller](docs/modules/stereo_sad_burst.md) loads the spare row during scanning and writes packed, full-raster disparity bursts on a separate port. It is **not enabled by the existing board builds**. [Copy-ready Nios/API and SRAM/SDRAM handoff](docs/burst-nios-handoff.md).
 
 **Workload:** preload up to 100 uncompressed 640×480 stereo pairs, compute full-resolution disparity on the FPGA, and return one byte per pixel to Windows. The accelerator searches 32 horizontal disparities with an 11×11 SAD window. Nios V owns the accelerator; the Windows host owns calibration and presentation.

@@ -1,0 +1,2 @@
+frames,verified_depth_bytes,disp_scored,disparity_oracle_mae_px,disparity_oracle_rmse_px,bad_gt1_pct,bad_gt3_pct,depth_scored,depth_coverage_pct,depth_mae_m,depth_rmse_m,top_bin_code254
+100,30720000,26638642,0.44895278782768844,1.810662681791501,3.576184551750048,1.544988667215093,26632947,99.97862128257138,0.9295325097737237,1.7816089637856163,0

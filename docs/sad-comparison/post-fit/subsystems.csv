@@ -1,0 +1,337 @@
+run,design,stage,entity,hierarchy,resource,count,available,pct_device,source
+checkpoint-sad2-1080p-rHP1Lm-5jcyx6r3,fresh-depth8-board,fit,altpll:pll,|de2_native|altpll:pll,Logic Cells,1,114480,0.00087,de2_native.fit.rpt
+checkpoint-sad2-1080p-rHP1Lm-5jcyx6r3,fresh-depth8-board,fit,altpll:pll,|de2_native|altpll:pll,Dedicated Logic Registers,1,114480,0.00087,de2_native.fit.rpt
+checkpoint-sad2-1080p-rHP1Lm-5jcyx6r3,fresh-depth8-board,fit,altpll:pll,|de2_native|altpll:pll,I/O Registers,0,2573,0.0,de2_native.fit.rpt
+checkpoint-sad2-1080p-rHP1Lm-5jcyx6r3,fresh-depth8-board,fit,altpll:pll,|de2_native|altpll:pll,Memory Bits,0,3981312,0.0,de2_native.fit.rpt
+checkpoint-sad2-1080p-rHP1Lm-5jcyx6r3,fresh-depth8-board,fit,altpll:pll,|de2_native|altpll:pll,M9Ks,0,432,0.0,de2_native.fit.rpt
+checkpoint-sad2-1080p-rHP1Lm-5jcyx6r3,fresh-depth8-board,fit,altpll:pll,|de2_native|altpll:pll,DSP Elements,0,,,de2_native.fit.rpt
+checkpoint-sad2-1080p-rHP1Lm-5jcyx6r3,fresh-depth8-board,fit,altpll:pll,|de2_native|altpll:pll,DSP 9x9,0,532,0.0,de2_native.fit.rpt
+checkpoint-sad2-1080p-rHP1Lm-5jcyx6r3,fresh-depth8-board,fit,altpll:pll,|de2_native|altpll:pll,DSP 18x18,0,,,de2_native.fit.rpt
+checkpoint-sad2-1080p-rHP1Lm-5jcyx6r3,fresh-depth8-board,fit,altpll:pll,|de2_native|altpll:pll,Pins,0,529,0.0,de2_native.fit.rpt
+checkpoint-sad2-1080p-rHP1Lm-5jcyx6r3,fresh-depth8-board,fit,altpll:pll,|de2_native|altpll:pll,Virtual Pins,0,,,de2_native.fit.rpt
+checkpoint-sad2-1080p-rHP1Lm-5jcyx6r3,fresh-depth8-board,fit,altpll:pll,|de2_native|altpll:pll,LUT-Only LCs,0,,,de2_native.fit.rpt
+checkpoint-sad2-1080p-rHP1Lm-5jcyx6r3,fresh-depth8-board,fit,altpll:pll,|de2_native|altpll:pll,Register-Only LCs,0,,,de2_native.fit.rpt
+checkpoint-sad2-1080p-rHP1Lm-5jcyx6r3,fresh-depth8-board,fit,altpll:pll,|de2_native|altpll:pll,LUT/Register LCs,1,,,de2_native.fit.rpt
+checkpoint-sad2-1080p-rHP1Lm-5jcyx6r3,fresh-depth8-board,fit,altpll:pll,|de2_native|altpll:pll,Combinational functions,1,114480,0.00087,de2_native.fit.rpt
+checkpoint-sad2-1080p-rHP1Lm-5jcyx6r3,fresh-depth8-board,fit,altera_reset_controller:rst_controller_001,|de2_native|native_system:soc|altera_reset_controller:rst_controller_001,Logic Cells,3,114480,0.00262,de2_native.fit.rpt
+checkpoint-sad2-1080p-rHP1Lm-5jcyx6r3,fresh-depth8-board,fit,altera_reset_controller:rst_controller_001,|de2_native|native_system:soc|altera_reset_controller:rst_controller_001,Dedicated Logic Registers,3,114480,0.00262,de2_native.fit.rpt
+checkpoint-sad2-1080p-rHP1Lm-5jcyx6r3,fresh-depth8-board,fit,altera_reset_controller:rst_controller_001,|de2_native|native_system:soc|altera_reset_controller:rst_controller_001,I/O Registers,0,2573,0.0,de2_native.fit.rpt
+checkpoint-sad2-1080p-rHP1Lm-5jcyx6r3,fresh-depth8-board,fit,altera_reset_controller:rst_controller_001,|de2_native|native_system:soc|altera_reset_controller:rst_controller_001,Memory Bits,0,3981312,0.0,de2_native.fit.rpt
+checkpoint-sad2-1080p-rHP1Lm-5jcyx6r3,fresh-depth8-board,fit,altera_reset_controller:rst_controller_001,|de2_native|native_system:soc|altera_reset_controller:rst_controller_001,M9Ks,0,432,0.0,de2_native.fit.rpt
+checkpoint-sad2-1080p-rHP1Lm-5jcyx6r3,fresh-depth8-board,fit,altera_reset_controller:rst_controller_001,|de2_native|native_system:soc|altera_reset_controller:rst_controller_001,DSP Elements,0,,,de2_native.fit.rpt
+checkpoint-sad2-1080p-rHP1Lm-5jcyx6r3,fresh-depth8-board,fit,altera_reset_controller:rst_controller_001,|de2_native|native_system:soc|altera_reset_controller:rst_controller_001,DSP 9x9,0,532,0.0,de2_native.fit.rpt
+checkpoint-sad2-1080p-rHP1Lm-5jcyx6r3,fresh-depth8-board,fit,altera_reset_controller:rst_controller_001,|de2_native|native_system:soc|altera_reset_controller:rst_controller_001,DSP 18x18,0,,,de2_native.fit.rpt
+checkpoint-sad2-1080p-rHP1Lm-5jcyx6r3,fresh-depth8-board,fit,altera_reset_controller:rst_controller_001,|de2_native|native_system:soc|altera_reset_controller:rst_controller_001,Pins,0,529,0.0,de2_native.fit.rpt
+checkpoint-sad2-1080p-rHP1Lm-5jcyx6r3,fresh-depth8-board,fit,altera_reset_controller:rst_controller_001,|de2_native|native_system:soc|altera_reset_controller:rst_controller_001,Virtual Pins,0,,,de2_native.fit.rpt
+checkpoint-sad2-1080p-rHP1Lm-5jcyx6r3,fresh-depth8-board,fit,altera_reset_controller:rst_controller_001,|de2_native|native_system:soc|altera_reset_controller:rst_controller_001,LUT-Only LCs,0,,,de2_native.fit.rpt
+checkpoint-sad2-1080p-rHP1Lm-5jcyx6r3,fresh-depth8-board,fit,altera_reset_controller:rst_controller_001,|de2_native|native_system:soc|altera_reset_controller:rst_controller_001,Register-Only LCs,2,,,de2_native.fit.rpt
+checkpoint-sad2-1080p-rHP1Lm-5jcyx6r3,fresh-depth8-board,fit,altera_reset_controller:rst_controller_001,|de2_native|native_system:soc|altera_reset_controller:rst_controller_001,LUT/Register LCs,1,,,de2_native.fit.rpt
+checkpoint-sad2-1080p-rHP1Lm-5jcyx6r3,fresh-depth8-board,fit,altera_reset_controller:rst_controller_001,|de2_native|native_system:soc|altera_reset_controller:rst_controller_001,Combinational functions,1,114480,0.00087,de2_native.fit.rpt
+checkpoint-sad2-1080p-rHP1Lm-5jcyx6r3,fresh-depth8-board,fit,altera_reset_controller:rst_controller,|de2_native|native_system:soc|altera_reset_controller:rst_controller,Logic Cells,16,114480,0.01398,de2_native.fit.rpt
+checkpoint-sad2-1080p-rHP1Lm-5jcyx6r3,fresh-depth8-board,fit,altera_reset_controller:rst_controller,|de2_native|native_system:soc|altera_reset_controller:rst_controller,Dedicated Logic Registers,16,114480,0.01398,de2_native.fit.rpt
+checkpoint-sad2-1080p-rHP1Lm-5jcyx6r3,fresh-depth8-board,fit,altera_reset_controller:rst_controller,|de2_native|native_system:soc|altera_reset_controller:rst_controller,I/O Registers,0,2573,0.0,de2_native.fit.rpt
+checkpoint-sad2-1080p-rHP1Lm-5jcyx6r3,fresh-depth8-board,fit,altera_reset_controller:rst_controller,|de2_native|native_system:soc|altera_reset_controller:rst_controller,Memory Bits,0,3981312,0.0,de2_native.fit.rpt
+checkpoint-sad2-1080p-rHP1Lm-5jcyx6r3,fresh-depth8-board,fit,altera_reset_controller:rst_controller,|de2_native|native_system:soc|altera_reset_controller:rst_controller,M9Ks,0,432,0.0,de2_native.fit.rpt
+checkpoint-sad2-1080p-rHP1Lm-5jcyx6r3,fresh-depth8-board,fit,altera_reset_controller:rst_controller,|de2_native|native_system:soc|altera_reset_controller:rst_controller,DSP Elements,0,,,de2_native.fit.rpt
+checkpoint-sad2-1080p-rHP1Lm-5jcyx6r3,fresh-depth8-board,fit,altera_reset_controller:rst_controller,|de2_native|native_system:soc|altera_reset_controller:rst_controller,DSP 9x9,0,532,0.0,de2_native.fit.rpt
+checkpoint-sad2-1080p-rHP1Lm-5jcyx6r3,fresh-depth8-board,fit,altera_reset_controller:rst_controller,|de2_native|native_system:soc|altera_reset_controller:rst_controller,DSP 18x18,0,,,de2_native.fit.rpt
+checkpoint-sad2-1080p-rHP1Lm-5jcyx6r3,fresh-depth8-board,fit,altera_reset_controller:rst_controller,|de2_native|native_system:soc|altera_reset_controller:rst_controller,Pins,0,529,0.0,de2_native.fit.rpt
+checkpoint-sad2-1080p-rHP1Lm-5jcyx6r3,fresh-depth8-board,fit,altera_reset_controller:rst_controller,|de2_native|native_system:soc|altera_reset_controller:rst_controller,Virtual Pins,0,,,de2_native.fit.rpt
+checkpoint-sad2-1080p-rHP1Lm-5jcyx6r3,fresh-depth8-board,fit,altera_reset_controller:rst_controller,|de2_native|native_system:soc|altera_reset_controller:rst_controller,LUT-Only LCs,0,,,de2_native.fit.rpt
+checkpoint-sad2-1080p-rHP1Lm-5jcyx6r3,fresh-depth8-board,fit,altera_reset_controller:rst_controller,|de2_native|native_system:soc|altera_reset_controller:rst_controller,Register-Only LCs,9,,,de2_native.fit.rpt
+checkpoint-sad2-1080p-rHP1Lm-5jcyx6r3,fresh-depth8-board,fit,altera_reset_controller:rst_controller,|de2_native|native_system:soc|altera_reset_controller:rst_controller,LUT/Register LCs,7,,,de2_native.fit.rpt
+checkpoint-sad2-1080p-rHP1Lm-5jcyx6r3,fresh-depth8-board,fit,altera_reset_controller:rst_controller,|de2_native|native_system:soc|altera_reset_controller:rst_controller,Combinational functions,7,114480,0.00611,de2_native.fit.rpt
+checkpoint-sad2-1080p-rHP1Lm-5jcyx6r3,fresh-depth8-board,fit,board_sdr:sdram,|de2_native|native_system:soc|board_sdr:sdram,Logic Cells,225,114480,0.19654,de2_native.fit.rpt
+checkpoint-sad2-1080p-rHP1Lm-5jcyx6r3,fresh-depth8-board,fit,board_sdr:sdram,|de2_native|native_system:soc|board_sdr:sdram,Dedicated Logic Registers,134,114480,0.11705,de2_native.fit.rpt
+checkpoint-sad2-1080p-rHP1Lm-5jcyx6r3,fresh-depth8-board,fit,board_sdr:sdram,|de2_native|native_system:soc|board_sdr:sdram,I/O Registers,0,2573,0.0,de2_native.fit.rpt
+checkpoint-sad2-1080p-rHP1Lm-5jcyx6r3,fresh-depth8-board,fit,board_sdr:sdram,|de2_native|native_system:soc|board_sdr:sdram,Memory Bits,0,3981312,0.0,de2_native.fit.rpt
+checkpoint-sad2-1080p-rHP1Lm-5jcyx6r3,fresh-depth8-board,fit,board_sdr:sdram,|de2_native|native_system:soc|board_sdr:sdram,M9Ks,0,432,0.0,de2_native.fit.rpt
+checkpoint-sad2-1080p-rHP1Lm-5jcyx6r3,fresh-depth8-board,fit,board_sdr:sdram,|de2_native|native_system:soc|board_sdr:sdram,DSP Elements,0,,,de2_native.fit.rpt
+checkpoint-sad2-1080p-rHP1Lm-5jcyx6r3,fresh-depth8-board,fit,board_sdr:sdram,|de2_native|native_system:soc|board_sdr:sdram,DSP 9x9,0,532,0.0,de2_native.fit.rpt
+checkpoint-sad2-1080p-rHP1Lm-5jcyx6r3,fresh-depth8-board,fit,board_sdr:sdram,|de2_native|native_system:soc|board_sdr:sdram,DSP 18x18,0,,,de2_native.fit.rpt
+checkpoint-sad2-1080p-rHP1Lm-5jcyx6r3,fresh-depth8-board,fit,board_sdr:sdram,|de2_native|native_system:soc|board_sdr:sdram,Pins,0,529,0.0,de2_native.fit.rpt
+checkpoint-sad2-1080p-rHP1Lm-5jcyx6r3,fresh-depth8-board,fit,board_sdr:sdram,|de2_native|native_system:soc|board_sdr:sdram,Virtual Pins,0,,,de2_native.fit.rpt
+checkpoint-sad2-1080p-rHP1Lm-5jcyx6r3,fresh-depth8-board,fit,board_sdr:sdram,|de2_native|native_system:soc|board_sdr:sdram,LUT-Only LCs,91,,,de2_native.fit.rpt
+checkpoint-sad2-1080p-rHP1Lm-5jcyx6r3,fresh-depth8-board,fit,board_sdr:sdram,|de2_native|native_system:soc|board_sdr:sdram,Register-Only LCs,46,,,de2_native.fit.rpt
+checkpoint-sad2-1080p-rHP1Lm-5jcyx6r3,fresh-depth8-board,fit,board_sdr:sdram,|de2_native|native_system:soc|board_sdr:sdram,LUT/Register LCs,88,,,de2_native.fit.rpt
+checkpoint-sad2-1080p-rHP1Lm-5jcyx6r3,fresh-depth8-board,fit,board_sdr:sdram,|de2_native|native_system:soc|board_sdr:sdram,Combinational functions,179,114480,0.15636,de2_native.fit.rpt
+checkpoint-sad2-1080p-rHP1Lm-5jcyx6r3,fresh-depth8-board,fit,isp1362_dc:dc,|de2_native|native_system:soc|isp1362_dc:dc,Logic Cells,94,114480,0.08211,de2_native.fit.rpt
+checkpoint-sad2-1080p-rHP1Lm-5jcyx6r3,fresh-depth8-board,fit,isp1362_dc:dc,|de2_native|native_system:soc|isp1362_dc:dc,Dedicated Logic Registers,61,114480,0.05328,de2_native.fit.rpt
+checkpoint-sad2-1080p-rHP1Lm-5jcyx6r3,fresh-depth8-board,fit,isp1362_dc:dc,|de2_native|native_system:soc|isp1362_dc:dc,I/O Registers,0,2573,0.0,de2_native.fit.rpt
+checkpoint-sad2-1080p-rHP1Lm-5jcyx6r3,fresh-depth8-board,fit,isp1362_dc:dc,|de2_native|native_system:soc|isp1362_dc:dc,Memory Bits,0,3981312,0.0,de2_native.fit.rpt
+checkpoint-sad2-1080p-rHP1Lm-5jcyx6r3,fresh-depth8-board,fit,isp1362_dc:dc,|de2_native|native_system:soc|isp1362_dc:dc,M9Ks,0,432,0.0,de2_native.fit.rpt
+checkpoint-sad2-1080p-rHP1Lm-5jcyx6r3,fresh-depth8-board,fit,isp1362_dc:dc,|de2_native|native_system:soc|isp1362_dc:dc,DSP Elements,0,,,de2_native.fit.rpt
+checkpoint-sad2-1080p-rHP1Lm-5jcyx6r3,fresh-depth8-board,fit,isp1362_dc:dc,|de2_native|native_system:soc|isp1362_dc:dc,DSP 9x9,0,532,0.0,de2_native.fit.rpt
+checkpoint-sad2-1080p-rHP1Lm-5jcyx6r3,fresh-depth8-board,fit,isp1362_dc:dc,|de2_native|native_system:soc|isp1362_dc:dc,DSP 18x18,0,,,de2_native.fit.rpt
+checkpoint-sad2-1080p-rHP1Lm-5jcyx6r3,fresh-depth8-board,fit,isp1362_dc:dc,|de2_native|native_system:soc|isp1362_dc:dc,Pins,0,529,0.0,de2_native.fit.rpt
+checkpoint-sad2-1080p-rHP1Lm-5jcyx6r3,fresh-depth8-board,fit,isp1362_dc:dc,|de2_native|native_system:soc|isp1362_dc:dc,Virtual Pins,0,,,de2_native.fit.rpt
+checkpoint-sad2-1080p-rHP1Lm-5jcyx6r3,fresh-depth8-board,fit,isp1362_dc:dc,|de2_native|native_system:soc|isp1362_dc:dc,LUT-Only LCs,33,,,de2_native.fit.rpt
+checkpoint-sad2-1080p-rHP1Lm-5jcyx6r3,fresh-depth8-board,fit,isp1362_dc:dc,|de2_native|native_system:soc|isp1362_dc:dc,Register-Only LCs,0,,,de2_native.fit.rpt
+checkpoint-sad2-1080p-rHP1Lm-5jcyx6r3,fresh-depth8-board,fit,isp1362_dc:dc,|de2_native|native_system:soc|isp1362_dc:dc,LUT/Register LCs,61,,,de2_native.fit.rpt
+checkpoint-sad2-1080p-rHP1Lm-5jcyx6r3,fresh-depth8-board,fit,isp1362_dc:dc,|de2_native|native_system:soc|isp1362_dc:dc,Combinational functions,94,114480,0.08211,de2_native.fit.rpt
+checkpoint-sad2-1080p-rHP1Lm-5jcyx6r3,fresh-depth8-board,fit,native_system_cpu:cpu,|de2_native|native_system:soc|native_system_cpu:cpu,Logic Cells,5518,114480,4.82006,de2_native.fit.rpt
+checkpoint-sad2-1080p-rHP1Lm-5jcyx6r3,fresh-depth8-board,fit,native_system_cpu:cpu,|de2_native|native_system:soc|native_system_cpu:cpu,Dedicated Logic Registers,2739,114480,2.39256,de2_native.fit.rpt
+checkpoint-sad2-1080p-rHP1Lm-5jcyx6r3,fresh-depth8-board,fit,native_system_cpu:cpu,|de2_native|native_system:soc|native_system_cpu:cpu,I/O Registers,0,2573,0.0,de2_native.fit.rpt
+checkpoint-sad2-1080p-rHP1Lm-5jcyx6r3,fresh-depth8-board,fit,native_system_cpu:cpu,|de2_native|native_system:soc|native_system_cpu:cpu,Memory Bits,3904,3981312,0.09806,de2_native.fit.rpt
+checkpoint-sad2-1080p-rHP1Lm-5jcyx6r3,fresh-depth8-board,fit,native_system_cpu:cpu,|de2_native|native_system:soc|native_system_cpu:cpu,M9Ks,3,432,0.69444,de2_native.fit.rpt
+checkpoint-sad2-1080p-rHP1Lm-5jcyx6r3,fresh-depth8-board,fit,native_system_cpu:cpu,|de2_native|native_system:soc|native_system_cpu:cpu,DSP Elements,0,,,de2_native.fit.rpt
+checkpoint-sad2-1080p-rHP1Lm-5jcyx6r3,fresh-depth8-board,fit,native_system_cpu:cpu,|de2_native|native_system:soc|native_system_cpu:cpu,DSP 9x9,0,532,0.0,de2_native.fit.rpt
+checkpoint-sad2-1080p-rHP1Lm-5jcyx6r3,fresh-depth8-board,fit,native_system_cpu:cpu,|de2_native|native_system:soc|native_system_cpu:cpu,DSP 18x18,0,,,de2_native.fit.rpt
+checkpoint-sad2-1080p-rHP1Lm-5jcyx6r3,fresh-depth8-board,fit,native_system_cpu:cpu,|de2_native|native_system:soc|native_system_cpu:cpu,Pins,0,529,0.0,de2_native.fit.rpt
+checkpoint-sad2-1080p-rHP1Lm-5jcyx6r3,fresh-depth8-board,fit,native_system_cpu:cpu,|de2_native|native_system:soc|native_system_cpu:cpu,Virtual Pins,0,,,de2_native.fit.rpt
+checkpoint-sad2-1080p-rHP1Lm-5jcyx6r3,fresh-depth8-board,fit,native_system_cpu:cpu,|de2_native|native_system:soc|native_system_cpu:cpu,LUT-Only LCs,2762,,,de2_native.fit.rpt
+checkpoint-sad2-1080p-rHP1Lm-5jcyx6r3,fresh-depth8-board,fit,native_system_cpu:cpu,|de2_native|native_system:soc|native_system_cpu:cpu,Register-Only LCs,723,,,de2_native.fit.rpt
+checkpoint-sad2-1080p-rHP1Lm-5jcyx6r3,fresh-depth8-board,fit,native_system_cpu:cpu,|de2_native|native_system:soc|native_system_cpu:cpu,LUT/Register LCs,2033,,,de2_native.fit.rpt
+checkpoint-sad2-1080p-rHP1Lm-5jcyx6r3,fresh-depth8-board,fit,native_system_cpu:cpu,|de2_native|native_system:soc|native_system_cpu:cpu,Combinational functions,4795,114480,4.1885,de2_native.fit.rpt
+checkpoint-sad2-1080p-rHP1Lm-5jcyx6r3,fresh-depth8-board,fit,native_system_mm_interconnect_0:mm_interconnect_0,|de2_native|native_system:soc|native_system_mm_interconnect_0:mm_interconnect_0,Logic Cells,1771,114480,1.547,de2_native.fit.rpt
+checkpoint-sad2-1080p-rHP1Lm-5jcyx6r3,fresh-depth8-board,fit,native_system_mm_interconnect_0:mm_interconnect_0,|de2_native|native_system:soc|native_system_mm_interconnect_0:mm_interconnect_0,Dedicated Logic Registers,865,114480,0.75559,de2_native.fit.rpt
+checkpoint-sad2-1080p-rHP1Lm-5jcyx6r3,fresh-depth8-board,fit,native_system_mm_interconnect_0:mm_interconnect_0,|de2_native|native_system:soc|native_system_mm_interconnect_0:mm_interconnect_0,I/O Registers,0,2573,0.0,de2_native.fit.rpt
+checkpoint-sad2-1080p-rHP1Lm-5jcyx6r3,fresh-depth8-board,fit,native_system_mm_interconnect_0:mm_interconnect_0,|de2_native|native_system:soc|native_system_mm_interconnect_0:mm_interconnect_0,Memory Bits,0,3981312,0.0,de2_native.fit.rpt
+checkpoint-sad2-1080p-rHP1Lm-5jcyx6r3,fresh-depth8-board,fit,native_system_mm_interconnect_0:mm_interconnect_0,|de2_native|native_system:soc|native_system_mm_interconnect_0:mm_interconnect_0,M9Ks,0,432,0.0,de2_native.fit.rpt
+checkpoint-sad2-1080p-rHP1Lm-5jcyx6r3,fresh-depth8-board,fit,native_system_mm_interconnect_0:mm_interconnect_0,|de2_native|native_system:soc|native_system_mm_interconnect_0:mm_interconnect_0,DSP Elements,0,,,de2_native.fit.rpt
+checkpoint-sad2-1080p-rHP1Lm-5jcyx6r3,fresh-depth8-board,fit,native_system_mm_interconnect_0:mm_interconnect_0,|de2_native|native_system:soc|native_system_mm_interconnect_0:mm_interconnect_0,DSP 9x9,0,532,0.0,de2_native.fit.rpt
+checkpoint-sad2-1080p-rHP1Lm-5jcyx6r3,fresh-depth8-board,fit,native_system_mm_interconnect_0:mm_interconnect_0,|de2_native|native_system:soc|native_system_mm_interconnect_0:mm_interconnect_0,DSP 18x18,0,,,de2_native.fit.rpt
+checkpoint-sad2-1080p-rHP1Lm-5jcyx6r3,fresh-depth8-board,fit,native_system_mm_interconnect_0:mm_interconnect_0,|de2_native|native_system:soc|native_system_mm_interconnect_0:mm_interconnect_0,Pins,0,529,0.0,de2_native.fit.rpt
+checkpoint-sad2-1080p-rHP1Lm-5jcyx6r3,fresh-depth8-board,fit,native_system_mm_interconnect_0:mm_interconnect_0,|de2_native|native_system:soc|native_system_mm_interconnect_0:mm_interconnect_0,Virtual Pins,0,,,de2_native.fit.rpt
+checkpoint-sad2-1080p-rHP1Lm-5jcyx6r3,fresh-depth8-board,fit,native_system_mm_interconnect_0:mm_interconnect_0,|de2_native|native_system:soc|native_system_mm_interconnect_0:mm_interconnect_0,LUT-Only LCs,863,,,de2_native.fit.rpt
+checkpoint-sad2-1080p-rHP1Lm-5jcyx6r3,fresh-depth8-board,fit,native_system_mm_interconnect_0:mm_interconnect_0,|de2_native|native_system:soc|native_system_mm_interconnect_0:mm_interconnect_0,Register-Only LCs,112,,,de2_native.fit.rpt
+checkpoint-sad2-1080p-rHP1Lm-5jcyx6r3,fresh-depth8-board,fit,native_system_mm_interconnect_0:mm_interconnect_0,|de2_native|native_system:soc|native_system_mm_interconnect_0:mm_interconnect_0,LUT/Register LCs,796,,,de2_native.fit.rpt
+checkpoint-sad2-1080p-rHP1Lm-5jcyx6r3,fresh-depth8-board,fit,native_system_mm_interconnect_0:mm_interconnect_0,|de2_native|native_system:soc|native_system_mm_interconnect_0:mm_interconnect_0,Combinational functions,1659,114480,1.44916,de2_native.fit.rpt
+checkpoint-sad2-1080p-rHP1Lm-5jcyx6r3,fresh-depth8-board,fit,native_system_mm_interconnect_1:mm_interconnect_1,|de2_native|native_system:soc|native_system_mm_interconnect_1:mm_interconnect_1,Logic Cells,35,114480,0.03057,de2_native.fit.rpt
+checkpoint-sad2-1080p-rHP1Lm-5jcyx6r3,fresh-depth8-board,fit,native_system_mm_interconnect_1:mm_interconnect_1,|de2_native|native_system:soc|native_system_mm_interconnect_1:mm_interconnect_1,Dedicated Logic Registers,32,114480,0.02795,de2_native.fit.rpt
+checkpoint-sad2-1080p-rHP1Lm-5jcyx6r3,fresh-depth8-board,fit,native_system_mm_interconnect_1:mm_interconnect_1,|de2_native|native_system:soc|native_system_mm_interconnect_1:mm_interconnect_1,I/O Registers,0,2573,0.0,de2_native.fit.rpt
+checkpoint-sad2-1080p-rHP1Lm-5jcyx6r3,fresh-depth8-board,fit,native_system_mm_interconnect_1:mm_interconnect_1,|de2_native|native_system:soc|native_system_mm_interconnect_1:mm_interconnect_1,Memory Bits,0,3981312,0.0,de2_native.fit.rpt
+checkpoint-sad2-1080p-rHP1Lm-5jcyx6r3,fresh-depth8-board,fit,native_system_mm_interconnect_1:mm_interconnect_1,|de2_native|native_system:soc|native_system_mm_interconnect_1:mm_interconnect_1,M9Ks,0,432,0.0,de2_native.fit.rpt
+checkpoint-sad2-1080p-rHP1Lm-5jcyx6r3,fresh-depth8-board,fit,native_system_mm_interconnect_1:mm_interconnect_1,|de2_native|native_system:soc|native_system_mm_interconnect_1:mm_interconnect_1,DSP Elements,0,,,de2_native.fit.rpt
+checkpoint-sad2-1080p-rHP1Lm-5jcyx6r3,fresh-depth8-board,fit,native_system_mm_interconnect_1:mm_interconnect_1,|de2_native|native_system:soc|native_system_mm_interconnect_1:mm_interconnect_1,DSP 9x9,0,532,0.0,de2_native.fit.rpt
+checkpoint-sad2-1080p-rHP1Lm-5jcyx6r3,fresh-depth8-board,fit,native_system_mm_interconnect_1:mm_interconnect_1,|de2_native|native_system:soc|native_system_mm_interconnect_1:mm_interconnect_1,DSP 18x18,0,,,de2_native.fit.rpt
+checkpoint-sad2-1080p-rHP1Lm-5jcyx6r3,fresh-depth8-board,fit,native_system_mm_interconnect_1:mm_interconnect_1,|de2_native|native_system:soc|native_system_mm_interconnect_1:mm_interconnect_1,Pins,0,529,0.0,de2_native.fit.rpt
+checkpoint-sad2-1080p-rHP1Lm-5jcyx6r3,fresh-depth8-board,fit,native_system_mm_interconnect_1:mm_interconnect_1,|de2_native|native_system:soc|native_system_mm_interconnect_1:mm_interconnect_1,Virtual Pins,0,,,de2_native.fit.rpt
+checkpoint-sad2-1080p-rHP1Lm-5jcyx6r3,fresh-depth8-board,fit,native_system_mm_interconnect_1:mm_interconnect_1,|de2_native|native_system:soc|native_system_mm_interconnect_1:mm_interconnect_1,LUT-Only LCs,3,,,de2_native.fit.rpt
+checkpoint-sad2-1080p-rHP1Lm-5jcyx6r3,fresh-depth8-board,fit,native_system_mm_interconnect_1:mm_interconnect_1,|de2_native|native_system:soc|native_system_mm_interconnect_1:mm_interconnect_1,Register-Only LCs,0,,,de2_native.fit.rpt
+checkpoint-sad2-1080p-rHP1Lm-5jcyx6r3,fresh-depth8-board,fit,native_system_mm_interconnect_1:mm_interconnect_1,|de2_native|native_system:soc|native_system_mm_interconnect_1:mm_interconnect_1,LUT/Register LCs,32,,,de2_native.fit.rpt
+checkpoint-sad2-1080p-rHP1Lm-5jcyx6r3,fresh-depth8-board,fit,native_system_mm_interconnect_1:mm_interconnect_1,|de2_native|native_system:soc|native_system_mm_interconnect_1:mm_interconnect_1,Combinational functions,35,114480,0.03057,de2_native.fit.rpt
+checkpoint-sad2-1080p-rHP1Lm-5jcyx6r3,fresh-depth8-board,fit,native_system_ram:ram,|de2_native|native_system:soc|native_system_ram:ram,Logic Cells,3,114480,0.00262,de2_native.fit.rpt
+checkpoint-sad2-1080p-rHP1Lm-5jcyx6r3,fresh-depth8-board,fit,native_system_ram:ram,|de2_native|native_system:soc|native_system_ram:ram,Dedicated Logic Registers,1,114480,0.00087,de2_native.fit.rpt
+checkpoint-sad2-1080p-rHP1Lm-5jcyx6r3,fresh-depth8-board,fit,native_system_ram:ram,|de2_native|native_system:soc|native_system_ram:ram,I/O Registers,0,2573,0.0,de2_native.fit.rpt
+checkpoint-sad2-1080p-rHP1Lm-5jcyx6r3,fresh-depth8-board,fit,native_system_ram:ram,|de2_native|native_system:soc|native_system_ram:ram,Memory Bits,524288,3981312,13.16872,de2_native.fit.rpt
+checkpoint-sad2-1080p-rHP1Lm-5jcyx6r3,fresh-depth8-board,fit,native_system_ram:ram,|de2_native|native_system:soc|native_system_ram:ram,M9Ks,64,432,14.81481,de2_native.fit.rpt
+checkpoint-sad2-1080p-rHP1Lm-5jcyx6r3,fresh-depth8-board,fit,native_system_ram:ram,|de2_native|native_system:soc|native_system_ram:ram,DSP Elements,0,,,de2_native.fit.rpt
+checkpoint-sad2-1080p-rHP1Lm-5jcyx6r3,fresh-depth8-board,fit,native_system_ram:ram,|de2_native|native_system:soc|native_system_ram:ram,DSP 9x9,0,532,0.0,de2_native.fit.rpt
+checkpoint-sad2-1080p-rHP1Lm-5jcyx6r3,fresh-depth8-board,fit,native_system_ram:ram,|de2_native|native_system:soc|native_system_ram:ram,DSP 18x18,0,,,de2_native.fit.rpt
+checkpoint-sad2-1080p-rHP1Lm-5jcyx6r3,fresh-depth8-board,fit,native_system_ram:ram,|de2_native|native_system:soc|native_system_ram:ram,Pins,0,529,0.0,de2_native.fit.rpt
+checkpoint-sad2-1080p-rHP1Lm-5jcyx6r3,fresh-depth8-board,fit,native_system_ram:ram,|de2_native|native_system:soc|native_system_ram:ram,Virtual Pins,0,,,de2_native.fit.rpt
+checkpoint-sad2-1080p-rHP1Lm-5jcyx6r3,fresh-depth8-board,fit,native_system_ram:ram,|de2_native|native_system:soc|native_system_ram:ram,LUT-Only LCs,2,,,de2_native.fit.rpt
+checkpoint-sad2-1080p-rHP1Lm-5jcyx6r3,fresh-depth8-board,fit,native_system_ram:ram,|de2_native|native_system:soc|native_system_ram:ram,Register-Only LCs,0,,,de2_native.fit.rpt
+checkpoint-sad2-1080p-rHP1Lm-5jcyx6r3,fresh-depth8-board,fit,native_system_ram:ram,|de2_native|native_system:soc|native_system_ram:ram,LUT/Register LCs,1,,,de2_native.fit.rpt
+checkpoint-sad2-1080p-rHP1Lm-5jcyx6r3,fresh-depth8-board,fit,native_system_ram:ram,|de2_native|native_system:soc|native_system_ram:ram,Combinational functions,3,114480,0.00262,de2_native.fit.rpt
+checkpoint-sad2-1080p-rHP1Lm-5jcyx6r3,fresh-depth8-board,fit,sad_write_fence:fence,|de2_native|native_system:soc|sad_write_fence:fence,Logic Cells,99,114480,0.08648,de2_native.fit.rpt
+checkpoint-sad2-1080p-rHP1Lm-5jcyx6r3,fresh-depth8-board,fit,sad_write_fence:fence,|de2_native|native_system:soc|sad_write_fence:fence,Dedicated Logic Registers,33,114480,0.02883,de2_native.fit.rpt
+checkpoint-sad2-1080p-rHP1Lm-5jcyx6r3,fresh-depth8-board,fit,sad_write_fence:fence,|de2_native|native_system:soc|sad_write_fence:fence,I/O Registers,0,2573,0.0,de2_native.fit.rpt
+checkpoint-sad2-1080p-rHP1Lm-5jcyx6r3,fresh-depth8-board,fit,sad_write_fence:fence,|de2_native|native_system:soc|sad_write_fence:fence,Memory Bits,0,3981312,0.0,de2_native.fit.rpt
+checkpoint-sad2-1080p-rHP1Lm-5jcyx6r3,fresh-depth8-board,fit,sad_write_fence:fence,|de2_native|native_system:soc|sad_write_fence:fence,M9Ks,0,432,0.0,de2_native.fit.rpt
+checkpoint-sad2-1080p-rHP1Lm-5jcyx6r3,fresh-depth8-board,fit,sad_write_fence:fence,|de2_native|native_system:soc|sad_write_fence:fence,DSP Elements,0,,,de2_native.fit.rpt
+checkpoint-sad2-1080p-rHP1Lm-5jcyx6r3,fresh-depth8-board,fit,sad_write_fence:fence,|de2_native|native_system:soc|sad_write_fence:fence,DSP 9x9,0,532,0.0,de2_native.fit.rpt
+checkpoint-sad2-1080p-rHP1Lm-5jcyx6r3,fresh-depth8-board,fit,sad_write_fence:fence,|de2_native|native_system:soc|sad_write_fence:fence,DSP 18x18,0,,,de2_native.fit.rpt
+checkpoint-sad2-1080p-rHP1Lm-5jcyx6r3,fresh-depth8-board,fit,sad_write_fence:fence,|de2_native|native_system:soc|sad_write_fence:fence,Pins,0,529,0.0,de2_native.fit.rpt
+checkpoint-sad2-1080p-rHP1Lm-5jcyx6r3,fresh-depth8-board,fit,sad_write_fence:fence,|de2_native|native_system:soc|sad_write_fence:fence,Virtual Pins,0,,,de2_native.fit.rpt
+checkpoint-sad2-1080p-rHP1Lm-5jcyx6r3,fresh-depth8-board,fit,sad_write_fence:fence,|de2_native|native_system:soc|sad_write_fence:fence,LUT-Only LCs,37,,,de2_native.fit.rpt
+checkpoint-sad2-1080p-rHP1Lm-5jcyx6r3,fresh-depth8-board,fit,sad_write_fence:fence,|de2_native|native_system:soc|sad_write_fence:fence,Register-Only LCs,1,,,de2_native.fit.rpt
+checkpoint-sad2-1080p-rHP1Lm-5jcyx6r3,fresh-depth8-board,fit,sad_write_fence:fence,|de2_native|native_system:soc|sad_write_fence:fence,LUT/Register LCs,61,,,de2_native.fit.rpt
+checkpoint-sad2-1080p-rHP1Lm-5jcyx6r3,fresh-depth8-board,fit,sad_write_fence:fence,|de2_native|native_system:soc|sad_write_fence:fence,Combinational functions,98,114480,0.0856,de2_native.fit.rpt
+checkpoint-sad2-1080p-rHP1Lm-5jcyx6r3,fresh-depth8-board,fit,stereo_sad_burst_pd:sad,|de2_native|native_system:soc|stereo_sad_burst_pd:sad,Logic Cells,56389,114480,49.25664,de2_native.fit.rpt
+checkpoint-sad2-1080p-rHP1Lm-5jcyx6r3,fresh-depth8-board,fit,stereo_sad_burst_pd:sad,|de2_native|native_system:soc|stereo_sad_burst_pd:sad,Dedicated Logic Registers,31534,114480,27.54542,de2_native.fit.rpt
+checkpoint-sad2-1080p-rHP1Lm-5jcyx6r3,fresh-depth8-board,fit,stereo_sad_burst_pd:sad,|de2_native|native_system:soc|stereo_sad_burst_pd:sad,I/O Registers,0,2573,0.0,de2_native.fit.rpt
+checkpoint-sad2-1080p-rHP1Lm-5jcyx6r3,fresh-depth8-board,fit,stereo_sad_burst_pd:sad,|de2_native|native_system:soc|stereo_sad_burst_pd:sad,Memory Bits,399360,3981312,10.03086,de2_native.fit.rpt
+checkpoint-sad2-1080p-rHP1Lm-5jcyx6r3,fresh-depth8-board,fit,stereo_sad_burst_pd:sad,|de2_native|native_system:soc|stereo_sad_burst_pd:sad,M9Ks,52,432,12.03704,de2_native.fit.rpt
+checkpoint-sad2-1080p-rHP1Lm-5jcyx6r3,fresh-depth8-board,fit,stereo_sad_burst_pd:sad,|de2_native|native_system:soc|stereo_sad_burst_pd:sad,DSP Elements,0,,,de2_native.fit.rpt
+checkpoint-sad2-1080p-rHP1Lm-5jcyx6r3,fresh-depth8-board,fit,stereo_sad_burst_pd:sad,|de2_native|native_system:soc|stereo_sad_burst_pd:sad,DSP 9x9,0,532,0.0,de2_native.fit.rpt
+checkpoint-sad2-1080p-rHP1Lm-5jcyx6r3,fresh-depth8-board,fit,stereo_sad_burst_pd:sad,|de2_native|native_system:soc|stereo_sad_burst_pd:sad,DSP 18x18,0,,,de2_native.fit.rpt
+checkpoint-sad2-1080p-rHP1Lm-5jcyx6r3,fresh-depth8-board,fit,stereo_sad_burst_pd:sad,|de2_native|native_system:soc|stereo_sad_burst_pd:sad,Pins,0,529,0.0,de2_native.fit.rpt
+checkpoint-sad2-1080p-rHP1Lm-5jcyx6r3,fresh-depth8-board,fit,stereo_sad_burst_pd:sad,|de2_native|native_system:soc|stereo_sad_burst_pd:sad,Virtual Pins,0,,,de2_native.fit.rpt
+checkpoint-sad2-1080p-rHP1Lm-5jcyx6r3,fresh-depth8-board,fit,stereo_sad_burst_pd:sad,|de2_native|native_system:soc|stereo_sad_burst_pd:sad,LUT-Only LCs,24823,,,de2_native.fit.rpt
+checkpoint-sad2-1080p-rHP1Lm-5jcyx6r3,fresh-depth8-board,fit,stereo_sad_burst_pd:sad,|de2_native|native_system:soc|stereo_sad_burst_pd:sad,Register-Only LCs,4103,,,de2_native.fit.rpt
+checkpoint-sad2-1080p-rHP1Lm-5jcyx6r3,fresh-depth8-board,fit,stereo_sad_burst_pd:sad,|de2_native|native_system:soc|stereo_sad_burst_pd:sad,LUT/Register LCs,27463,,,de2_native.fit.rpt
+checkpoint-sad2-1080p-rHP1Lm-5jcyx6r3,fresh-depth8-board,fit,stereo_sad_burst_pd:sad,|de2_native|native_system:soc|stereo_sad_burst_pd:sad,Combinational functions,52286,114480,45.67261,de2_native.fit.rpt
+checkpoint-sad2-1080p-rHP1Lm-5jcyx6r3,fresh-depth8-board,fit,sld_hub:auto_hub,|de2_native|sld_hub:auto_hub,Logic Cells,140,114480,0.12229,de2_native.fit.rpt
+checkpoint-sad2-1080p-rHP1Lm-5jcyx6r3,fresh-depth8-board,fit,sld_hub:auto_hub,|de2_native|sld_hub:auto_hub,Dedicated Logic Registers,80,114480,0.06988,de2_native.fit.rpt
+checkpoint-sad2-1080p-rHP1Lm-5jcyx6r3,fresh-depth8-board,fit,sld_hub:auto_hub,|de2_native|sld_hub:auto_hub,I/O Registers,0,2573,0.0,de2_native.fit.rpt
+checkpoint-sad2-1080p-rHP1Lm-5jcyx6r3,fresh-depth8-board,fit,sld_hub:auto_hub,|de2_native|sld_hub:auto_hub,Memory Bits,0,3981312,0.0,de2_native.fit.rpt
+checkpoint-sad2-1080p-rHP1Lm-5jcyx6r3,fresh-depth8-board,fit,sld_hub:auto_hub,|de2_native|sld_hub:auto_hub,M9Ks,0,432,0.0,de2_native.fit.rpt
+checkpoint-sad2-1080p-rHP1Lm-5jcyx6r3,fresh-depth8-board,fit,sld_hub:auto_hub,|de2_native|sld_hub:auto_hub,DSP Elements,0,,,de2_native.fit.rpt
+checkpoint-sad2-1080p-rHP1Lm-5jcyx6r3,fresh-depth8-board,fit,sld_hub:auto_hub,|de2_native|sld_hub:auto_hub,DSP 9x9,0,532,0.0,de2_native.fit.rpt
+checkpoint-sad2-1080p-rHP1Lm-5jcyx6r3,fresh-depth8-board,fit,sld_hub:auto_hub,|de2_native|sld_hub:auto_hub,DSP 18x18,0,,,de2_native.fit.rpt
+checkpoint-sad2-1080p-rHP1Lm-5jcyx6r3,fresh-depth8-board,fit,sld_hub:auto_hub,|de2_native|sld_hub:auto_hub,Pins,0,529,0.0,de2_native.fit.rpt
+checkpoint-sad2-1080p-rHP1Lm-5jcyx6r3,fresh-depth8-board,fit,sld_hub:auto_hub,|de2_native|sld_hub:auto_hub,Virtual Pins,0,,,de2_native.fit.rpt
+checkpoint-sad2-1080p-rHP1Lm-5jcyx6r3,fresh-depth8-board,fit,sld_hub:auto_hub,|de2_native|sld_hub:auto_hub,LUT-Only LCs,60,,,de2_native.fit.rpt
+checkpoint-sad2-1080p-rHP1Lm-5jcyx6r3,fresh-depth8-board,fit,sld_hub:auto_hub,|de2_native|sld_hub:auto_hub,Register-Only LCs,20,,,de2_native.fit.rpt
+checkpoint-sad2-1080p-rHP1Lm-5jcyx6r3,fresh-depth8-board,fit,sld_hub:auto_hub,|de2_native|sld_hub:auto_hub,LUT/Register LCs,60,,,de2_native.fit.rpt
+checkpoint-sad2-1080p-rHP1Lm-5jcyx6r3,fresh-depth8-board,fit,sld_hub:auto_hub,|de2_native|sld_hub:auto_hub,Combinational functions,120,114480,0.10482,de2_native.fit.rpt
+checkpoint-sad2-vga-QJ0053-w6j0xazj,fresh-depth8-board,fit,altpll:pll,|de2_native|altpll:pll,Logic Cells,1,114480,0.00087,de2_native.fit.rpt
+checkpoint-sad2-vga-QJ0053-w6j0xazj,fresh-depth8-board,fit,altpll:pll,|de2_native|altpll:pll,Dedicated Logic Registers,1,114480,0.00087,de2_native.fit.rpt
+checkpoint-sad2-vga-QJ0053-w6j0xazj,fresh-depth8-board,fit,altpll:pll,|de2_native|altpll:pll,I/O Registers,0,2573,0.0,de2_native.fit.rpt
+checkpoint-sad2-vga-QJ0053-w6j0xazj,fresh-depth8-board,fit,altpll:pll,|de2_native|altpll:pll,Memory Bits,0,3981312,0.0,de2_native.fit.rpt
+checkpoint-sad2-vga-QJ0053-w6j0xazj,fresh-depth8-board,fit,altpll:pll,|de2_native|altpll:pll,M9Ks,0,432,0.0,de2_native.fit.rpt
+checkpoint-sad2-vga-QJ0053-w6j0xazj,fresh-depth8-board,fit,altpll:pll,|de2_native|altpll:pll,DSP Elements,0,,,de2_native.fit.rpt
+checkpoint-sad2-vga-QJ0053-w6j0xazj,fresh-depth8-board,fit,altpll:pll,|de2_native|altpll:pll,DSP 9x9,0,532,0.0,de2_native.fit.rpt
+checkpoint-sad2-vga-QJ0053-w6j0xazj,fresh-depth8-board,fit,altpll:pll,|de2_native|altpll:pll,DSP 18x18,0,,,de2_native.fit.rpt
+checkpoint-sad2-vga-QJ0053-w6j0xazj,fresh-depth8-board,fit,altpll:pll,|de2_native|altpll:pll,Pins,0,529,0.0,de2_native.fit.rpt
+checkpoint-sad2-vga-QJ0053-w6j0xazj,fresh-depth8-board,fit,altpll:pll,|de2_native|altpll:pll,Virtual Pins,0,,,de2_native.fit.rpt
+checkpoint-sad2-vga-QJ0053-w6j0xazj,fresh-depth8-board,fit,altpll:pll,|de2_native|altpll:pll,LUT-Only LCs,0,,,de2_native.fit.rpt
+checkpoint-sad2-vga-QJ0053-w6j0xazj,fresh-depth8-board,fit,altpll:pll,|de2_native|altpll:pll,Register-Only LCs,0,,,de2_native.fit.rpt
+checkpoint-sad2-vga-QJ0053-w6j0xazj,fresh-depth8-board,fit,altpll:pll,|de2_native|altpll:pll,LUT/Register LCs,1,,,de2_native.fit.rpt
+checkpoint-sad2-vga-QJ0053-w6j0xazj,fresh-depth8-board,fit,altpll:pll,|de2_native|altpll:pll,Combinational functions,1,114480,0.00087,de2_native.fit.rpt
+checkpoint-sad2-vga-QJ0053-w6j0xazj,fresh-depth8-board,fit,altera_reset_controller:rst_controller_001,|de2_native|native_system:soc|altera_reset_controller:rst_controller_001,Logic Cells,3,114480,0.00262,de2_native.fit.rpt
+checkpoint-sad2-vga-QJ0053-w6j0xazj,fresh-depth8-board,fit,altera_reset_controller:rst_controller_001,|de2_native|native_system:soc|altera_reset_controller:rst_controller_001,Dedicated Logic Registers,3,114480,0.00262,de2_native.fit.rpt
+checkpoint-sad2-vga-QJ0053-w6j0xazj,fresh-depth8-board,fit,altera_reset_controller:rst_controller_001,|de2_native|native_system:soc|altera_reset_controller:rst_controller_001,I/O Registers,0,2573,0.0,de2_native.fit.rpt
+checkpoint-sad2-vga-QJ0053-w6j0xazj,fresh-depth8-board,fit,altera_reset_controller:rst_controller_001,|de2_native|native_system:soc|altera_reset_controller:rst_controller_001,Memory Bits,0,3981312,0.0,de2_native.fit.rpt
+checkpoint-sad2-vga-QJ0053-w6j0xazj,fresh-depth8-board,fit,altera_reset_controller:rst_controller_001,|de2_native|native_system:soc|altera_reset_controller:rst_controller_001,M9Ks,0,432,0.0,de2_native.fit.rpt
+checkpoint-sad2-vga-QJ0053-w6j0xazj,fresh-depth8-board,fit,altera_reset_controller:rst_controller_001,|de2_native|native_system:soc|altera_reset_controller:rst_controller_001,DSP Elements,0,,,de2_native.fit.rpt
+checkpoint-sad2-vga-QJ0053-w6j0xazj,fresh-depth8-board,fit,altera_reset_controller:rst_controller_001,|de2_native|native_system:soc|altera_reset_controller:rst_controller_001,DSP 9x9,0,532,0.0,de2_native.fit.rpt
+checkpoint-sad2-vga-QJ0053-w6j0xazj,fresh-depth8-board,fit,altera_reset_controller:rst_controller_001,|de2_native|native_system:soc|altera_reset_controller:rst_controller_001,DSP 18x18,0,,,de2_native.fit.rpt
+checkpoint-sad2-vga-QJ0053-w6j0xazj,fresh-depth8-board,fit,altera_reset_controller:rst_controller_001,|de2_native|native_system:soc|altera_reset_controller:rst_controller_001,Pins,0,529,0.0,de2_native.fit.rpt
+checkpoint-sad2-vga-QJ0053-w6j0xazj,fresh-depth8-board,fit,altera_reset_controller:rst_controller_001,|de2_native|native_system:soc|altera_reset_controller:rst_controller_001,Virtual Pins,0,,,de2_native.fit.rpt
+checkpoint-sad2-vga-QJ0053-w6j0xazj,fresh-depth8-board,fit,altera_reset_controller:rst_controller_001,|de2_native|native_system:soc|altera_reset_controller:rst_controller_001,LUT-Only LCs,0,,,de2_native.fit.rpt
+checkpoint-sad2-vga-QJ0053-w6j0xazj,fresh-depth8-board,fit,altera_reset_controller:rst_controller_001,|de2_native|native_system:soc|altera_reset_controller:rst_controller_001,Register-Only LCs,2,,,de2_native.fit.rpt
+checkpoint-sad2-vga-QJ0053-w6j0xazj,fresh-depth8-board,fit,altera_reset_controller:rst_controller_001,|de2_native|native_system:soc|altera_reset_controller:rst_controller_001,LUT/Register LCs,1,,,de2_native.fit.rpt
+checkpoint-sad2-vga-QJ0053-w6j0xazj,fresh-depth8-board,fit,altera_reset_controller:rst_controller_001,|de2_native|native_system:soc|altera_reset_controller:rst_controller_001,Combinational functions,1,114480,0.00087,de2_native.fit.rpt
+checkpoint-sad2-vga-QJ0053-w6j0xazj,fresh-depth8-board,fit,altera_reset_controller:rst_controller,|de2_native|native_system:soc|altera_reset_controller:rst_controller,Logic Cells,16,114480,0.01398,de2_native.fit.rpt
+checkpoint-sad2-vga-QJ0053-w6j0xazj,fresh-depth8-board,fit,altera_reset_controller:rst_controller,|de2_native|native_system:soc|altera_reset_controller:rst_controller,Dedicated Logic Registers,16,114480,0.01398,de2_native.fit.rpt
+checkpoint-sad2-vga-QJ0053-w6j0xazj,fresh-depth8-board,fit,altera_reset_controller:rst_controller,|de2_native|native_system:soc|altera_reset_controller:rst_controller,I/O Registers,0,2573,0.0,de2_native.fit.rpt
+checkpoint-sad2-vga-QJ0053-w6j0xazj,fresh-depth8-board,fit,altera_reset_controller:rst_controller,|de2_native|native_system:soc|altera_reset_controller:rst_controller,Memory Bits,0,3981312,0.0,de2_native.fit.rpt
+checkpoint-sad2-vga-QJ0053-w6j0xazj,fresh-depth8-board,fit,altera_reset_controller:rst_controller,|de2_native|native_system:soc|altera_reset_controller:rst_controller,M9Ks,0,432,0.0,de2_native.fit.rpt
+checkpoint-sad2-vga-QJ0053-w6j0xazj,fresh-depth8-board,fit,altera_reset_controller:rst_controller,|de2_native|native_system:soc|altera_reset_controller:rst_controller,DSP Elements,0,,,de2_native.fit.rpt
+checkpoint-sad2-vga-QJ0053-w6j0xazj,fresh-depth8-board,fit,altera_reset_controller:rst_controller,|de2_native|native_system:soc|altera_reset_controller:rst_controller,DSP 9x9,0,532,0.0,de2_native.fit.rpt
+checkpoint-sad2-vga-QJ0053-w6j0xazj,fresh-depth8-board,fit,altera_reset_controller:rst_controller,|de2_native|native_system:soc|altera_reset_controller:rst_controller,DSP 18x18,0,,,de2_native.fit.rpt
+checkpoint-sad2-vga-QJ0053-w6j0xazj,fresh-depth8-board,fit,altera_reset_controller:rst_controller,|de2_native|native_system:soc|altera_reset_controller:rst_controller,Pins,0,529,0.0,de2_native.fit.rpt
+checkpoint-sad2-vga-QJ0053-w6j0xazj,fresh-depth8-board,fit,altera_reset_controller:rst_controller,|de2_native|native_system:soc|altera_reset_controller:rst_controller,Virtual Pins,0,,,de2_native.fit.rpt
+checkpoint-sad2-vga-QJ0053-w6j0xazj,fresh-depth8-board,fit,altera_reset_controller:rst_controller,|de2_native|native_system:soc|altera_reset_controller:rst_controller,LUT-Only LCs,0,,,de2_native.fit.rpt
+checkpoint-sad2-vga-QJ0053-w6j0xazj,fresh-depth8-board,fit,altera_reset_controller:rst_controller,|de2_native|native_system:soc|altera_reset_controller:rst_controller,Register-Only LCs,9,,,de2_native.fit.rpt
+checkpoint-sad2-vga-QJ0053-w6j0xazj,fresh-depth8-board,fit,altera_reset_controller:rst_controller,|de2_native|native_system:soc|altera_reset_controller:rst_controller,LUT/Register LCs,7,,,de2_native.fit.rpt
+checkpoint-sad2-vga-QJ0053-w6j0xazj,fresh-depth8-board,fit,altera_reset_controller:rst_controller,|de2_native|native_system:soc|altera_reset_controller:rst_controller,Combinational functions,7,114480,0.00611,de2_native.fit.rpt
+checkpoint-sad2-vga-QJ0053-w6j0xazj,fresh-depth8-board,fit,board_sdr:sdram,|de2_native|native_system:soc|board_sdr:sdram,Logic Cells,223,114480,0.19479,de2_native.fit.rpt
+checkpoint-sad2-vga-QJ0053-w6j0xazj,fresh-depth8-board,fit,board_sdr:sdram,|de2_native|native_system:soc|board_sdr:sdram,Dedicated Logic Registers,134,114480,0.11705,de2_native.fit.rpt
+checkpoint-sad2-vga-QJ0053-w6j0xazj,fresh-depth8-board,fit,board_sdr:sdram,|de2_native|native_system:soc|board_sdr:sdram,I/O Registers,0,2573,0.0,de2_native.fit.rpt
+checkpoint-sad2-vga-QJ0053-w6j0xazj,fresh-depth8-board,fit,board_sdr:sdram,|de2_native|native_system:soc|board_sdr:sdram,Memory Bits,0,3981312,0.0,de2_native.fit.rpt
+checkpoint-sad2-vga-QJ0053-w6j0xazj,fresh-depth8-board,fit,board_sdr:sdram,|de2_native|native_system:soc|board_sdr:sdram,M9Ks,0,432,0.0,de2_native.fit.rpt
+checkpoint-sad2-vga-QJ0053-w6j0xazj,fresh-depth8-board,fit,board_sdr:sdram,|de2_native|native_system:soc|board_sdr:sdram,DSP Elements,0,,,de2_native.fit.rpt
+checkpoint-sad2-vga-QJ0053-w6j0xazj,fresh-depth8-board,fit,board_sdr:sdram,|de2_native|native_system:soc|board_sdr:sdram,DSP 9x9,0,532,0.0,de2_native.fit.rpt
+checkpoint-sad2-vga-QJ0053-w6j0xazj,fresh-depth8-board,fit,board_sdr:sdram,|de2_native|native_system:soc|board_sdr:sdram,DSP 18x18,0,,,de2_native.fit.rpt
+checkpoint-sad2-vga-QJ0053-w6j0xazj,fresh-depth8-board,fit,board_sdr:sdram,|de2_native|native_system:soc|board_sdr:sdram,Pins,0,529,0.0,de2_native.fit.rpt
+checkpoint-sad2-vga-QJ0053-w6j0xazj,fresh-depth8-board,fit,board_sdr:sdram,|de2_native|native_system:soc|board_sdr:sdram,Virtual Pins,0,,,de2_native.fit.rpt
+checkpoint-sad2-vga-QJ0053-w6j0xazj,fresh-depth8-board,fit,board_sdr:sdram,|de2_native|native_system:soc|board_sdr:sdram,LUT-Only LCs,89,,,de2_native.fit.rpt
+checkpoint-sad2-vga-QJ0053-w6j0xazj,fresh-depth8-board,fit,board_sdr:sdram,|de2_native|native_system:soc|board_sdr:sdram,Register-Only LCs,44,,,de2_native.fit.rpt
+checkpoint-sad2-vga-QJ0053-w6j0xazj,fresh-depth8-board,fit,board_sdr:sdram,|de2_native|native_system:soc|board_sdr:sdram,LUT/Register LCs,90,,,de2_native.fit.rpt
+checkpoint-sad2-vga-QJ0053-w6j0xazj,fresh-depth8-board,fit,board_sdr:sdram,|de2_native|native_system:soc|board_sdr:sdram,Combinational functions,179,114480,0.15636,de2_native.fit.rpt
+checkpoint-sad2-vga-QJ0053-w6j0xazj,fresh-depth8-board,fit,isp1362_dc:dc,|de2_native|native_system:soc|isp1362_dc:dc,Logic Cells,94,114480,0.08211,de2_native.fit.rpt
+checkpoint-sad2-vga-QJ0053-w6j0xazj,fresh-depth8-board,fit,isp1362_dc:dc,|de2_native|native_system:soc|isp1362_dc:dc,Dedicated Logic Registers,61,114480,0.05328,de2_native.fit.rpt
+checkpoint-sad2-vga-QJ0053-w6j0xazj,fresh-depth8-board,fit,isp1362_dc:dc,|de2_native|native_system:soc|isp1362_dc:dc,I/O Registers,0,2573,0.0,de2_native.fit.rpt
+checkpoint-sad2-vga-QJ0053-w6j0xazj,fresh-depth8-board,fit,isp1362_dc:dc,|de2_native|native_system:soc|isp1362_dc:dc,Memory Bits,0,3981312,0.0,de2_native.fit.rpt
+checkpoint-sad2-vga-QJ0053-w6j0xazj,fresh-depth8-board,fit,isp1362_dc:dc,|de2_native|native_system:soc|isp1362_dc:dc,M9Ks,0,432,0.0,de2_native.fit.rpt
+checkpoint-sad2-vga-QJ0053-w6j0xazj,fresh-depth8-board,fit,isp1362_dc:dc,|de2_native|native_system:soc|isp1362_dc:dc,DSP Elements,0,,,de2_native.fit.rpt
+checkpoint-sad2-vga-QJ0053-w6j0xazj,fresh-depth8-board,fit,isp1362_dc:dc,|de2_native|native_system:soc|isp1362_dc:dc,DSP 9x9,0,532,0.0,de2_native.fit.rpt
+checkpoint-sad2-vga-QJ0053-w6j0xazj,fresh-depth8-board,fit,isp1362_dc:dc,|de2_native|native_system:soc|isp1362_dc:dc,DSP 18x18,0,,,de2_native.fit.rpt
+checkpoint-sad2-vga-QJ0053-w6j0xazj,fresh-depth8-board,fit,isp1362_dc:dc,|de2_native|native_system:soc|isp1362_dc:dc,Pins,0,529,0.0,de2_native.fit.rpt
+checkpoint-sad2-vga-QJ0053-w6j0xazj,fresh-depth8-board,fit,isp1362_dc:dc,|de2_native|native_system:soc|isp1362_dc:dc,Virtual Pins,0,,,de2_native.fit.rpt
+checkpoint-sad2-vga-QJ0053-w6j0xazj,fresh-depth8-board,fit,isp1362_dc:dc,|de2_native|native_system:soc|isp1362_dc:dc,LUT-Only LCs,33,,,de2_native.fit.rpt
+checkpoint-sad2-vga-QJ0053-w6j0xazj,fresh-depth8-board,fit,isp1362_dc:dc,|de2_native|native_system:soc|isp1362_dc:dc,Register-Only LCs,0,,,de2_native.fit.rpt
+checkpoint-sad2-vga-QJ0053-w6j0xazj,fresh-depth8-board,fit,isp1362_dc:dc,|de2_native|native_system:soc|isp1362_dc:dc,LUT/Register LCs,61,,,de2_native.fit.rpt
+checkpoint-sad2-vga-QJ0053-w6j0xazj,fresh-depth8-board,fit,isp1362_dc:dc,|de2_native|native_system:soc|isp1362_dc:dc,Combinational functions,94,114480,0.08211,de2_native.fit.rpt
+checkpoint-sad2-vga-QJ0053-w6j0xazj,fresh-depth8-board,fit,native_system_cpu:cpu,|de2_native|native_system:soc|native_system_cpu:cpu,Logic Cells,5515,114480,4.81744,de2_native.fit.rpt
+checkpoint-sad2-vga-QJ0053-w6j0xazj,fresh-depth8-board,fit,native_system_cpu:cpu,|de2_native|native_system:soc|native_system_cpu:cpu,Dedicated Logic Registers,2739,114480,2.39256,de2_native.fit.rpt
+checkpoint-sad2-vga-QJ0053-w6j0xazj,fresh-depth8-board,fit,native_system_cpu:cpu,|de2_native|native_system:soc|native_system_cpu:cpu,I/O Registers,0,2573,0.0,de2_native.fit.rpt
+checkpoint-sad2-vga-QJ0053-w6j0xazj,fresh-depth8-board,fit,native_system_cpu:cpu,|de2_native|native_system:soc|native_system_cpu:cpu,Memory Bits,3904,3981312,0.09806,de2_native.fit.rpt
+checkpoint-sad2-vga-QJ0053-w6j0xazj,fresh-depth8-board,fit,native_system_cpu:cpu,|de2_native|native_system:soc|native_system_cpu:cpu,M9Ks,3,432,0.69444,de2_native.fit.rpt
+checkpoint-sad2-vga-QJ0053-w6j0xazj,fresh-depth8-board,fit,native_system_cpu:cpu,|de2_native|native_system:soc|native_system_cpu:cpu,DSP Elements,0,,,de2_native.fit.rpt
+checkpoint-sad2-vga-QJ0053-w6j0xazj,fresh-depth8-board,fit,native_system_cpu:cpu,|de2_native|native_system:soc|native_system_cpu:cpu,DSP 9x9,0,532,0.0,de2_native.fit.rpt
+checkpoint-sad2-vga-QJ0053-w6j0xazj,fresh-depth8-board,fit,native_system_cpu:cpu,|de2_native|native_system:soc|native_system_cpu:cpu,DSP 18x18,0,,,de2_native.fit.rpt
+checkpoint-sad2-vga-QJ0053-w6j0xazj,fresh-depth8-board,fit,native_system_cpu:cpu,|de2_native|native_system:soc|native_system_cpu:cpu,Pins,0,529,0.0,de2_native.fit.rpt
+checkpoint-sad2-vga-QJ0053-w6j0xazj,fresh-depth8-board,fit,native_system_cpu:cpu,|de2_native|native_system:soc|native_system_cpu:cpu,Virtual Pins,0,,,de2_native.fit.rpt
+checkpoint-sad2-vga-QJ0053-w6j0xazj,fresh-depth8-board,fit,native_system_cpu:cpu,|de2_native|native_system:soc|native_system_cpu:cpu,LUT-Only LCs,2759,,,de2_native.fit.rpt
+checkpoint-sad2-vga-QJ0053-w6j0xazj,fresh-depth8-board,fit,native_system_cpu:cpu,|de2_native|native_system:soc|native_system_cpu:cpu,Register-Only LCs,726,,,de2_native.fit.rpt
+checkpoint-sad2-vga-QJ0053-w6j0xazj,fresh-depth8-board,fit,native_system_cpu:cpu,|de2_native|native_system:soc|native_system_cpu:cpu,LUT/Register LCs,2030,,,de2_native.fit.rpt
+checkpoint-sad2-vga-QJ0053-w6j0xazj,fresh-depth8-board,fit,native_system_cpu:cpu,|de2_native|native_system:soc|native_system_cpu:cpu,Combinational functions,4789,114480,4.18326,de2_native.fit.rpt
+checkpoint-sad2-vga-QJ0053-w6j0xazj,fresh-depth8-board,fit,native_system_mm_interconnect_0:mm_interconnect_0,|de2_native|native_system:soc|native_system_mm_interconnect_0:mm_interconnect_0,Logic Cells,1782,114480,1.5566,de2_native.fit.rpt
+checkpoint-sad2-vga-QJ0053-w6j0xazj,fresh-depth8-board,fit,native_system_mm_interconnect_0:mm_interconnect_0,|de2_native|native_system:soc|native_system_mm_interconnect_0:mm_interconnect_0,Dedicated Logic Registers,865,114480,0.75559,de2_native.fit.rpt
+checkpoint-sad2-vga-QJ0053-w6j0xazj,fresh-depth8-board,fit,native_system_mm_interconnect_0:mm_interconnect_0,|de2_native|native_system:soc|native_system_mm_interconnect_0:mm_interconnect_0,I/O Registers,0,2573,0.0,de2_native.fit.rpt
+checkpoint-sad2-vga-QJ0053-w6j0xazj,fresh-depth8-board,fit,native_system_mm_interconnect_0:mm_interconnect_0,|de2_native|native_system:soc|native_system_mm_interconnect_0:mm_interconnect_0,Memory Bits,0,3981312,0.0,de2_native.fit.rpt
+checkpoint-sad2-vga-QJ0053-w6j0xazj,fresh-depth8-board,fit,native_system_mm_interconnect_0:mm_interconnect_0,|de2_native|native_system:soc|native_system_mm_interconnect_0:mm_interconnect_0,M9Ks,0,432,0.0,de2_native.fit.rpt
+checkpoint-sad2-vga-QJ0053-w6j0xazj,fresh-depth8-board,fit,native_system_mm_interconnect_0:mm_interconnect_0,|de2_native|native_system:soc|native_system_mm_interconnect_0:mm_interconnect_0,DSP Elements,0,,,de2_native.fit.rpt
+checkpoint-sad2-vga-QJ0053-w6j0xazj,fresh-depth8-board,fit,native_system_mm_interconnect_0:mm_interconnect_0,|de2_native|native_system:soc|native_system_mm_interconnect_0:mm_interconnect_0,DSP 9x9,0,532,0.0,de2_native.fit.rpt
+checkpoint-sad2-vga-QJ0053-w6j0xazj,fresh-depth8-board,fit,native_system_mm_interconnect_0:mm_interconnect_0,|de2_native|native_system:soc|native_system_mm_interconnect_0:mm_interconnect_0,DSP 18x18,0,,,de2_native.fit.rpt
+checkpoint-sad2-vga-QJ0053-w6j0xazj,fresh-depth8-board,fit,native_system_mm_interconnect_0:mm_interconnect_0,|de2_native|native_system:soc|native_system_mm_interconnect_0:mm_interconnect_0,Pins,0,529,0.0,de2_native.fit.rpt
+checkpoint-sad2-vga-QJ0053-w6j0xazj,fresh-depth8-board,fit,native_system_mm_interconnect_0:mm_interconnect_0,|de2_native|native_system:soc|native_system_mm_interconnect_0:mm_interconnect_0,Virtual Pins,0,,,de2_native.fit.rpt
+checkpoint-sad2-vga-QJ0053-w6j0xazj,fresh-depth8-board,fit,native_system_mm_interconnect_0:mm_interconnect_0,|de2_native|native_system:soc|native_system_mm_interconnect_0:mm_interconnect_0,LUT-Only LCs,868,,,de2_native.fit.rpt
+checkpoint-sad2-vga-QJ0053-w6j0xazj,fresh-depth8-board,fit,native_system_mm_interconnect_0:mm_interconnect_0,|de2_native|native_system:soc|native_system_mm_interconnect_0:mm_interconnect_0,Register-Only LCs,114,,,de2_native.fit.rpt
+checkpoint-sad2-vga-QJ0053-w6j0xazj,fresh-depth8-board,fit,native_system_mm_interconnect_0:mm_interconnect_0,|de2_native|native_system:soc|native_system_mm_interconnect_0:mm_interconnect_0,LUT/Register LCs,800,,,de2_native.fit.rpt
+checkpoint-sad2-vga-QJ0053-w6j0xazj,fresh-depth8-board,fit,native_system_mm_interconnect_0:mm_interconnect_0,|de2_native|native_system:soc|native_system_mm_interconnect_0:mm_interconnect_0,Combinational functions,1668,114480,1.45702,de2_native.fit.rpt
+checkpoint-sad2-vga-QJ0053-w6j0xazj,fresh-depth8-board,fit,native_system_mm_interconnect_1:mm_interconnect_1,|de2_native|native_system:soc|native_system_mm_interconnect_1:mm_interconnect_1,Logic Cells,35,114480,0.03057,de2_native.fit.rpt
+checkpoint-sad2-vga-QJ0053-w6j0xazj,fresh-depth8-board,fit,native_system_mm_interconnect_1:mm_interconnect_1,|de2_native|native_system:soc|native_system_mm_interconnect_1:mm_interconnect_1,Dedicated Logic Registers,32,114480,0.02795,de2_native.fit.rpt
+checkpoint-sad2-vga-QJ0053-w6j0xazj,fresh-depth8-board,fit,native_system_mm_interconnect_1:mm_interconnect_1,|de2_native|native_system:soc|native_system_mm_interconnect_1:mm_interconnect_1,I/O Registers,0,2573,0.0,de2_native.fit.rpt
+checkpoint-sad2-vga-QJ0053-w6j0xazj,fresh-depth8-board,fit,native_system_mm_interconnect_1:mm_interconnect_1,|de2_native|native_system:soc|native_system_mm_interconnect_1:mm_interconnect_1,Memory Bits,0,3981312,0.0,de2_native.fit.rpt
+checkpoint-sad2-vga-QJ0053-w6j0xazj,fresh-depth8-board,fit,native_system_mm_interconnect_1:mm_interconnect_1,|de2_native|native_system:soc|native_system_mm_interconnect_1:mm_interconnect_1,M9Ks,0,432,0.0,de2_native.fit.rpt
+checkpoint-sad2-vga-QJ0053-w6j0xazj,fresh-depth8-board,fit,native_system_mm_interconnect_1:mm_interconnect_1,|de2_native|native_system:soc|native_system_mm_interconnect_1:mm_interconnect_1,DSP Elements,0,,,de2_native.fit.rpt
+checkpoint-sad2-vga-QJ0053-w6j0xazj,fresh-depth8-board,fit,native_system_mm_interconnect_1:mm_interconnect_1,|de2_native|native_system:soc|native_system_mm_interconnect_1:mm_interconnect_1,DSP 9x9,0,532,0.0,de2_native.fit.rpt
+checkpoint-sad2-vga-QJ0053-w6j0xazj,fresh-depth8-board,fit,native_system_mm_interconnect_1:mm_interconnect_1,|de2_native|native_system:soc|native_system_mm_interconnect_1:mm_interconnect_1,DSP 18x18,0,,,de2_native.fit.rpt
+checkpoint-sad2-vga-QJ0053-w6j0xazj,fresh-depth8-board,fit,native_system_mm_interconnect_1:mm_interconnect_1,|de2_native|native_system:soc|native_system_mm_interconnect_1:mm_interconnect_1,Pins,0,529,0.0,de2_native.fit.rpt
+checkpoint-sad2-vga-QJ0053-w6j0xazj,fresh-depth8-board,fit,native_system_mm_interconnect_1:mm_interconnect_1,|de2_native|native_system:soc|native_system_mm_interconnect_1:mm_interconnect_1,Virtual Pins,0,,,de2_native.fit.rpt
+checkpoint-sad2-vga-QJ0053-w6j0xazj,fresh-depth8-board,fit,native_system_mm_interconnect_1:mm_interconnect_1,|de2_native|native_system:soc|native_system_mm_interconnect_1:mm_interconnect_1,LUT-Only LCs,3,,,de2_native.fit.rpt
+checkpoint-sad2-vga-QJ0053-w6j0xazj,fresh-depth8-board,fit,native_system_mm_interconnect_1:mm_interconnect_1,|de2_native|native_system:soc|native_system_mm_interconnect_1:mm_interconnect_1,Register-Only LCs,0,,,de2_native.fit.rpt
+checkpoint-sad2-vga-QJ0053-w6j0xazj,fresh-depth8-board,fit,native_system_mm_interconnect_1:mm_interconnect_1,|de2_native|native_system:soc|native_system_mm_interconnect_1:mm_interconnect_1,LUT/Register LCs,32,,,de2_native.fit.rpt
+checkpoint-sad2-vga-QJ0053-w6j0xazj,fresh-depth8-board,fit,native_system_mm_interconnect_1:mm_interconnect_1,|de2_native|native_system:soc|native_system_mm_interconnect_1:mm_interconnect_1,Combinational functions,35,114480,0.03057,de2_native.fit.rpt
+checkpoint-sad2-vga-QJ0053-w6j0xazj,fresh-depth8-board,fit,native_system_ram:ram,|de2_native|native_system:soc|native_system_ram:ram,Logic Cells,3,114480,0.00262,de2_native.fit.rpt
+checkpoint-sad2-vga-QJ0053-w6j0xazj,fresh-depth8-board,fit,native_system_ram:ram,|de2_native|native_system:soc|native_system_ram:ram,Dedicated Logic Registers,1,114480,0.00087,de2_native.fit.rpt
+checkpoint-sad2-vga-QJ0053-w6j0xazj,fresh-depth8-board,fit,native_system_ram:ram,|de2_native|native_system:soc|native_system_ram:ram,I/O Registers,0,2573,0.0,de2_native.fit.rpt
+checkpoint-sad2-vga-QJ0053-w6j0xazj,fresh-depth8-board,fit,native_system_ram:ram,|de2_native|native_system:soc|native_system_ram:ram,Memory Bits,524288,3981312,13.16872,de2_native.fit.rpt
+checkpoint-sad2-vga-QJ0053-w6j0xazj,fresh-depth8-board,fit,native_system_ram:ram,|de2_native|native_system:soc|native_system_ram:ram,M9Ks,64,432,14.81481,de2_native.fit.rpt
+checkpoint-sad2-vga-QJ0053-w6j0xazj,fresh-depth8-board,fit,native_system_ram:ram,|de2_native|native_system:soc|native_system_ram:ram,DSP Elements,0,,,de2_native.fit.rpt
+checkpoint-sad2-vga-QJ0053-w6j0xazj,fresh-depth8-board,fit,native_system_ram:ram,|de2_native|native_system:soc|native_system_ram:ram,DSP 9x9,0,532,0.0,de2_native.fit.rpt
+checkpoint-sad2-vga-QJ0053-w6j0xazj,fresh-depth8-board,fit,native_system_ram:ram,|de2_native|native_system:soc|native_system_ram:ram,DSP 18x18,0,,,de2_native.fit.rpt
+checkpoint-sad2-vga-QJ0053-w6j0xazj,fresh-depth8-board,fit,native_system_ram:ram,|de2_native|native_system:soc|native_system_ram:ram,Pins,0,529,0.0,de2_native.fit.rpt
+checkpoint-sad2-vga-QJ0053-w6j0xazj,fresh-depth8-board,fit,native_system_ram:ram,|de2_native|native_system:soc|native_system_ram:ram,Virtual Pins,0,,,de2_native.fit.rpt
+checkpoint-sad2-vga-QJ0053-w6j0xazj,fresh-depth8-board,fit,native_system_ram:ram,|de2_native|native_system:soc|native_system_ram:ram,LUT-Only LCs,2,,,de2_native.fit.rpt
+checkpoint-sad2-vga-QJ0053-w6j0xazj,fresh-depth8-board,fit,native_system_ram:ram,|de2_native|native_system:soc|native_system_ram:ram,Register-Only LCs,1,,,de2_native.fit.rpt
+checkpoint-sad2-vga-QJ0053-w6j0xazj,fresh-depth8-board,fit,native_system_ram:ram,|de2_native|native_system:soc|native_system_ram:ram,LUT/Register LCs,0,,,de2_native.fit.rpt
+checkpoint-sad2-vga-QJ0053-w6j0xazj,fresh-depth8-board,fit,native_system_ram:ram,|de2_native|native_system:soc|native_system_ram:ram,Combinational functions,2,114480,0.00175,de2_native.fit.rpt
+checkpoint-sad2-vga-QJ0053-w6j0xazj,fresh-depth8-board,fit,sad_write_fence:fence,|de2_native|native_system:soc|sad_write_fence:fence,Logic Cells,99,114480,0.08648,de2_native.fit.rpt
+checkpoint-sad2-vga-QJ0053-w6j0xazj,fresh-depth8-board,fit,sad_write_fence:fence,|de2_native|native_system:soc|sad_write_fence:fence,Dedicated Logic Registers,33,114480,0.02883,de2_native.fit.rpt
+checkpoint-sad2-vga-QJ0053-w6j0xazj,fresh-depth8-board,fit,sad_write_fence:fence,|de2_native|native_system:soc|sad_write_fence:fence,I/O Registers,0,2573,0.0,de2_native.fit.rpt
+checkpoint-sad2-vga-QJ0053-w6j0xazj,fresh-depth8-board,fit,sad_write_fence:fence,|de2_native|native_system:soc|sad_write_fence:fence,Memory Bits,0,3981312,0.0,de2_native.fit.rpt
+checkpoint-sad2-vga-QJ0053-w6j0xazj,fresh-depth8-board,fit,sad_write_fence:fence,|de2_native|native_system:soc|sad_write_fence:fence,M9Ks,0,432,0.0,de2_native.fit.rpt
+checkpoint-sad2-vga-QJ0053-w6j0xazj,fresh-depth8-board,fit,sad_write_fence:fence,|de2_native|native_system:soc|sad_write_fence:fence,DSP Elements,0,,,de2_native.fit.rpt
+checkpoint-sad2-vga-QJ0053-w6j0xazj,fresh-depth8-board,fit,sad_write_fence:fence,|de2_native|native_system:soc|sad_write_fence:fence,DSP 9x9,0,532,0.0,de2_native.fit.rpt
+checkpoint-sad2-vga-QJ0053-w6j0xazj,fresh-depth8-board,fit,sad_write_fence:fence,|de2_native|native_system:soc|sad_write_fence:fence,DSP 18x18,0,,,de2_native.fit.rpt
+checkpoint-sad2-vga-QJ0053-w6j0xazj,fresh-depth8-board,fit,sad_write_fence:fence,|de2_native|native_system:soc|sad_write_fence:fence,Pins,0,529,0.0,de2_native.fit.rpt
+checkpoint-sad2-vga-QJ0053-w6j0xazj,fresh-depth8-board,fit,sad_write_fence:fence,|de2_native|native_system:soc|sad_write_fence:fence,Virtual Pins,0,,,de2_native.fit.rpt
+checkpoint-sad2-vga-QJ0053-w6j0xazj,fresh-depth8-board,fit,sad_write_fence:fence,|de2_native|native_system:soc|sad_write_fence:fence,LUT-Only LCs,37,,,de2_native.fit.rpt
+checkpoint-sad2-vga-QJ0053-w6j0xazj,fresh-depth8-board,fit,sad_write_fence:fence,|de2_native|native_system:soc|sad_write_fence:fence,Register-Only LCs,0,,,de2_native.fit.rpt
+checkpoint-sad2-vga-QJ0053-w6j0xazj,fresh-depth8-board,fit,sad_write_fence:fence,|de2_native|native_system:soc|sad_write_fence:fence,LUT/Register LCs,62,,,de2_native.fit.rpt
+checkpoint-sad2-vga-QJ0053-w6j0xazj,fresh-depth8-board,fit,sad_write_fence:fence,|de2_native|native_system:soc|sad_write_fence:fence,Combinational functions,99,114480,0.08648,de2_native.fit.rpt
+checkpoint-sad2-vga-QJ0053-w6j0xazj,fresh-depth8-board,fit,stereo_sad_burst_pd:sad,|de2_native|native_system:soc|stereo_sad_burst_pd:sad,Logic Cells,56356,114480,49.22781,de2_native.fit.rpt
+checkpoint-sad2-vga-QJ0053-w6j0xazj,fresh-depth8-board,fit,stereo_sad_burst_pd:sad,|de2_native|native_system:soc|stereo_sad_burst_pd:sad,Dedicated Logic Registers,31504,114480,27.51922,de2_native.fit.rpt
+checkpoint-sad2-vga-QJ0053-w6j0xazj,fresh-depth8-board,fit,stereo_sad_burst_pd:sad,|de2_native|native_system:soc|stereo_sad_burst_pd:sad,I/O Registers,0,2573,0.0,de2_native.fit.rpt
+checkpoint-sad2-vga-QJ0053-w6j0xazj,fresh-depth8-board,fit,stereo_sad_burst_pd:sad,|de2_native|native_system:soc|stereo_sad_burst_pd:sad,Memory Bits,133120,3981312,3.34362,de2_native.fit.rpt
+checkpoint-sad2-vga-QJ0053-w6j0xazj,fresh-depth8-board,fit,stereo_sad_burst_pd:sad,|de2_native|native_system:soc|stereo_sad_burst_pd:sad,M9Ks,26,432,6.01852,de2_native.fit.rpt
+checkpoint-sad2-vga-QJ0053-w6j0xazj,fresh-depth8-board,fit,stereo_sad_burst_pd:sad,|de2_native|native_system:soc|stereo_sad_burst_pd:sad,DSP Elements,0,,,de2_native.fit.rpt
+checkpoint-sad2-vga-QJ0053-w6j0xazj,fresh-depth8-board,fit,stereo_sad_burst_pd:sad,|de2_native|native_system:soc|stereo_sad_burst_pd:sad,DSP 9x9,0,532,0.0,de2_native.fit.rpt
+checkpoint-sad2-vga-QJ0053-w6j0xazj,fresh-depth8-board,fit,stereo_sad_burst_pd:sad,|de2_native|native_system:soc|stereo_sad_burst_pd:sad,DSP 18x18,0,,,de2_native.fit.rpt
+checkpoint-sad2-vga-QJ0053-w6j0xazj,fresh-depth8-board,fit,stereo_sad_burst_pd:sad,|de2_native|native_system:soc|stereo_sad_burst_pd:sad,Pins,0,529,0.0,de2_native.fit.rpt
+checkpoint-sad2-vga-QJ0053-w6j0xazj,fresh-depth8-board,fit,stereo_sad_burst_pd:sad,|de2_native|native_system:soc|stereo_sad_burst_pd:sad,Virtual Pins,0,,,de2_native.fit.rpt
+checkpoint-sad2-vga-QJ0053-w6j0xazj,fresh-depth8-board,fit,stereo_sad_burst_pd:sad,|de2_native|native_system:soc|stereo_sad_burst_pd:sad,LUT-Only LCs,24820,,,de2_native.fit.rpt
+checkpoint-sad2-vga-QJ0053-w6j0xazj,fresh-depth8-board,fit,stereo_sad_burst_pd:sad,|de2_native|native_system:soc|stereo_sad_burst_pd:sad,Register-Only LCs,4086,,,de2_native.fit.rpt
+checkpoint-sad2-vga-QJ0053-w6j0xazj,fresh-depth8-board,fit,stereo_sad_burst_pd:sad,|de2_native|native_system:soc|stereo_sad_burst_pd:sad,LUT/Register LCs,27450,,,de2_native.fit.rpt
+checkpoint-sad2-vga-QJ0053-w6j0xazj,fresh-depth8-board,fit,stereo_sad_burst_pd:sad,|de2_native|native_system:soc|stereo_sad_burst_pd:sad,Combinational functions,52270,114480,45.65863,de2_native.fit.rpt
+checkpoint-sad2-vga-QJ0053-w6j0xazj,fresh-depth8-board,fit,sld_hub:auto_hub,|de2_native|sld_hub:auto_hub,Logic Cells,136,114480,0.1188,de2_native.fit.rpt
+checkpoint-sad2-vga-QJ0053-w6j0xazj,fresh-depth8-board,fit,sld_hub:auto_hub,|de2_native|sld_hub:auto_hub,Dedicated Logic Registers,80,114480,0.06988,de2_native.fit.rpt
+checkpoint-sad2-vga-QJ0053-w6j0xazj,fresh-depth8-board,fit,sld_hub:auto_hub,|de2_native|sld_hub:auto_hub,I/O Registers,0,2573,0.0,de2_native.fit.rpt
+checkpoint-sad2-vga-QJ0053-w6j0xazj,fresh-depth8-board,fit,sld_hub:auto_hub,|de2_native|sld_hub:auto_hub,Memory Bits,0,3981312,0.0,de2_native.fit.rpt
+checkpoint-sad2-vga-QJ0053-w6j0xazj,fresh-depth8-board,fit,sld_hub:auto_hub,|de2_native|sld_hub:auto_hub,M9Ks,0,432,0.0,de2_native.fit.rpt
+checkpoint-sad2-vga-QJ0053-w6j0xazj,fresh-depth8-board,fit,sld_hub:auto_hub,|de2_native|sld_hub:auto_hub,DSP Elements,0,,,de2_native.fit.rpt
+checkpoint-sad2-vga-QJ0053-w6j0xazj,fresh-depth8-board,fit,sld_hub:auto_hub,|de2_native|sld_hub:auto_hub,DSP 9x9,0,532,0.0,de2_native.fit.rpt
+checkpoint-sad2-vga-QJ0053-w6j0xazj,fresh-depth8-board,fit,sld_hub:auto_hub,|de2_native|sld_hub:auto_hub,DSP 18x18,0,,,de2_native.fit.rpt
+checkpoint-sad2-vga-QJ0053-w6j0xazj,fresh-depth8-board,fit,sld_hub:auto_hub,|de2_native|sld_hub:auto_hub,Pins,0,529,0.0,de2_native.fit.rpt
+checkpoint-sad2-vga-QJ0053-w6j0xazj,fresh-depth8-board,fit,sld_hub:auto_hub,|de2_native|sld_hub:auto_hub,Virtual Pins,0,,,de2_native.fit.rpt
+checkpoint-sad2-vga-QJ0053-w6j0xazj,fresh-depth8-board,fit,sld_hub:auto_hub,|de2_native|sld_hub:auto_hub,LUT-Only LCs,56,,,de2_native.fit.rpt
+checkpoint-sad2-vga-QJ0053-w6j0xazj,fresh-depth8-board,fit,sld_hub:auto_hub,|de2_native|sld_hub:auto_hub,Register-Only LCs,20,,,de2_native.fit.rpt
+checkpoint-sad2-vga-QJ0053-w6j0xazj,fresh-depth8-board,fit,sld_hub:auto_hub,|de2_native|sld_hub:auto_hub,LUT/Register LCs,60,,,de2_native.fit.rpt
+checkpoint-sad2-vga-QJ0053-w6j0xazj,fresh-depth8-board,fit,sld_hub:auto_hub,|de2_native|sld_hub:auto_hub,Combinational functions,116,114480,0.10133,de2_native.fit.rpt

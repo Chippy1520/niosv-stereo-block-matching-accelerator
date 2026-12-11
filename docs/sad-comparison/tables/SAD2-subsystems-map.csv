@@ -1,0 +1,27 @@
+geometry,entity,stage,comb,comb_percent_device,regs,regs_percent_device,RAM_bits,RAM_bits_percent_device
+1920x1080,altera_reset_controller:rst_controller,Analysis & Synthesis,6,0.00524,16,0.01398,0,0.0
+1920x1080,altera_reset_controller:rst_controller_001,Analysis & Synthesis,0,0.0,3,0.00262,0,0.0
+1920x1080,altpll:pll,Analysis & Synthesis,0,0.0,1,0.00087,0,0.0
+1920x1080,board_sdr:sdram,Analysis & Synthesis,170,0.1485,134,0.11705,0,0.0
+1920x1080,isp1362_dc:dc,Analysis & Synthesis,76,0.06639,61,0.05328,0,0.0
+1920x1080,native_system_cpu:cpu,Analysis & Synthesis,4778,4.17365,2739,2.39256,3904,0.09806
+1920x1080,native_system_mm_interconnect_0:mm_interconnect_0,Analysis & Synthesis,1609,1.40549,865,0.75559,0,0.0
+1920x1080,native_system_mm_interconnect_1:mm_interconnect_1,Analysis & Synthesis,6,0.00524,32,0.02795,0,0.0
+1920x1080,native_system_ram:ram,Analysis & Synthesis,2,0.00175,1,0.00087,524288,13.16872
+1920x1080,sad_write_fence:fence,Analysis & Synthesis,98,0.0856,33,0.02883,0,0.0
+1920x1080,sld_hub:auto_hub,Analysis & Synthesis,120,0.10482,80,0.06988,0,0.0
+1920x1080,stereo_sad_burst_pd:sad,Analysis & Synthesis,52286,45.67261,31534,27.54542,399360,10.03086
+1920x1080,External SRAM controller (not instantiated),absent,0,0,0,0,0,0
+640x480,altera_reset_controller:rst_controller,Analysis & Synthesis,6,0.00524,16,0.01398,0,0.0
+640x480,altera_reset_controller:rst_controller_001,Analysis & Synthesis,0,0.0,3,0.00262,0,0.0
+640x480,altpll:pll,Analysis & Synthesis,0,0.0,1,0.00087,0,0.0
+640x480,board_sdr:sdram,Analysis & Synthesis,170,0.1485,134,0.11705,0,0.0
+640x480,isp1362_dc:dc,Analysis & Synthesis,76,0.06639,61,0.05328,0,0.0
+640x480,native_system_cpu:cpu,Analysis & Synthesis,4772,4.16841,2739,2.39256,3904,0.09806
+640x480,native_system_mm_interconnect_0:mm_interconnect_0,Analysis & Synthesis,1617,1.41247,865,0.75559,0,0.0
+640x480,native_system_mm_interconnect_1:mm_interconnect_1,Analysis & Synthesis,6,0.00524,32,0.02795,0,0.0
+640x480,native_system_ram:ram,Analysis & Synthesis,2,0.00175,1,0.00087,524288,13.16872
+640x480,sad_write_fence:fence,Analysis & Synthesis,98,0.0856,33,0.02883,0,0.0
+640x480,sld_hub:auto_hub,Analysis & Synthesis,116,0.10133,80,0.06988,0,0.0
+640x480,stereo_sad_burst_pd:sad,Analysis & Synthesis,52265,45.65426,31504,27.51922,133120,3.34362
+640x480,External SRAM controller (not instantiated),absent,0,0,0,0,0,0

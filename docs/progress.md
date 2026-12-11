@@ -1,5 +1,7 @@
 # Project status
 
+**SAD1/SAD2 comparison (2026-12-11):** [results and source tables](sad-comparison/README.md). The one-core, 64-lane native depth8 design fitted at VGA (64,137 LEs) and 1080p (64,174 LEs). In a separately reported physical VGA attempt, programming and upload succeeded, but the first depth-map CRC failed before either map could be checked. Physical SAD2 acceptance remains open.
+
 **SAD2 burst controller:** [RTL and verification](modules/stereo_sad_burst.md) for the selectable, single-strip scheduler. The installed SAD1 profiles and their 32-bit debug-record format remain separate. [Next board/software milestone](burst-nios-handoff.md): burst SDRAM for input, non-posted SRAM writes, packed-map firmware and physical timing. No SAD2 board latency is claimed.
 
 **64-disparity JTAG profile (2026-12-09):** one 64-lane strip at 640×480 with an 11×11 SAD window. Quartus Lite 22.1 fitted 63,460 of 114,480 logic elements. The worst constrained setup slack was +0.221 ns and the worst constrained hold slack was +0.146 ns under the existing board timing model. The DE2-115 returned the expected result for every pixel in both 567×470 acceptance crops (shifts 47 and 63), using both slots. Interiors pair 060 also matched the CPU SAD reference across all 266,490 valid pixels, including 292 disparities above 31. The original Interiors 100 capture used the three-strip 32-lane profile. [JTAG runbook](usb-handoff.md)

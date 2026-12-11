@@ -1,0 +1,91 @@
+run,design,check,slack_ns,tns_ns,source
+checkpoint-sad2-1080p-rHP1Lm-5jcyx6r3,fresh-depth8-board,Slow 1200mV 85C Model Setup 'sdr_pin',0.043,0.000,de2_native.sta.summary
+checkpoint-sad2-1080p-rHP1Lm-5jcyx6r3,fresh-depth8-board,Slow 1200mV 85C Model Setup 'pll|auto_generated|pll1|clk[0]',1.523,0.000,de2_native.sta.summary
+checkpoint-sad2-1080p-rHP1Lm-5jcyx6r3,fresh-depth8-board,Slow 1200mV 85C Model Setup 'altera_reserved_tck',46.432,0.000,de2_native.sta.summary
+checkpoint-sad2-1080p-rHP1Lm-5jcyx6r3,fresh-depth8-board,Slow 1200mV 85C Model Hold 'pll|auto_generated|pll1|clk[0]',0.401,0.000,de2_native.sta.summary
+checkpoint-sad2-1080p-rHP1Lm-5jcyx6r3,fresh-depth8-board,Slow 1200mV 85C Model Hold 'altera_reserved_tck',0.403,0.000,de2_native.sta.summary
+checkpoint-sad2-1080p-rHP1Lm-5jcyx6r3,fresh-depth8-board,Slow 1200mV 85C Model Hold 'sdr_pin',13.460,0.000,de2_native.sta.summary
+checkpoint-sad2-1080p-rHP1Lm-5jcyx6r3,fresh-depth8-board,Slow 1200mV 85C Model Recovery 'pll|auto_generated|pll1|clk[0]',15.288,0.000,de2_native.sta.summary
+checkpoint-sad2-1080p-rHP1Lm-5jcyx6r3,fresh-depth8-board,Slow 1200mV 85C Model Recovery 'altera_reserved_tck',97.749,0.000,de2_native.sta.summary
+checkpoint-sad2-1080p-rHP1Lm-5jcyx6r3,fresh-depth8-board,Slow 1200mV 85C Model Removal 'altera_reserved_tck',1.010,0.000,de2_native.sta.summary
+checkpoint-sad2-1080p-rHP1Lm-5jcyx6r3,fresh-depth8-board,Slow 1200mV 85C Model Removal 'pll|auto_generated|pll1|clk[0]',3.638,0.000,de2_native.sta.summary
+checkpoint-sad2-1080p-rHP1Lm-5jcyx6r3,fresh-depth8-board,Slow 1200mV 85C Model Minimum Pulse Width 'pll|auto_generated|pll1|clk[0]',9.707,0.000,de2_native.sta.summary
+checkpoint-sad2-1080p-rHP1Lm-5jcyx6r3,fresh-depth8-board,Slow 1200mV 85C Model Minimum Pulse Width 'osc',9.819,0.000,de2_native.sta.summary
+checkpoint-sad2-1080p-rHP1Lm-5jcyx6r3,fresh-depth8-board,Slow 1200mV 85C Model Minimum Pulse Width 'pll|auto_generated|pll1|clk[1]',9.920,0.000,de2_native.sta.summary
+checkpoint-sad2-1080p-rHP1Lm-5jcyx6r3,fresh-depth8-board,Slow 1200mV 85C Model Minimum Pulse Width 'sdr_pin',15.790,0.000,de2_native.sta.summary
+checkpoint-sad2-1080p-rHP1Lm-5jcyx6r3,fresh-depth8-board,Slow 1200mV 85C Model Minimum Pulse Width 'altera_reserved_tck',49.556,0.000,de2_native.sta.summary
+checkpoint-sad2-1080p-rHP1Lm-5jcyx6r3,fresh-depth8-board,Slow 1200mV 0C Model Setup 'sdr_pin',0.580,0.000,de2_native.sta.summary
+checkpoint-sad2-1080p-rHP1Lm-5jcyx6r3,fresh-depth8-board,Slow 1200mV 0C Model Setup 'pll|auto_generated|pll1|clk[0]',1.797,0.000,de2_native.sta.summary
+checkpoint-sad2-1080p-rHP1Lm-5jcyx6r3,fresh-depth8-board,Slow 1200mV 0C Model Setup 'altera_reserved_tck',46.790,0.000,de2_native.sta.summary
+checkpoint-sad2-1080p-rHP1Lm-5jcyx6r3,fresh-depth8-board,Slow 1200mV 0C Model Hold 'pll|auto_generated|pll1|clk[0]',0.352,0.000,de2_native.sta.summary
+checkpoint-sad2-1080p-rHP1Lm-5jcyx6r3,fresh-depth8-board,Slow 1200mV 0C Model Hold 'altera_reserved_tck',0.354,0.000,de2_native.sta.summary
+checkpoint-sad2-1080p-rHP1Lm-5jcyx6r3,fresh-depth8-board,Slow 1200mV 0C Model Hold 'sdr_pin',13.132,0.000,de2_native.sta.summary
+checkpoint-sad2-1080p-rHP1Lm-5jcyx6r3,fresh-depth8-board,Slow 1200mV 0C Model Recovery 'pll|auto_generated|pll1|clk[0]',15.789,0.000,de2_native.sta.summary
+checkpoint-sad2-1080p-rHP1Lm-5jcyx6r3,fresh-depth8-board,Slow 1200mV 0C Model Recovery 'altera_reserved_tck',97.958,0.000,de2_native.sta.summary
+checkpoint-sad2-1080p-rHP1Lm-5jcyx6r3,fresh-depth8-board,Slow 1200mV 0C Model Removal 'altera_reserved_tck',0.913,0.000,de2_native.sta.summary
+checkpoint-sad2-1080p-rHP1Lm-5jcyx6r3,fresh-depth8-board,Slow 1200mV 0C Model Removal 'pll|auto_generated|pll1|clk[0]',3.288,0.000,de2_native.sta.summary
+checkpoint-sad2-1080p-rHP1Lm-5jcyx6r3,fresh-depth8-board,Slow 1200mV 0C Model Minimum Pulse Width 'pll|auto_generated|pll1|clk[0]',9.697,0.000,de2_native.sta.summary
+checkpoint-sad2-1080p-rHP1Lm-5jcyx6r3,fresh-depth8-board,Slow 1200mV 0C Model Minimum Pulse Width 'osc',9.799,0.000,de2_native.sta.summary
+checkpoint-sad2-1080p-rHP1Lm-5jcyx6r3,fresh-depth8-board,Slow 1200mV 0C Model Minimum Pulse Width 'pll|auto_generated|pll1|clk[1]',9.924,0.000,de2_native.sta.summary
+checkpoint-sad2-1080p-rHP1Lm-5jcyx6r3,fresh-depth8-board,Slow 1200mV 0C Model Minimum Pulse Width 'sdr_pin',15.790,0.000,de2_native.sta.summary
+checkpoint-sad2-1080p-rHP1Lm-5jcyx6r3,fresh-depth8-board,Slow 1200mV 0C Model Minimum Pulse Width 'altera_reserved_tck',49.485,0.000,de2_native.sta.summary
+checkpoint-sad2-1080p-rHP1Lm-5jcyx6r3,fresh-depth8-board,Fast 1200mV 0C Model Setup 'sdr_pin',2.242,0.000,de2_native.sta.summary
+checkpoint-sad2-1080p-rHP1Lm-5jcyx6r3,fresh-depth8-board,Fast 1200mV 0C Model Setup 'pll|auto_generated|pll1|clk[0]',2.627,0.000,de2_native.sta.summary
+checkpoint-sad2-1080p-rHP1Lm-5jcyx6r3,fresh-depth8-board,Fast 1200mV 0C Model Setup 'altera_reserved_tck',48.591,0.000,de2_native.sta.summary
+checkpoint-sad2-1080p-rHP1Lm-5jcyx6r3,fresh-depth8-board,Fast 1200mV 0C Model Hold 'pll|auto_generated|pll1|clk[0]',0.180,0.000,de2_native.sta.summary
+checkpoint-sad2-1080p-rHP1Lm-5jcyx6r3,fresh-depth8-board,Fast 1200mV 0C Model Hold 'altera_reserved_tck',0.182,0.000,de2_native.sta.summary
+checkpoint-sad2-1080p-rHP1Lm-5jcyx6r3,fresh-depth8-board,Fast 1200mV 0C Model Hold 'sdr_pin',12.210,0.000,de2_native.sta.summary
+checkpoint-sad2-1080p-rHP1Lm-5jcyx6r3,fresh-depth8-board,Fast 1200mV 0C Model Recovery 'pll|auto_generated|pll1|clk[0]',17.460,0.000,de2_native.sta.summary
+checkpoint-sad2-1080p-rHP1Lm-5jcyx6r3,fresh-depth8-board,Fast 1200mV 0C Model Recovery 'altera_reserved_tck',98.840,0.000,de2_native.sta.summary
+checkpoint-sad2-1080p-rHP1Lm-5jcyx6r3,fresh-depth8-board,Fast 1200mV 0C Model Removal 'altera_reserved_tck',0.494,0.000,de2_native.sta.summary
+checkpoint-sad2-1080p-rHP1Lm-5jcyx6r3,fresh-depth8-board,Fast 1200mV 0C Model Removal 'pll|auto_generated|pll1|clk[0]',1.904,0.000,de2_native.sta.summary
+checkpoint-sad2-1080p-rHP1Lm-5jcyx6r3,fresh-depth8-board,Fast 1200mV 0C Model Minimum Pulse Width 'osc',9.400,0.000,de2_native.sta.summary
+checkpoint-sad2-1080p-rHP1Lm-5jcyx6r3,fresh-depth8-board,Fast 1200mV 0C Model Minimum Pulse Width 'pll|auto_generated|pll1|clk[0]',9.750,0.000,de2_native.sta.summary
+checkpoint-sad2-1080p-rHP1Lm-5jcyx6r3,fresh-depth8-board,Fast 1200mV 0C Model Minimum Pulse Width 'pll|auto_generated|pll1|clk[1]',9.946,0.000,de2_native.sta.summary
+checkpoint-sad2-1080p-rHP1Lm-5jcyx6r3,fresh-depth8-board,Fast 1200mV 0C Model Minimum Pulse Width 'sdr_pin',16.000,0.000,de2_native.sta.summary
+checkpoint-sad2-1080p-rHP1Lm-5jcyx6r3,fresh-depth8-board,Fast 1200mV 0C Model Minimum Pulse Width 'altera_reserved_tck',49.302,0.000,de2_native.sta.summary
+checkpoint-sad2-vga-QJ0053-w6j0xazj,fresh-depth8-board,Slow 1200mV 85C Model Setup 'sdr_pin',0.274,0.000,de2_native.sta.summary
+checkpoint-sad2-vga-QJ0053-w6j0xazj,fresh-depth8-board,Slow 1200mV 85C Model Setup 'pll|auto_generated|pll1|clk[0]',1.501,0.000,de2_native.sta.summary
+checkpoint-sad2-vga-QJ0053-w6j0xazj,fresh-depth8-board,Slow 1200mV 85C Model Setup 'altera_reserved_tck',45.804,0.000,de2_native.sta.summary
+checkpoint-sad2-vga-QJ0053-w6j0xazj,fresh-depth8-board,Slow 1200mV 85C Model Hold 'altera_reserved_tck',0.386,0.000,de2_native.sta.summary
+checkpoint-sad2-vga-QJ0053-w6j0xazj,fresh-depth8-board,Slow 1200mV 85C Model Hold 'pll|auto_generated|pll1|clk[0]',0.400,0.000,de2_native.sta.summary
+checkpoint-sad2-vga-QJ0053-w6j0xazj,fresh-depth8-board,Slow 1200mV 85C Model Hold 'sdr_pin',13.455,0.000,de2_native.sta.summary
+checkpoint-sad2-vga-QJ0053-w6j0xazj,fresh-depth8-board,Slow 1200mV 85C Model Recovery 'pll|auto_generated|pll1|clk[0]',15.447,0.000,de2_native.sta.summary
+checkpoint-sad2-vga-QJ0053-w6j0xazj,fresh-depth8-board,Slow 1200mV 85C Model Recovery 'altera_reserved_tck',97.493,0.000,de2_native.sta.summary
+checkpoint-sad2-vga-QJ0053-w6j0xazj,fresh-depth8-board,Slow 1200mV 85C Model Removal 'altera_reserved_tck',1.247,0.000,de2_native.sta.summary
+checkpoint-sad2-vga-QJ0053-w6j0xazj,fresh-depth8-board,Slow 1200mV 85C Model Removal 'pll|auto_generated|pll1|clk[0]',3.493,0.000,de2_native.sta.summary
+checkpoint-sad2-vga-QJ0053-w6j0xazj,fresh-depth8-board,Slow 1200mV 85C Model Minimum Pulse Width 'pll|auto_generated|pll1|clk[0]',9.706,0.000,de2_native.sta.summary
+checkpoint-sad2-vga-QJ0053-w6j0xazj,fresh-depth8-board,Slow 1200mV 85C Model Minimum Pulse Width 'osc',9.819,0.000,de2_native.sta.summary
+checkpoint-sad2-vga-QJ0053-w6j0xazj,fresh-depth8-board,Slow 1200mV 85C Model Minimum Pulse Width 'pll|auto_generated|pll1|clk[1]',9.920,0.000,de2_native.sta.summary
+checkpoint-sad2-vga-QJ0053-w6j0xazj,fresh-depth8-board,Slow 1200mV 85C Model Minimum Pulse Width 'sdr_pin',15.790,0.000,de2_native.sta.summary
+checkpoint-sad2-vga-QJ0053-w6j0xazj,fresh-depth8-board,Slow 1200mV 85C Model Minimum Pulse Width 'altera_reserved_tck',49.561,0.000,de2_native.sta.summary
+checkpoint-sad2-vga-QJ0053-w6j0xazj,fresh-depth8-board,Slow 1200mV 0C Model Setup 'sdr_pin',0.770,0.000,de2_native.sta.summary
+checkpoint-sad2-vga-QJ0053-w6j0xazj,fresh-depth8-board,Slow 1200mV 0C Model Setup 'pll|auto_generated|pll1|clk[0]',1.774,0.000,de2_native.sta.summary
+checkpoint-sad2-vga-QJ0053-w6j0xazj,fresh-depth8-board,Slow 1200mV 0C Model Setup 'altera_reserved_tck',46.286,0.000,de2_native.sta.summary
+checkpoint-sad2-vga-QJ0053-w6j0xazj,fresh-depth8-board,Slow 1200mV 0C Model Hold 'altera_reserved_tck',0.338,0.000,de2_native.sta.summary
+checkpoint-sad2-vga-QJ0053-w6j0xazj,fresh-depth8-board,Slow 1200mV 0C Model Hold 'pll|auto_generated|pll1|clk[0]',0.352,0.000,de2_native.sta.summary
+checkpoint-sad2-vga-QJ0053-w6j0xazj,fresh-depth8-board,Slow 1200mV 0C Model Hold 'sdr_pin',13.128,0.000,de2_native.sta.summary
+checkpoint-sad2-vga-QJ0053-w6j0xazj,fresh-depth8-board,Slow 1200mV 0C Model Recovery 'pll|auto_generated|pll1|clk[0]',15.926,0.000,de2_native.sta.summary
+checkpoint-sad2-vga-QJ0053-w6j0xazj,fresh-depth8-board,Slow 1200mV 0C Model Recovery 'altera_reserved_tck',97.686,0.000,de2_native.sta.summary
+checkpoint-sad2-vga-QJ0053-w6j0xazj,fresh-depth8-board,Slow 1200mV 0C Model Removal 'altera_reserved_tck',1.144,0.000,de2_native.sta.summary
+checkpoint-sad2-vga-QJ0053-w6j0xazj,fresh-depth8-board,Slow 1200mV 0C Model Removal 'pll|auto_generated|pll1|clk[0]',3.151,0.000,de2_native.sta.summary
+checkpoint-sad2-vga-QJ0053-w6j0xazj,fresh-depth8-board,Slow 1200mV 0C Model Minimum Pulse Width 'pll|auto_generated|pll1|clk[0]',9.693,0.000,de2_native.sta.summary
+checkpoint-sad2-vga-QJ0053-w6j0xazj,fresh-depth8-board,Slow 1200mV 0C Model Minimum Pulse Width 'osc',9.799,0.000,de2_native.sta.summary
+checkpoint-sad2-vga-QJ0053-w6j0xazj,fresh-depth8-board,Slow 1200mV 0C Model Minimum Pulse Width 'pll|auto_generated|pll1|clk[1]',9.924,0.000,de2_native.sta.summary
+checkpoint-sad2-vga-QJ0053-w6j0xazj,fresh-depth8-board,Slow 1200mV 0C Model Minimum Pulse Width 'sdr_pin',15.790,0.000,de2_native.sta.summary
+checkpoint-sad2-vga-QJ0053-w6j0xazj,fresh-depth8-board,Slow 1200mV 0C Model Minimum Pulse Width 'altera_reserved_tck',49.490,0.000,de2_native.sta.summary
+checkpoint-sad2-vga-QJ0053-w6j0xazj,fresh-depth8-board,Fast 1200mV 0C Model Setup 'sdr_pin',2.379,0.000,de2_native.sta.summary
+checkpoint-sad2-vga-QJ0053-w6j0xazj,fresh-depth8-board,Fast 1200mV 0C Model Setup 'pll|auto_generated|pll1|clk[0]',2.622,0.000,de2_native.sta.summary
+checkpoint-sad2-vga-QJ0053-w6j0xazj,fresh-depth8-board,Fast 1200mV 0C Model Setup 'altera_reserved_tck',48.227,0.000,de2_native.sta.summary
+checkpoint-sad2-vga-QJ0053-w6j0xazj,fresh-depth8-board,Fast 1200mV 0C Model Hold 'altera_reserved_tck',0.174,0.000,de2_native.sta.summary
+checkpoint-sad2-vga-QJ0053-w6j0xazj,fresh-depth8-board,Fast 1200mV 0C Model Hold 'pll|auto_generated|pll1|clk[0]',0.179,0.000,de2_native.sta.summary
+checkpoint-sad2-vga-QJ0053-w6j0xazj,fresh-depth8-board,Fast 1200mV 0C Model Hold 'sdr_pin',12.207,0.000,de2_native.sta.summary
+checkpoint-sad2-vga-QJ0053-w6j0xazj,fresh-depth8-board,Fast 1200mV 0C Model Recovery 'pll|auto_generated|pll1|clk[0]',17.565,0.000,de2_native.sta.summary
+checkpoint-sad2-vga-QJ0053-w6j0xazj,fresh-depth8-board,Fast 1200mV 0C Model Recovery 'altera_reserved_tck',98.697,0.000,de2_native.sta.summary
+checkpoint-sad2-vga-QJ0053-w6j0xazj,fresh-depth8-board,Fast 1200mV 0C Model Removal 'altera_reserved_tck',0.580,0.000,de2_native.sta.summary
+checkpoint-sad2-vga-QJ0053-w6j0xazj,fresh-depth8-board,Fast 1200mV 0C Model Removal 'pll|auto_generated|pll1|clk[0]',1.810,0.000,de2_native.sta.summary
+checkpoint-sad2-vga-QJ0053-w6j0xazj,fresh-depth8-board,Fast 1200mV 0C Model Minimum Pulse Width 'osc',9.400,0.000,de2_native.sta.summary
+checkpoint-sad2-vga-QJ0053-w6j0xazj,fresh-depth8-board,Fast 1200mV 0C Model Minimum Pulse Width 'pll|auto_generated|pll1|clk[0]',9.750,0.000,de2_native.sta.summary
+checkpoint-sad2-vga-QJ0053-w6j0xazj,fresh-depth8-board,Fast 1200mV 0C Model Minimum Pulse Width 'pll|auto_generated|pll1|clk[1]',9.946,0.000,de2_native.sta.summary
+checkpoint-sad2-vga-QJ0053-w6j0xazj,fresh-depth8-board,Fast 1200mV 0C Model Minimum Pulse Width 'sdr_pin',16.000,0.000,de2_native.sta.summary
+checkpoint-sad2-vga-QJ0053-w6j0xazj,fresh-depth8-board,Fast 1200mV 0C Model Minimum Pulse Width 'altera_reserved_tck',49.301,0.000,de2_native.sta.summary
